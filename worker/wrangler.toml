@@ -1,0 +1,17 @@
+# Say It on Cloudflare: Worker (API) + static assets (the PWA) + KV (sync/content).
+# Deploy from the repo root:  npx wrangler deploy --config worker/wrangler.toml
+# One-time setup (see CLOUDFLARE.md): create the KV namespace, paste its id
+# below, and set ADMIN_SECRET with `wrangler secret put` — never commit secrets.
+name = "say-it"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = ".."
+binding = "ASSETS"
+# API routes must reach the Worker, not the static asset handler.
+run_worker_first = ["/health", "/content/updates", "/admin/content", "/sync/*", "/push/*"]
+
+[[kv_namespaces]]
+binding = "SAYIT_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"

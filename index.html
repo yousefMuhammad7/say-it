@@ -1,5 +1,4 @@
-<!-- Say It full build v1.0.0 — word-wall, 2026-12-30 -->
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Say It"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="description" content="Say It — your words, today. B1 to B2, native-like English."><title>Say It — Your words, today</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><title>Say It — Your words, today</title><meta name="description" content="Your words, today. B1 to B2, native-like English."><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ffffff"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 *{box-sizing:border-box;margin:0;font-family:Roboto,Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 :root{--ink:#0c1425;--blue:#2456e6;--coral:#ff5a3c;--mut:#5d6c88;--line:#e4ebf7;--soft:#f6f8fd;--green:#0d9d6c;--r:24px;--gap:12px;--pad:16px;--shadow:0 1px 2px rgba(12,20,37,.04),0 8px 24px -18px rgba(12,20,37,.25)}
@@ -743,6 +742,163 @@ body.night .activefilter button{background:#182540}
 dialog#filterDlg{border-radius:26px 26px 0 0;padding:22px 20px calc(30px + env(safe-area-inset-bottom));width:min(430px,100vw);max-width:100vw;margin:auto auto 0;max-height:82dvh;overflow:auto}
 dialog#filterDlg[open]{animation:sheetUp .34s cubic-bezier(.3,.75,.25,1)}
 @media(prefers-reduced-motion:reduce){dialog#filterDlg[open]{animation:none}}
+
+/* ===== Words deck + integrated word card + floating bar (2026-12-31) ===== */
+.wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+#page-words h1{margin-bottom:12px}
+.wordsdeck{position:sticky;top:10px;z-index:6;background:rgba(255,255,255,.9);
+ -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+ border:1px solid rgba(12,20,37,.08);border-radius:24px;padding:8px;
+ box-shadow:0 14px 34px -22px rgba(12,20,37,.35),0 1px 3px rgba(12,20,37,.05)}
+body.night .wordsdeck{background:rgba(13,22,40,.9);border-color:rgba(255,255,255,.09);
+ box-shadow:0 16px 36px -20px rgba(0,0,0,.7)}
+.deckrow{display:flex;align-items:center;gap:6px;position:relative}
+.seg3{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,1fr);position:relative;
+ background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:3px;height:42px}
+body.night .seg3{background:#0a1428;border-color:#22365f}
+.seg3:before{content:"";position:absolute;top:3px;left:3px;height:34px;width:calc((100% - 6px)/3);
+ border-radius:99px;background:var(--ink);transform:translateX(calc(var(--seg,0)*100%));
+ transition:transform .4s cubic-bezier(.32,.72,0,1)}
+body.night .seg3:before{background:#eef2ff}
+.seg3 button{position:relative;z-index:1;border:0;background:none;height:34px;padding:0 2px;
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
+ font-size:12.5px;font-weight:900;color:var(--mut);cursor:pointer;line-height:1;
+ transition:color .3s ease}
+.seg3 button.on{color:#fff}body.night .seg3 button.on{color:#0c1425}
+.seg3 button small{font-size:10.5px;font-weight:900;opacity:.65;line-height:1}
+.deckbtn{position:relative;flex:0 0 auto;width:38px;height:38px;border-radius:50%;
+ border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;padding:0;
+ display:grid;place-items:center;transition:transform .16s ease,background-color .3s ease,color .3s ease,border-color .3s ease}
+.deckbtn:active{transform:scale(.9)}
+.deckbtn svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:2;
+ stroke-linecap:round;stroke-linejoin:round}
+body.night .deckbtn{background:#16233f;border-color:#2a3d66;color:#eef2ff}
+.deckbtn.hasq,.deckbtn.hasf{background:var(--blue);border-color:var(--blue);color:#fff}
+.deckbtn .qdot{position:absolute;top:1px;right:1px;width:9px;height:9px;border-radius:50%;
+ background:var(--coral);border:2px solid #fff;display:none}
+body.night .deckbtn .qdot{border-color:#0d1628}
+.deckbtn.hasq .qdot{display:block}
+#filterBadge{top:-5px;right:-5px;min-width:18px;height:18px;font-size:10.5px}
+#voiceSearchBtn.rec{background:var(--coral);border-color:var(--coral);color:#fff;animation:pulse 1.1s infinite}
+.wordsdeck #typefilter{padding:8px 1px 1px;gap:6px;align-items:center;
+ -webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.wordsdeck .fchip{height:34px;min-height:34px;padding:0 13px;font-size:12.5px;box-shadow:none}
+.wordsdeck .fchip.on{background:var(--blue);border-color:var(--blue)}
+/* expanding search: a small icon that unfolds across the deck row */
+.searchlayer{position:absolute;inset:0;display:flex;align-items:center;gap:8px;z-index:3;
+ visibility:hidden;opacity:0;clip-path:inset(0 0 0 calc(100% - 122px) round 99px);
+ transition:clip-path .44s cubic-bezier(.32,.72,0,1),opacity .22s ease,visibility 0s .44s}
+.wordsdeck.searching .searchlayer{visibility:visible;opacity:1;clip-path:inset(0 0 0 0 round 99px);
+ transition:clip-path .44s cubic-bezier(.32,.72,0,1),opacity .18s ease}
+.wordsdeck.searching .seg3,.wordsdeck.searching .deckbtn{opacity:0;pointer-events:none;transform:scale(.97)}
+.seg3,.deckbtn{transition:opacity .25s ease,transform .3s cubic-bezier(.32,.72,0,1)}
+.searchfield{flex:1;min-width:0;height:42px;display:flex;align-items:center;gap:8px;
+ background:var(--soft);border:1.5px solid var(--blue);border-radius:99px;padding:0 6px 0 14px}
+body.night .searchfield{background:#0a1428}
+.searchfield>svg{width:17px;height:17px;flex:0 0 auto;fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linecap:round}
+.searchfield input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:16px;color:var(--ink);padding:0}
+.searchfield input::placeholder{color:#8494b3}
+#searchClear{flex:0 0 auto;width:30px;height:30px;border:0;border-radius:50%;background:rgba(12,20,37,.08);
+ color:var(--ink);cursor:pointer;display:none;place-items:center;padding:0}
+body.night #searchClear{background:rgba(255,255,255,.14);color:#eef2ff}
+#searchClear svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.searchfield.hasq #searchClear{display:grid}
+#searchCancel{flex:0 0 auto;border:0;background:none;color:var(--blue);font-size:13.5px;font-weight:900;
+ cursor:pointer;padding:0 4px;height:42px;display:inline-flex;align-items:center;line-height:1}
+body.night #searchCancel{color:#9db8ff}
+#bankSec,#secMine,#secTrain{scroll-margin-top:128px}
+.activefilter{margin-top:10px}
+/* integrated word card: the topic colour IS the card */
+.bank .tile.wordcard{border:0;border-radius:26px;padding:16px;color:#fff;overflow:hidden;isolation:isolate;
+ box-shadow:0 18px 32px -20px rgba(12,20,37,.55)}
+.bank .tile.wordcard:before{content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(165deg,rgba(255,255,255,.16),transparent 42%,rgba(0,0,0,.3))}
+.bank .tile.wordcard.v-daily{background:linear-gradient(140deg,#1d46c4,#3f74e8)}
+.bank .tile.wordcard.v-feelings{background:linear-gradient(140deg,#a62e57,#d94f7d)}
+.bank .tile.wordcard.v-social{background:linear-gradient(140deg,#c73e1d,#ef6a3a)}
+.bank .tile.wordcard.v-gym{background:linear-gradient(140deg,#087a52,#149e6e)}
+.bank .tile.wordcard.v-work{background:linear-gradient(140deg,#4636a8,#6d58d6)}
+.bank .tile.wordcard.v-travel{background:linear-gradient(140deg,#00616e,#0d93a5)}
+.bank .tile.wordcard.v-money{background:linear-gradient(140deg,#7d5c00,#b8890f)}
+.bank .tile.wordcard.v-study{background:linear-gradient(140deg,#2b3a42,#4d6572)}
+.bank .tile.wordcard.v-expressions{background:linear-gradient(140deg,#c73e1d,#ef6a3a)}
+.bank .tile.wordcard.v-native{background:linear-gradient(140deg,#b93a1c,#e85d33)}
+.bank .tile.wordcard.v-sayit{background:linear-gradient(140deg,#0c1425,#2c3d63)}
+.bank .tile.wordcard.v-idioms{background:linear-gradient(140deg,#5e35b1,#8561e0)}
+.bank .tile.wordcard.v-mine{background:linear-gradient(140deg,#0c1425,#2c3d63)}
+body.night .bank .tile.wordcard{filter:saturate(.94) brightness(.92)}
+.wordcard .wm{position:absolute;top:-14px;right:6px;font-size:84px;font-weight:900;line-height:1;
+ letter-spacing:-.05em;color:rgba(255,255,255,.14);pointer-events:none}
+.wordcard .tiletop{align-items:center;gap:9px;position:relative}
+.wordcard .topicic{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+ background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28)}
+.wordcard .topicic svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.9;
+ stroke-linecap:round;stroke-linejoin:round}
+.wordcard .tag{color:rgba(255,255,255,.88);filter:none!important;line-height:1.25}
+.wordcard .tag:before{background:#fff}
+.wordcard .lvl{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.bank .tile.wordcard h2{color:#fff;font-size:24px;margin-top:12px;position:relative}
+.bank .tile.wordcard .def{color:rgba(255,255,255,.85);margin-top:5px}
+.wordcard .ar{color:#fff;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 10px;
+ width:fit-content;margin-top:8px;font-size:12.5px}
+.bank .tile.wordcard .ex{color:#fff;font-weight:700;margin-top:9px}
+.bank .tile.wordcard .use{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);
+ color:rgba(255,255,255,.94);border-radius:14px}
+.bank .tile.wordcard .use b{color:#ffe1a8}
+.wordcard .acts{padding-top:14px}
+.wordcard .acts .pill{height:37px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+ color:#fff;gap:6px}
+.wordcard .acts .pill.add{background:#fff;border-color:#fff;color:#0c1425}
+.wordcard .acts .pill.add.mine{background:#0d9d6c;border-color:#0d9d6c;color:#fff}
+.wordcard .acts .pill.fav.on{background:#fff;border-color:#fff;color:#c73e1d}
+.wordcard .acts .pill:active{transform:scale(.95)}
+@media(max-width:380px){.bank .tile.wordcard h2{font-size:21px}.seg3 button{font-size:11.5px;gap:4px}
+ .deckbtn{width:36px;height:36px}.searchlayer{clip-path:inset(0 0 0 calc(100% - 116px) round 99px)}}
+/* floating bar: tabs + add on the right, shrinks on scroll down */
+nav#nav{left:12px;right:12px;width:min(406px,calc(100% - 24px));margin-inline:auto;transform:none;
+ bottom:calc(12px + env(safe-area-inset-bottom));border-radius:30px;border:1px solid rgba(12,20,37,.08);
+ padding:8px 10px;gap:6px;align-items:center;
+ box-shadow:0 20px 44px -18px rgba(12,20,37,.35),0 2px 8px rgba(12,20,37,.07);
+ transition:transform .4s cubic-bezier(.32,.72,0,1),opacity .3s ease,padding .4s cubic-bezier(.32,.72,0,1)}
+body.night nav#nav{border-color:rgba(255,255,255,.1);box-shadow:0 22px 46px -18px rgba(0,0,0,.75)}
+nav#nav button[data-page]{flex:1;min-width:0;min-height:50px;gap:2px;border-radius:20px;
+ transition:min-height .4s cubic-bezier(.32,.72,0,1),gap .4s cubic-bezier(.32,.72,0,1),color .3s ease}
+nav#nav .ind{left:10px;top:8px;width:calc((100% - 78px)/4);height:34px;
+ transition:transform .44s cubic-bezier(.32,.72,0,1),top .4s cubic-bezier(.32,.72,0,1),height .4s cubic-bezier(.32,.72,0,1)}
+nav#nav .ind:before{width:min(62px,92%);height:34px;transition:transform .26s ease,background-color .45s ease,height .4s cubic-bezier(.32,.72,0,1)}
+nav#nav .nic{height:34px;width:100%;transition:height .4s cubic-bezier(.32,.72,0,1)}
+nav#nav .lbl{display:block;line-height:1;max-height:14px;opacity:1;overflow:hidden;
+ transition:max-height .4s cubic-bezier(.32,.72,0,1),opacity .28s ease}
+nav#nav .badge{top:0;right:calc(50% - 27px)}
+#navAdd{flex:0 0 auto;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;padding:0;
+ background:linear-gradient(145deg,#ff6a4a,var(--coral));color:#fff;display:grid;place-items:center;
+ box-shadow:0 10px 22px -8px rgba(255,90,60,.65),inset 0 1px 0 rgba(255,255,255,.35);
+ transition:width .4s cubic-bezier(.32,.72,0,1),height .4s cubic-bezier(.32,.72,0,1),transform .16s ease}
+#navAdd:active{transform:scale(.9)}
+#navAdd svg{width:23px;height:23px;display:block;fill:none;stroke:currentColor;stroke-width:2.5;
+ stroke-linecap:round;transition:transform .35s cubic-bezier(.34,1.4,.4,1)}
+#navAdd.open svg{transform:rotate(45deg)}
+nav#nav.compact{padding:5px 10px;transform:translateY(3px)}
+nav#nav.compact button[data-page]{min-height:42px;gap:0}
+nav#nav.compact .nic{height:30px}
+nav#nav.compact .lbl{max-height:0;opacity:0}
+nav#nav.compact .ind{top:5px;height:30px}
+nav#nav.compact .ind:before{height:30px}
+nav#nav.compact #navAdd{width:44px;height:44px}
+body.kb nav#nav{transform:translateY(150%);opacity:0;pointer-events:none}
+body:has(dialog[open]) nav#nav{transform:translateY(150%);opacity:0;pointer-events:none}
+#clipChip{bottom:calc(96px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){
+ .searchlayer,.wordsdeck.searching .searchlayer,.seg3:before,nav#nav,nav#nav button[data-page],
+ nav#nav .ind,nav#nav .ind:before,nav#nav .nic,nav#nav .lbl,#navAdd,#navAdd svg{transition:none}}
+
+/* fixes from screenshot pass */
+.wordcard .tag{display:block;min-width:0;overflow:hidden}
+.wordcard .tag:before{display:none}
+.wordcard .lvl{flex:0 0 auto;margin-left:auto;position:relative;z-index:1}
+nav#nav button[data-page]{overflow:hidden}
+@media(max-width:380px){.wordcard .acts .pill{font-size:11.5px;gap:4px;padding:0 2px}.wordcard .acts .pill .icn{width:14px;height:14px}.wordcard .acts .pill .icn svg{width:14px;height:14px}
+ .wordcard .tag{font-size:9.5px;letter-spacing:.06em}.wordcard .topicic{width:34px;height:34px}}
 </style></head><body>
 <div class="wrap">
 <header><div class="logo"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4M9.5 7v10M14 4.5v15M18.5 9v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M14 4.5v15" stroke="#ff5a3c" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></i><div class="brand"><b>Say It</b><div class="stats"><span class="stat" id="stDay"><i class="ic ic-fire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1-4 2 1.5 3 3.5 3 6a8 8 0 1 1-16 0c0-5 5-6 8-9z"/></svg></i><b>Day 1</b></span><span class="stat" id="stMin"><i class="ic ic-mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><b>0 min</b></span></div></div></div>
@@ -858,13 +1014,29 @@ dialog#filterDlg[open]{animation:sheetUp .34s cubic-bezier(.3,.75,.25,1)}
 <!-- ===== WORDS : specialized, direct sections ===== -->
 <main class="page" id="page-words">
 <h1>Words, <em>yours first.</em></h1>
-<p class="sub">Your words, then the bank, then training. Nothing to dig for.</p>
 
-<nav class="jumpnav" aria-label="Words sections">
-  <button onclick="jumpTo('secMine')">Mine &amp; due <small id="jumpMineCount">0</small></button>
-  <button onclick="jumpTo('bankSec')">Bank</button>
-  <button onclick="jumpTo('secTrain')">Train</button>
-</nav>
+<div class="wordsdeck" id="wordsDeck">
+  <div class="deckrow">
+    <div class="seg3" id="wordsSeg" role="tablist" aria-label="Words sections">
+      <button class="on" data-sec="secMine" onclick="wordsJump('secMine',0)">Mine <small id="jumpMineCount">0</small></button>
+      <button data-sec="bankSec" onclick="wordsJump('bankSec',1)">Bank <small id="bankCount"></small></button>
+      <button data-sec="secTrain" onclick="wordsJump('secTrain',2)">Train</button>
+    </div>
+    <button class="deckbtn" id="searchBtn" onclick="openSearch()" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="qdot"></span></button>
+    <button class="deckbtn" id="voiceSearchBtn" onclick="voiceSearch()" aria-label="Voice search"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button class="deckbtn" id="filterBtn" onclick="openFilters()" aria-label="Filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg><span id="filterBadge" hidden></span></button>
+    <div class="searchlayer" id="searchLayer">
+      <div class="searchfield" id="searchField">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="search" placeholder="Search English or Arabic…" autocomplete="off" enterkeyhint="search"
+          oninput="bankShown=30;searchUI();renderBank()" onkeydown="if(event.key==='Enter'){this.blur();collapseSearch()}">
+        <button id="searchClear" onclick="clearSearch()" aria-label="Clear search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <button id="searchCancel" onclick="closeSearch()">Cancel</button>
+    </div>
+  </div>
+  <div class="filterrow" id="typefilter" aria-label="Type"></div>
+</div>
 
 <div class="sec secanchor" id="secMine"><h3>Mine &amp; due tonight</h3><span id="mineCount">0 words</span></div>
 <section class="wall">
@@ -883,9 +1055,7 @@ dialog#filterDlg[open]{animation:sheetUp .34s cubic-bezier(.3,.75,.25,1)}
 </section>
 <section class="bank" id="myWords" style="margin-top:var(--gap)"></section>
 
-<div class="sec" id="bankSec"><h3>Word bank</h3><span id="bankCount"></span></div>
-<div class="searchrow"><input class="search" id="search" placeholder="Search English or Arabic…" oninput="bankShown=30;renderBank()"><button class="voicebtn" id="voiceSearchBtn" onclick="voiceSearch()" aria-label="Voice search"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="filterbtn" id="filterBtn" onclick="openFilters()" aria-label="Filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg><span id="filterBadge" hidden></span></button></div>
-<div class="filterrow" id="typefilter" aria-label="Type"></div>
+<div id="bankSec"></div>
 <div class="activefilter" id="activeFilter" hidden></div>
 <section class="bank" id="bank"></section>
 <dialog id="filterDlg" aria-label="Filters">
@@ -946,7 +1116,7 @@ dialog#filterDlg[open]{animation:sheetUp .34s cubic-bezier(.3,.75,.25,1)}
 <h1>Say it, <em>out loud.</em></h1>
 <p class="sub">One topic, your voice, instant correction.</p>
 <nav class="jumpnav" aria-label="Talk sections">
-  <button onclick="jumpTo('talkHero')">Talk</button>
+  <button onclick="jumpTo('talkHero')"><span class="lbl">Talk</span></button>
   <button onclick="jumpTo('secTopics')">Topics</button>
   <button onclick="jumpTo('shadowTile')">Shadow</button>
   <button onclick="jumpTo('mistakesTile')">Fix it</button>
@@ -1297,6 +1467,7 @@ dialog#filterDlg[open]{animation:sheetUp .34s cubic-bezier(.3,.75,.25,1)}
   <button onclick="jumpTo('setVoice')">Voice</button>
   <button onclick="jumpTo('setDay')">Your day</button>
   <button onclick="jumpTo('setNotif')">Notifications</button>
+  <button onclick="jumpTo('setSync')">Sync</button>
   <button onclick="jumpTo('setData')">Your data</button>
 </nav>
 
@@ -1349,7 +1520,20 @@ dialog#filterDlg[open]{animation:sheetUp .34s cubic-bezier(.3,.75,.25,1)}
     <span><input class="settime" type="time" id="setQuietFrom" onchange="setSetting('quietFrom',this.value)">
     <input class="settime" type="time" id="setQuietTo" onchange="setSetting('quietTo',this.value)"></span></div>
   <div class="acts"><button class="pill add" onclick="testReminder()">Test with my word</button></div>
-  <p style="margin-top:10px">Native notifications while the app is closed, and sync across devices, come with the full build.</p>
+  <p style="margin-top:10px">Reminders fire from the app. Push while closed needs the Cloudflare address below plus notification permission.</p>
+</article>
+
+<div class="sec secanchor" id="setSync"><h3>Sync &amp; updates</h3><span>cloudflare · encrypted</span></div>
+<article class="tile wide">
+  <div class="setrow"><div class="st"><b>Content updates</b><span id="contentVer">New words arrive without updating the app.</span></div>
+    <button class="pill add" onclick="checkContent(true)">Check</button></div>
+  <div class="setrow"><div class="st"><b>Sync code</b><span id="cloudStatus">Your words, encrypted with this code before they leave the device.</span></div></div>
+  <div class="memrow" style="margin:4px 0 10px"><input id="syncCode" placeholder="your-sync-code" autocomplete="off" autocapitalize="none">
+    <button class="pill" onclick="createSyncCode()">Create</button></div>
+  <div class="memrow" style="margin:0 0 10px"><input id="cloudUrl" placeholder="https://say-it.…workers.dev" autocomplete="off" autocapitalize="none" inputmode="url">
+    <button class="pill" onclick="saveCloudFields()">Save</button></div>
+  <div class="acts"><button class="pill add" onclick="saveCloudFields();syncNow(false)">Sync now</button></div>
+  <p style="margin-top:10px">The server only ever sees encrypted data. Lose the code and the cloud copy cannot be read — export a backup too.</p>
 </article>
 
 <div class="sec secanchor" id="setData"><h3>Your data</h3><span>backup · delete</span></div>
@@ -1367,13 +1551,12 @@ dialog#filterDlg[open]{animation:sheetUp .34s cubic-bezier(.3,.75,.25,1)}
 </div>
 
 <nav id="nav"><span class="ind" id="navInd"></span>
-  <button class="on" data-page="today" onclick="go('today')"><span class="nic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Today</button>
-  <button data-page="words" onclick="go('words')"><span class="nic aa">Aa</span>Words<span class="badge" id="dueBadge" style="display:none">0</span></button>
-  <button data-page="talk" onclick="go('talk')"><span class="nic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>Talk</button>
-  <button data-page="progress" onclick="go('progress')"><span class="nic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-7"/></svg></span>Progress</button>
+  <button class="on" data-page="today" onclick="go('today')"><span class="nic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span class="lbl">Today</span></button>
+  <button data-page="words" onclick="go('words')"><span class="nic aa">Aa</span><span class="lbl">Words</span><span class="badge" id="dueBadge" style="display:none">0</span></button>
+  <button data-page="talk" onclick="go('talk')"><span class="nic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="lbl">Talk</span></button>
+  <button data-page="progress" onclick="go('progress')"><span class="nic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-7"/></svg></span><span class="lbl">Progress</span></button>
+  <button id="navAdd" onclick="openAdd()" aria-label="Add a word you met"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 </nav>
-
-<button id="quickAdd" onclick="openAdd()" aria-label="Add a word you met"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <button id="clipChip" onclick="clipAdd()" style="display:none"></button>
 <dialog id="addDlg"><h3>Add your word</h3><p>Any word, expression or sentence you meet. Meaning, example and where it is said — <b>before</b> saving. Nothing is saved unseen.</p>
 <div class="memrow" style="margin:0 0 12px"><input id="ownWord" placeholder="Type or paste a word you met…" autocomplete="off" oninput="ownAuto()" onpaste="setTimeout(ownAuto,30)">
@@ -1456,7 +1639,7 @@ function go(p,fromHistory){
   try{if(navigator.userActivation&&navigator.userActivation.hasBeenActive)navigator.vibrate&&navigator.vibrate(8)}catch(e){}
   document.querySelectorAll('.page').forEach(x=>{const on=x.id==='page-'+p;x.classList.toggle('on',on);
     x.classList.remove('enter-r','enter-l');if(on){void x.offsetWidth;x.classList.add(dir)}});
-  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.page===p));
+  document.querySelectorAll('#nav button[data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===p));
   $('gearBtn').classList.toggle('on',p==='settings');
   moveInd();window.scrollTo(0,scrollPos[p]||0);
   if(p==='progress'){renderProgress();renderPath()} if(p==='words'){renderBank();renderMineWords();renderReview()}
@@ -1489,7 +1672,7 @@ function toggleTheme(){
 function mineWords(){return Object.keys(S.mine)}
 function addMine(w,ar,ex){
   const b=bankFind(w);
-  if(!S.mine[w]){S.mine[w]={ar:ar||(b?b.ar:''),ex:ex||(b?b.ex:''),stage:0,due:'tonight 9:40',dueAt:0,used:0,pack:b?b.pack:'mine',lv:b?b.lv:''};logAct('words')}
+  if(!S.mine[w]){S.mine[w]={ar:ar||(b?b.ar:''),ex:ex||(b?b.ex:''),addedAt:Date.now(),stage:0,due:'tonight 9:40',dueAt:0,used:0,pack:b?b.pack:'mine',lv:b?b.lv:''};logAct('words')}
   save();renderAll();
 }
 function toggleMine(btn){
@@ -1530,9 +1713,9 @@ function guess(btn,right){
 /* add your word: translate + preview BEFORE saving */
 let pending=null;
 function openAdd(){pending=null;const pv=$('previewBox');pv.style.display='none';pv.classList.remove('show');$('addBtn').textContent='Translate & preview';$('ownWord').value='';
-  armTrap();$('quickAdd').classList.add('open');$('addDlg').showModal();setTimeout(()=>$('ownWord').focus(),60)}
+  armTrap();$('navAdd').classList.add('open');$('addDlg').showModal();setTimeout(()=>$('ownWord').focus(),60)}
 function closeAdd(saved){
-  $('quickAdd').classList.remove('open');
+  $('navAdd').classList.remove('open');
   const d=$('addDlg');if(d.open)d.close();
   if(!saved)pending=null;
   document.body.classList.remove('kb');
@@ -1594,6 +1777,7 @@ function renderFilters(){
   $('levelfilter').innerHTML=lv.map(([k,l])=>'<button class="fchip'+(levelFilter===k?' on':'')+'" onclick="levelFilter=\''+k+'\';bankShown=30;renderFilters();renderBank()">'+l+'</button>').join('');
   const active=(levelFilter!=='all'?1:0)+(pack!=='all'?1:0);
   const badge=$('filterBadge');if(badge){badge.hidden=!active;badge.textContent=active}
+  const fb=$('filterBtn');if(fb)fb.classList.toggle('hasf',!!active)
   const parts=[];if(levelFilter!=='all')parts.push(levelFilter);
   if(pack!=='all')parts.push(pack==='station'?'My station':pack==='fav'?'Favourites':(PACKLABEL[pack]||pack));
   const af=$('activeFilter');
@@ -1629,8 +1813,8 @@ const escq=s=>String(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'");
 function tileHTML(x){
   const on=!!S.mine[x.w],fav=!!S.fav[x.w];
   const typeLabel={word:'Word',expression:'Expression',sentence:'Sentence',idiom:'Idiom'}[x.type]||'Mine';
-  return '<article class="tile">'+visualHTML(x)
-    +'<div class="tiletop"><span class="tag">'+esc(PACKLABEL[x.pack]||x.pack)+'</span>'
+  return '<article class="tile wordcard v-'+(x.pack||'mine')+'"><span class="wm" aria-hidden="true">'+esc(x.w.charAt(0).toUpperCase())+'</span>'
+    +'<div class="tiletop"><span class="topicic" aria-hidden="true"><svg viewBox="0 0 24 24">'+(ICONS[x.pack]||ICONS.mine)+'</svg></span><span class="tag">'+esc({daily:'Daily life',feelings:'Feelings',social:'Friends & family',gym:'Health & gym',work:'Work',travel:'Travel & food',money:'Money',study:'Study & ideas',expressions:'Expressions',native:'Native & slang',sayit:'Say it',idioms:'Idioms',mine:'Mine'}[x.pack]||PACKLABEL[x.pack]||x.pack)+'</span>'
     +(x.lv?'<span class="lvl '+x.lv.toLowerCase()+'">'+x.lv+'</span>':'')+'</div>'
     +'<h2>'+esc(x.w)+'</h2>'
     +(x.def?'<p class="def">'+esc(x.def)+'</p>':'')
@@ -1663,13 +1847,13 @@ function bankList(){
   return list;
 }
 function resetBank(){pack='all';levelFilter='all';typeFilter='all';bankShown=30;
-  const si=$('search');if(si)si.value='';renderFilters();renderPacks();renderBank()}
+  const si=$('search');if(si)si.value='';searchUI();renderFilters();renderPacks();renderBank()}
 function openBank(kind){
   /* One tap from Home or Words straight to a ready-filtered list. */
   const map={word:['all','word'],expression:['all','expression'],slang:['all','slang'],
              sentence:['all','sentence'],idiom:['all','idiom'],all:['all','all']};
   const m=map[kind]||map.all;pack=m[0];typeFilter=m[1];levelFilter='all';bankShown=30;
-  const si=$('search');if(si)si.value='';
+  const si=$('search');if(si)si.value='';searchUI();
   renderFilters();renderPacks();renderBank();
   if(curPage!=='words')go('words');
   setTimeout(()=>{const el=$('bankSec');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},90);
@@ -1686,7 +1870,7 @@ function renderBank(){
   $('bank').innerHTML=list.length?shown.map(tileHTML).join('')
     +(list.length>bankShown?'<button class="morebtn" onclick="bankShown+=30;renderBank()">Show more · '+(list.length-bankShown)+' left</button>':'')
     :'<div class="empty">No matches for this mix yet.<br><button class="pill add" onclick="resetBank()">Show everything · '+BANK.length+'</button></div>';
-  $('bankCount').textContent=list.length===BANK.length?BANK.length:list.length+' of '+BANK.length;
+  $('bankCount').textContent=list.length===BANK.length?BANK.length:list.length;
 }
 function toggleFav(w,btn){const on=!S.fav[w];on?S.fav[w]=1:delete S.fav[w];save();
   if(on&&btn){btn.classList.add('on','pop');setTimeout(()=>{renderPacks();renderBank()},420)}
@@ -1841,9 +2025,9 @@ async function toggleNight(el){
 /* voice search */
 function voiceSearch(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const btn=$('voiceSearchBtn');
-  if(!SR){toast('Voice search needs Chrome — type the word for now');$('search').focus();return}
+  if(!SR){toast('Voice search needs Chrome — type the word for now');openSearch();return}
   const r=new SR();r.lang='en-US';btn.classList.add('rec');toast('Say the word…');
-  r.onresult=e=>{const t=e.results[0][0].transcript.trim().toLowerCase();$('search').value=t;renderBank();
+  r.onresult=e=>{const t=e.results[0][0].transcript.trim().toLowerCase();$('search').value=t;bankShown=30;searchUI();renderBank();collapseSearch();
     toast('Searching: '+t)};
   r.onend=()=>btn.classList.remove('rec');r.onerror=()=>{btn.classList.remove('rec');toast('Didn’t catch that — try again')};
   r.start();
@@ -2247,9 +2431,10 @@ function vrGrade(g){S.vrDone=(S.vrDone||0)+1;
 window.addEventListener('popstate',()=>{
   trapArmed=false;
   if(suppressPop){suppressPop=false;armTrap();return}
+  if($('wordsDeck')&&$('wordsDeck').classList.contains('searching')){closeSearch();armTrap();return}
   const fd=$('filterDlg');if(fd&&fd.open){fd.close();armTrap();return}
   const d=$('addDlg');
-  if(d&&d.open){d.close();pending=null;$('quickAdd').classList.remove('open');document.body.classList.remove('kb');armTrap();return}
+  if(d&&d.open){d.close();pending=null;$('navAdd').classList.remove('open');document.body.classList.remove('kb');armTrap();return}
   try{if(typeof diaryRec!=='undefined'&&diaryRec&&diaryRec.state==='recording'){diaryRec.stop();armTrap();return}}catch(e){}
   try{if(typeof mediaRec!=='undefined'&&mediaRec&&mediaRec.state==='recording'){mediaRec.stop();armTrap();return}}catch(e){}
   if(stationLayer&&curPage==='progress'){stationLayer=false;curStation=null;
@@ -2753,7 +2938,7 @@ armTrap();
   document.addEventListener('focusin',e=>{
     const t=e.target;if(!/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
     if(kbScroll===null)kbScroll=window.scrollY;if(coarse)setKb(true);
-    if(!$('addDlg').open)setTimeout(()=>{const r=t.getBoundingClientRect();
+    if(!$('addDlg').open&&t.id!=='search')setTimeout(()=>{const r=t.getBoundingClientRect();
       const vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
       if(r.bottom>vh-24||r.top<70)t.scrollIntoView({behavior:'smooth',block:'center'})},320);
   });
@@ -2763,30 +2948,208 @@ armTrap();
       const target=kbScroll;kbScroll=null;[420,850].forEach(ms=>setTimeout(()=>{if(!focusedInput())window.scrollTo({top:target,behavior:'instant'})},ms))}},120);
   });
 })();
-</script><script>
-if('serviceWorker' in navigator){
-  var __reloaded=false;
-  navigator.serviceWorker.addEventListener('controllerchange',function(){
-    if(__reloaded)return; __reloaded=true;
-    try{if(sessionStorage.getItem('sayit-sw-reloaded'))return;sessionStorage.setItem('sayit-sw-reloaded','1');}catch(e){}
-    location.reload();
-  });
-  window.addEventListener('load',function(){
-    navigator.serviceWorker.register('sw.js').then(function(r){r.update();}).catch(function(){});
-  });
-}
 </script>
 
 <script>
-/* FAB dodge: if the + would cover a visible button, slide it up-left */
-(function(){var fab=document.getElementById('quickAdd');if(!fab)return;var tick=false;
-function check(){tick=false;var r=fab.getBoundingClientRect();var hit=false;
-var els=document.querySelectorAll('.page.on .pill,.page.on .opts button,.page.on .quick,.page.on .fchip');
-for(var i=0;i<els.length;i++){var b=els[i].getBoundingClientRect();
-if(b.width&&b.bottom>0&&b.top<innerHeight&&b.left<r.right-6&&b.right>r.left+6&&b.top<r.bottom-6&&b.bottom>r.top+6){hit=true;break}}
-fab.classList.toggle('dodge',hit)}
-function queue(){if(!tick){tick=true;requestAnimationFrame(check)}}
-addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);
-setInterval(check,900);check()})();
+/* Words deck: expanding search, segment scroll-spy; bar shrinks on scroll down */
+function searchUI(){const q=($('search').value||'').trim();
+  $('searchBtn').classList.toggle('hasq',!!q);
+  $('searchField').classList.toggle('hasq',!!q)}
+function openSearch(){$('wordsDeck').classList.add('searching');setSeg(1);
+  const el=$('bankSec');if(el&&el.getBoundingClientRect().top>190)
+    window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.scrollY-122));
+  setTimeout(()=>$('search').focus({preventScroll:true}),90)}
+function collapseSearch(){$('wordsDeck').classList.remove('searching');searchUI()}
+function clearSearch(){$('search').value='';bankShown=30;searchUI();renderBank();$('search').focus()}
+function closeSearch(){$('search').value='';bankShown=30;collapseSearch();renderBank();
+  if(document.activeElement===$('search'))$('search').blur()}
+function setSeg(i){const seg=$('wordsSeg');if(!seg)return;seg.style.setProperty('--seg',i);
+  seg.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i))}
+function wordsJump(id,i){setSeg(i);const el=$(id);if(!el)return;
+  const y=el.getBoundingClientRect().top+window.scrollY-122;
+  window.scrollTo({top:Math.max(0,y),behavior:document.body.classList.contains('reduce-motion')?'auto':'smooth'})}
+(function(){const ids=['secMine','bankSec','secTrain'];let tick=false;
+  function spy(){tick=false;if(curPage!=='words')return;
+    let best=0;ids.forEach((id,i)=>{const el=$(id);
+      if(el&&el.getBoundingClientRect().top<=170)best=i});setSeg(best)}
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(spy)}},{passive:true})})();
+/* bottom bar: one smooth shrink scrolling down, back on scroll up or stop */
+(function(){const nav=$('nav');let lastY=window.scrollY,acc=0,stopT=null;
+  const reduce=()=>document.body.classList.contains('reduce-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  addEventListener('scroll',()=>{const y=window.scrollY,dy=y-lastY;lastY=y;
+    clearTimeout(stopT);stopT=setTimeout(()=>nav.classList.remove('compact'),850);
+    if(reduce()||document.body.classList.contains('kb')){nav.classList.remove('compact');acc=0;return}
+    if(y<90){nav.classList.remove('compact');acc=0;return}
+    acc=(Math.sign(dy)===Math.sign(acc))?acc+dy:dy;
+    if(acc>26){nav.classList.add('compact');acc=0}
+    else if(acc<-14){nav.classList.remove('compact');acc=0}},{passive:true})})();
+</script>
+
+<script>
+/* ===== Cloud layer: content updates + encrypted sync (Cloudflare Worker) =====
+   Content: content/updates.json is fetched versioned; new words merge into the
+   bank with no code update. Muse publishes by pushing that file to the repo;
+   Cloudflare (Workers Builds) redeploys and the app picks it up.
+   Sync: a code generated on this device encrypts the state (AES-GCM) before
+   it leaves; the Worker only stores ciphertext under SHA-256(code). */
+const CLOUD_KEY='sayit.cloud.v1';
+let cloudCfg={url:'',code:'',rev:0,lastSync:0,contentVersion:0};
+try{cloudCfg=Object.assign(cloudCfg,JSON.parse(localStorage.getItem(CLOUD_KEY)||'{}'))}catch(e){}
+function cloudSaveCfg(){localStorage.setItem(CLOUD_KEY,JSON.stringify(cloudCfg));renderCloud()}
+function cloudBase(){return (cloudCfg.url||'').replace(/\/+$/,'')}
+function cloudStatus(msg){const el=$('cloudStatus');if(el)el.textContent=msg}
+function renderCloud(){
+  const st=$('cloudStatus');if(!st)return;
+  const codeEl=$('syncCode');if(codeEl&&document.activeElement!==codeEl)codeEl.value=cloudCfg.code||'';
+  const urlEl=$('cloudUrl');if(urlEl&&document.activeElement!==urlEl)urlEl.value=cloudCfg.url||'';
+  const cv=$('contentVer');if(cv)cv.textContent='Content v'+(cloudCfg.contentVersion||1)+' · '+BANK.length+' items';
+  st.textContent=cloudCfg.code
+    ?(cloudCfg.lastSync?'Synced '+new Date(cloudCfg.lastSync).toLocaleString():'Sync code ready — tap Sync now')
+    :'No sync code yet — create one here, enter it on your other device.';
+}
+/* stamp local changes + debounce sync */
+S._sync=S._sync||{updatedAt:0};S.tomb=S.tomb||{mine:{},fav:{}};
+const _saveLocal=save;let _lastSer='',syncTimer=null;
+save=function(){const ser=JSON.stringify(S,(k,v)=>k==='_sync'?undefined:v);
+  if(ser!==_lastSer){_lastSer=ser;S._sync.updatedAt=Date.now()}
+  _saveLocal();
+  if(cloudCfg.code&&cloudBase()){clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(true),4000)}};
+/* tombstones so deletions travel instead of resurrecting */
+const _toggleMine=toggleMine;toggleMine=function(btn){const w=btn.dataset.word;
+  if(S.mine[w])S.tomb.mine[w]=Date.now();else delete S.tomb.mine[w];_toggleMine(btn)};
+const _toggleFav=toggleFav;toggleFav=function(w,btn){
+  if(S.fav[w])S.tomb.fav[w]=Date.now();else delete S.tomb.fav[w];_toggleFav(w,btn)};
+/* ---- content updates ---- */
+function applyContent(items){
+  let added=0;const seen=new Set(BANK.map(x=>x.w.toLowerCase()+'|'+x.type));
+  for(const it of items||[]){
+    if(!it||!it.w||!it.type||!it.pack)continue;
+    const k=it.w.toLowerCase()+'|'+it.type;
+    if(seen.has(k)){const old=BANK.find(x=>x.w.toLowerCase()+'|'+x.type===k);
+      if(old)Object.assign(old,it);continue}
+    seen.add(k);BANK.push(it);added++}
+  return added}
+async function checkContent(manual){
+  try{
+    const base=cloudBase();
+    const r=await fetch((base?base+'/content/updates':'content/updates.json')+'?v='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);
+    const j=await r.json();
+    if(j.version>(cloudCfg.contentVersion||0)){
+      const added=applyContent(j.items);
+      cloudCfg.contentVersion=j.version;cloudSaveCfg();
+      localStorage.setItem('sayit.content.v1',JSON.stringify(j));
+      renderFilters();renderBank();renderPacks();
+      if(added)toast(added+' new '+(added===1?'word':'words')+' arrived — content v'+j.version);
+      else if(manual)toast('Content updated to v'+j.version);
+    }else if(manual)toast('Content is up to date · v'+(cloudCfg.contentVersion||j.version||1));
+  }catch(e){if(manual)toast('No connection — content updates when you are back online')}
+  renderCloud()}
+/* cached content applies instantly, offline included */
+try{const cached=JSON.parse(localStorage.getItem('sayit.content.v1')||'null');
+  if(cached&&cached.items)applyContent(cached.items)}catch(e){}
+/* ---- encrypted sync ---- */
+const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function syncId(code){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('sayit:'+code));
+  return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function syncKey(code,id){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:unb64(btoa(id.slice(0,32))),iterations:120000,hash:'SHA-256'},
+    base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function encryptState(code,id){
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},await syncKey(code,id),
+    new TextEncoder().encode(JSON.stringify(S)));
+  return{iv:b64(iv),data:b64(data)}}
+async function decryptState(code,id,payload){
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(payload.iv)},
+    await syncKey(code,id),unb64(payload.data));
+  return JSON.parse(new TextDecoder().decode(plain))}
+function mergeState(remote){
+  if(!remote||typeof remote!=='object')return;
+  const newer=(remote._sync&&remote._sync.updatedAt||0)>=(S._sync.updatedAt||0);
+  const tomb={mine:Object.assign({},S.tomb.mine,(remote.tomb||{}).mine),
+              fav:Object.assign({},S.tomb.fav,(remote.tomb||{}).fav)};
+  const mine={};
+  for(const w of new Set([...Object.keys(S.mine),...Object.keys(remote.mine||{})])){
+    const a=S.mine[w],b=(remote.mine||{})[w];
+    mine[w]=!a?b:!b?a:((b.stage||0)>(a.stage||0)||(b.used||0)>(a.used||0)?Object.assign({},a,b):Object.assign({},b,a));
+    if(tomb.mine[w]&&tomb.mine[w]>((mine[w]||{}).addedAt||0))delete mine[w]}
+  const fav=Object.assign({},remote.fav,S.fav);
+  for(const w of Object.keys(tomb.fav))delete fav[w];
+  const mistakes=Object.assign({},S.mistakes);
+  for(const k of Object.keys(remote.mistakes||{}))
+    if(!mistakes[k]||remote.mistakes[k].count>mistakes[k].count)mistakes[k]=remote.mistakes[k];
+  const activity=Object.assign({},S.activity);
+  for(const d of Object.keys(remote.activity||{})){activity[d]=activity[d]||{};
+    for(const k of Object.keys(remote.activity[d]))
+      activity[d][k]=Math.max(activity[d][k]||0,remote.activity[d][k]||0)}
+  const diary=[...(S.diary||[])];
+  for(const e of remote.diary||[])
+    if(!diary.some(x=>x.date===e.date&&x.text===e.text))diary.push(e);
+  const skills=Object.assign({},S.skills);
+  for(const k of Object.keys(remote.skills||{}))skills[k]=Math.max(skills[k]||0,remote.skills[k]||0);
+  const keep={mine,fav,mistakes,activity,diary,skills,tomb,
+    days:[...new Set([...(S.days||[]),...(remote.days||[])])],
+    spokenSec:Math.max(S.spokenSec||0,remote.spokenSec||0),
+    reviews:Math.max(S.reviews||0,remote.reviews||0),
+    right:Math.max(S.right||0,remote.right||0),
+    achSeen:[...new Set([...(S.achSeen||[]),...(remote.achSeen||[])])]};
+  if(newer){const {mine:_,fav:__,tomb:___,...rest}=remote;Object.assign(S,rest)}
+  Object.assign(S,keep);
+  S._sync.updatedAt=Math.max(S._sync.updatedAt||0,(remote._sync||{}).updatedAt||0);
+}
+let syncing=false;
+async function syncNow(silent){
+  if(syncing)return;
+  if(!cloudCfg.code){if(!silent)toast('Create or enter a sync code first');return}
+  if(!cloudBase()){if(!silent)toast('Add your Cloudflare address first — Settings → Sync & updates');return}
+  syncing=true;cloudStatus('Syncing…');
+  try{
+    const id=await syncId(cloudCfg.code),url=cloudBase()+'/sync/'+id;
+    const got=await fetch(url,{cache:'no-store'});
+    let remoteRev=0;
+    if(got.ok){const j=await got.json();remoteRev=j.rev||0;
+      if(j.payload)mergeState(await decryptState(cloudCfg.code,id,j.payload))}
+    else if(got.status!==404)throw new Error('pull '+got.status);
+    const payload=await encryptState(cloudCfg.code,id);
+    const put=await fetch(url,{method:'PUT',headers:{'content-type':'application/json'},
+      body:JSON.stringify({baseRev:remoteRev,payload})});
+    if(put.status===409){syncing=false;return syncNow(silent)}
+    if(!put.ok)throw new Error('push '+put.status);
+    const res=await put.json();
+    cloudCfg.rev=res.rev;cloudCfg.lastSync=Date.now();cloudSaveCfg();
+    _lastSer=JSON.stringify(S,(k,v)=>k==='_sync'?undefined:v);_saveLocal();applyTheme();renderAll();renderSettings();renderCloud();
+    if(!silent)toast('Synced — your words are safe on both devices');
+  }catch(e){cloudStatus('Offline or unreachable — will sync when you are back');
+    if(!silent)toast('Sync needs connection — nothing lost, it retries')}
+  syncing=false}
+function createSyncCode(){
+  const words=['duck','river','gym','book','night','wave','stone','light','road','star'];
+  const pick=()=>words[Math.floor(Math.random()*words.length)];
+  cloudCfg.code=pick()+'-'+pick()+'-'+Math.floor(1000+Math.random()*9000)+'-'+pick();
+  cloudCfg.rev=0;cloudSaveCfg();
+  toast('Sync code created — enter it on your other device')}
+function saveCloudFields(){
+  cloudCfg.url=($('cloudUrl').value||'').trim();
+  const code=($('syncCode').value||'').trim().toLowerCase();
+  if(code&&code!==cloudCfg.code){cloudCfg.code=code;cloudCfg.rev=0}
+  cloudSaveCfg();toast('Saved');syncNow(true);checkContent(false)}
+addEventListener('online',()=>{checkContent(false);syncNow(true)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkContent(false);syncNow(true)}});
+/* ---- PWA: install + smooth updates ---- */
+if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){
+  let refreshing=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(refreshing)return;refreshing=true;location.reload()});
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;
+      w.addEventListener('statechange',()=>{
+        if(w.state==='installed'&&navigator.serviceWorker.controller)
+          toast('New version ready — reopen Say It to update')})});
+  }).catch(()=>{});
+}
+renderCloud();checkContent(false);syncNow(true);
 </script>
 </body></html>

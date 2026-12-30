@@ -28,5 +28,46 @@
    "type": "image/png",
    "purpose": "maskable"
   }
+ ],
+ "id": ".",
+ "description": "Your words, today. B1 to B2, native-like English including slang.",
+ "categories": [
+  "education"
+ ],
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "shortcuts": [
+  {
+   "name": "My words",
+   "url": "./#words",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Talk",
+   "url": "./#talk",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Progress",
+   "url": "./#progress",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
  ]
 }
