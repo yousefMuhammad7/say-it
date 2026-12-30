@@ -9,5 +9,7 @@ A personal English-learning app that takes you from B1 to B2 and toward native-l
 - Articles, short stories and interest reads at your level
 - Real data only — starts at Day 1, everything comes from your own use
 
-Installable PWA. Open the live link in Chrome on Android and choose
+Installable PWA — live at https://say-it.yousefmuhammad217.workers.dev
+(the primary install link, served by Cloudflare with content updates and
+encrypted sync). Open it in Chrome on Android and choose
 "Install app" / "Add to Home screen".

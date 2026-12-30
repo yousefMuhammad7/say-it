@@ -15,8 +15,9 @@ New words/expressions/slang reach the installed app **without a code update**:
 4. The app checks the feed on open / back-online / return-to-app, merges new
    items into the bank, caches them for offline, and toasts "N new words".
 
-Until Cloudflare is connected, the same feed already works from GitHub Pages:
-the app fetches `content/updates.json` relative to wherever it is served.
+Deployed 2026-12-31 at https://say-it.yousefmuhammad217.workers.dev —
+the primary install link. Workers Builds is connected to this repo, so
+every push redeploys automatically.
 
 ## Sync (private by design)
 
