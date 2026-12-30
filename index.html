@@ -705,6 +705,44 @@ body.night .secin span{color:var(--mut)}
 .jumpnav button .nic{display:none}
 .jumpnav button small{display:inline;margin-left:5px}
 .pathmore{width:100%;margin-top:10px}
+
+/* --- one-line chips 2026-12-31: every chip row on the same line ---
+   .jumpnav is a <nav>, so the bottom-bar rule nav button{flex-direction:column}
+   stacked label over count. Force row direction + one fixed height everywhere. */
+.jumpnav{align-items:center}
+.jumpnav button,.fchip,.pack,.quick,.seg button,.methods span,.sched span,.chips span,.count,.ret{
+ flex-direction:row;align-items:center;justify-content:center;white-space:nowrap;line-height:1}
+.jumpnav button{height:37px;min-height:37px;padding:0 15px;gap:5px}
+.jumpnav button small,.fchip small,.pack small,.quick small{display:inline;margin:0;line-height:1}
+.fchip{display:inline-flex;height:36px;min-height:36px;padding:0 14px;gap:5px}
+.pack{height:36px;min-height:36px;padding:0 14px}
+.quick{height:37px;min-height:37px;padding-top:0;padding-bottom:0}
+.seg button{display:inline-flex;height:32px;min-height:32px;padding:0 13px}
+.methods span,.sched span{min-height:32px}
+.filterrow,.packrow,.quickrow{align-items:center}
+
+/* FAB never covers a button: it dodges up-left when it would overlap one */
+#quickAdd.dodge{transform:scale(.88);opacity:.25;pointer-events:none}
+body.kb #quickAdd.dodge{transform:translateY(18px) scale(.85)}
+.hero .pill{white-space:nowrap}
+@media(max-width:380px){.hero .acts{gap:6px;flex-wrap:nowrap}.hero .pill{padding:0 8px;font-size:11.5px}.hero .pill.go{font-size:12.5px;flex:1 1 auto;min-width:0}}
+
+/* --- clean bank 2026-12-31: search + one type row + one filter sheet --- */
+.filterbtn{position:relative;width:52px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);cursor:pointer;flex:0 0 auto;display:grid;place-items:center;padding:0}
+.filterbtn svg{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+body.night .filterbtn{background:#111a2e;border-color:#26324e}
+#filterBadge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--coral);color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center;line-height:1}
+#filterBadge[hidden]{display:none}
+.filterrow.wrap{flex-wrap:wrap;overflow:visible}
+.flabel{font-size:11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#8494b3;margin:16px 0 2px}
+body.night .flabel{color:#93a5c9}
+.activefilter{display:flex;align-items:center;gap:8px;margin:8px 2px 0;font-size:12.5px;font-weight:800;color:var(--mut)}
+.activefilter[hidden]{display:none}
+.activefilter button{border:0;background:var(--soft);color:var(--ink);border-radius:99px;height:28px;padding:0 12px;font-weight:900;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;white-space:nowrap;line-height:1}
+body.night .activefilter button{background:#182540}
+dialog#filterDlg{border-radius:26px 26px 0 0;padding:22px 20px calc(30px + env(safe-area-inset-bottom));width:min(430px,100vw);max-width:100vw;margin:auto auto 0;max-height:82dvh;overflow:auto}
+dialog#filterDlg[open]{animation:sheetUp .34s cubic-bezier(.3,.75,.25,1)}
+@media(prefers-reduced-motion:reduce){dialog#filterDlg[open]{animation:none}}
 </style></head><body>
 <div class="wrap">
 <header><div class="logo"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4M9.5 7v10M14 4.5v15M18.5 9v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M14 4.5v15" stroke="#ff5a3c" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></i><div class="brand"><b>Say It</b><div class="stats"><span class="stat" id="stDay"><i class="ic ic-fire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1-4 2 1.5 3 3.5 3 6a8 8 0 1 1-16 0c0-5 5-6 8-9z"/></svg></i><b>Day 1</b></span><span class="stat" id="stMin"><i class="ic ic-mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><b>0 min</b></span></div></div></div>
@@ -722,16 +760,6 @@ body.night .secin span{color:var(--mut)}
   <button class="pt" onclick="document.querySelector('.tomorrow').scrollIntoView({behavior:'smooth',block:'center'})"><span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/></svg></span><small>Tomorrow</small><em>locked</em></button>
 </div>
 
-<div class="quicklbl">Jump in · one tap</div><div class="quickrow" data-quickrow></div>
-<div class="quickrow hubrow" aria-label="Everything, one tap">
-<button class="quick" onclick="goTo('words','voiceReviewTile')"><i style="background:#2456e6"></i>Voice review</button>
-<button class="quick" onclick="goTo('talk','shadowTile')"><i style="background:#0d7a55"></i>Shadow</button>
-<button class="quick" onclick="goTo('talk','readsTile')"><i style="background:#00838f"></i>Reads</button>
-<button class="quick" onclick="goTo('talk','diaryTile')"><i style="background:#5b4bc4"></i>Diary</button>
-<button class="quick" onclick="goTo('talk','mistakesTile')"><i style="background:#c2436b"></i>My mistakes</button>
-<button class="quick" onclick="go('achievements')"><i style="background:#a67c00"></i>Achievements</button>
-<button class="quick" onclick="go('settings')"><i style="background:#8494b3"></i>Settings</button>
-</div>
 <section class="wall" aria-label="Today's word wall">
   <article class="tile hero">
     <span class="tag">Word of today · daily life</span>
@@ -834,8 +862,7 @@ body.night .secin span{color:var(--mut)}
 
 <nav class="jumpnav" aria-label="Words sections">
   <button onclick="jumpTo('secMine')">Mine &amp; due <small id="jumpMineCount">0</small></button>
-  <button onclick="jumpTo('secJump')">Jump in</button>
-  <button onclick="jumpTo('bankSec')">Bank <small>1703</small></button>
+  <button onclick="jumpTo('bankSec')">Bank</button>
   <button onclick="jumpTo('secTrain')">Train</button>
 </nav>
 
@@ -856,17 +883,21 @@ body.night .secin span{color:var(--mut)}
 </section>
 <section class="bank" id="myWords" style="margin-top:var(--gap)"></section>
 
-<div class="sec secanchor" id="secJump"><h3>Jump in · one tap</h3><span>words · expressions · slang</span></div>
-<div class="quickrow" data-quickrow></div>
-
-<div class="sec" id="bankSec"><h3>Word bank · B1 → B2</h3><span id="bankCount">loading…</span></div>
-<div class="banktools"><span>Meanings in Arabic — your choice</span><button class="pill" id="arBtn" onclick="toggleArabic()">Show Arabic</button></div>
-<div class="searchrow"><input class="search" id="search" placeholder="Search English or Arabic…" oninput="bankShown=30;renderBank()"><button class="voicebtn" id="voiceSearchBtn" onclick="voiceSearch()" aria-label="Voice search"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
-<div class="filterrow" id="levelfilter" aria-label="Level filter"></div>
-<div class="filterrow" id="typefilter" aria-label="Type filter"></div>
-<div class="packrow" id="packrow"></div>
+<div class="sec" id="bankSec"><h3>Word bank</h3><span id="bankCount"></span></div>
+<div class="searchrow"><input class="search" id="search" placeholder="Search English or Arabic…" oninput="bankShown=30;renderBank()"><button class="voicebtn" id="voiceSearchBtn" onclick="voiceSearch()" aria-label="Voice search"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="filterbtn" id="filterBtn" onclick="openFilters()" aria-label="Filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg><span id="filterBadge" hidden></span></button></div>
+<div class="filterrow" id="typefilter" aria-label="Type"></div>
+<div class="activefilter" id="activeFilter" hidden></div>
 <section class="bank" id="bank"></section>
-<p class="srcnote">Levels: CEFR-J Wordlist v1.5 (Tono Laboratory, Tokyo University of Foreign Studies — free for research &amp; commercial use with citation). Expressions, idioms &amp; sentences are original, levelled by CEFR B1/B2 descriptors. Every card shows where it is said.</p>
+<dialog id="filterDlg" aria-label="Filters">
+  <h3>Filters</h3>
+  <div class="flabel">Level</div><div class="filterrow wrap" id="levelfilter"></div>
+  <div class="flabel">Topic</div><div class="filterrow wrap" id="packrow"></div>
+  <div class="flabel">Meanings</div>
+  <button class="pill" id="arBtn" onclick="toggleArabic()">Show Arabic</button>
+  <button class="save" style="margin-top:18px" onclick="closeFilters()">Done</button>
+  <button class="ghost" onclick="resetBank()">Reset all</button>
+</dialog>
+<p class="srcnote">Levels: CEFR-J Wordlist v1.5 (TUFS, with citation). Expressions &amp; slang are original, levelled by CEFR.</p>
 
 <div class="sec secanchor" id="secTrain"><h3>Train them</h3><span>recall · voice · practice</span></div>
 <article class="tile wide memlab" id="reviewTile">
@@ -1556,16 +1587,25 @@ async function previewOwn(){
 
 /* words: packs, search, bank, mine, review */
 function renderFilters(){
+  const tp=[['all','All'],['word','Words'],['expression','Expressions'],['slang','Native & slang'],['sentence','Sentences'],['idiom','Idioms']];
+  const cnt=k=>k==='all'?BANK.length:k==='slang'?BANK.filter(x=>x.pack==='native').length:BANK.filter(x=>x.type===k).length;
+  $('typefilter').innerHTML=tp.map(([k,l])=>'<button class="fchip'+(typeFilter===k?' on':'')+'" onclick="typeFilter=\''+k+'\';bankShown=30;renderFilters();renderBank()">'+l+(k==='all'?'':' <small>'+cnt(k)+'</small>')+'</button>').join('');
   const lv=[['all','All levels'],['B1','B1'],['B2','B2']];
-  $('levelfilter').innerHTML=lv.map(([k,l])=>'<button class="fchip'+(levelFilter===k?' on':'')+'" onclick="levelFilter=\''+k+'\';bankShown=30;renderFilters();renderBank()">'+l+' <small>'+(k==='all'?BANK.length:BANK.filter(x=>x.lv===k).length)+'</small></button>').join('');
-  const tp=[['all','All'],['word','Words'],['expression','Expressions'],['sentence','Sentences'],['idiom','Idioms & proverbs']];
-  $('typefilter').innerHTML=tp.map(([k,l])=>'<button class="fchip'+(typeFilter===k?' on':'')+'" onclick="typeFilter=\''+k+'\';bankShown=30;renderFilters();renderBank()">'+l+' <small>'+(k==='all'?BANK.length:BANK.filter(x=>x.type===k).length)+'</small></button>').join('');
+  $('levelfilter').innerHTML=lv.map(([k,l])=>'<button class="fchip'+(levelFilter===k?' on':'')+'" onclick="levelFilter=\''+k+'\';bankShown=30;renderFilters();renderBank()">'+l+'</button>').join('');
+  const active=(levelFilter!=='all'?1:0)+(pack!=='all'?1:0);
+  const badge=$('filterBadge');if(badge){badge.hidden=!active;badge.textContent=active}
+  const parts=[];if(levelFilter!=='all')parts.push(levelFilter);
+  if(pack!=='all')parts.push(pack==='station'?'My station':pack==='fav'?'Favourites':(PACKLABEL[pack]||pack));
+  const af=$('activeFilter');
+  if(af){af.hidden=!parts.length;af.innerHTML=parts.length?'<span>'+parts.join(' · ')+'</span><button onclick="pack=\'all\';levelFilter=\'all\';bankShown=30;renderFilters();renderPacks();renderBank()">Clear ×</button>':''}
 }
+function openFilters(){armTrap();const d=$('filterDlg');if(d&&!d.open)d.showModal()}
+function closeFilters(){const d=$('filterDlg');if(d&&d.open)d.close()}
 function renderPacks(){
-  $('packrow').innerHTML='<button class="pack'+(pack==='all'?' on':'')+'" onclick="resetBank()">All topics <small>'+BANK.length+'</small></button>'
-    +'<button class="pack'+(pack==='station'?' on':'')+'" onclick="pack=\'station\';bankShown=30;renderPacks();renderBank()">My station <small>'+stationBank().length+'</small></button>'
-    +PACKS.map(([k,label])=>'<button class="pack'+(pack===k?' on':'')+'" onclick="pack=\''+k+'\';bankShown=30;renderPacks();renderBank()"><span class="pdot" style="background:'+PACKCOLOR[k]+'"></span>'+label+' <small>'+BANK.filter(x=>x.pack===k).length+'</small></button>').join('')
-    +'<button class="pack'+(pack==='fav'?' on':'')+'" onclick="pack=\'fav\';bankShown=30;renderPacks();renderBank()"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg></span>Favourites <small>'+Object.keys(S.fav).length+'</small></button>';
+  $('packrow').innerHTML='<button class="pack'+(pack==='all'?' on':'')+'" onclick="pack=\'all\';bankShown=30;renderFilters();renderPacks();renderBank()">All topics</button>'
+    +'<button class="pack'+(pack==='station'?' on':'')+'" onclick="pack=\'station\';bankShown=30;renderFilters();renderPacks();renderBank()">My station <small>'+stationBank().length+'</small></button>'
+    +PACKS.map(([k,label])=>'<button class="pack'+(pack===k?' on':'')+'" onclick="pack=\''+k+'\';bankShown=30;renderFilters();renderPacks();renderBank()"><span class="pdot" style="background:'+PACKCOLOR[k]+'"></span>'+label+' <small>'+BANK.filter(x=>x.pack===k).length+'</small></button>').join('')
+    +'<button class="pack'+(pack==='fav'?' on':'')+'" onclick="pack=\'fav\';bankShown=30;renderFilters();renderPacks();renderBank()"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg></span>Favourites <small>'+Object.keys(S.fav).length+'</small></button>';
 }
 const ICN={play:'<span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>',plus:'<span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>',check:'<span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>',heart:'<span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg></span>',mic:'<span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>'};
 const ICONS={
@@ -1617,7 +1657,7 @@ function bankList(){
   else if(pack==='station')list=stationBank();
   else if(pack!=='all')list=list.filter(x=>x.pack===pack);
   if(levelFilter!=='all')list=list.filter(x=>x.lv===levelFilter);
-  if(typeFilter!=='all')list=list.filter(x=>x.type===typeFilter);
+  if(typeFilter==='slang')list=list.filter(x=>x.pack==='native');else if(typeFilter!=='all')list=list.filter(x=>x.type===typeFilter);
   if(q)list=list.filter(x=>x.w.toLowerCase().includes(q)||x.ar.includes(q)||x.def.toLowerCase().includes(q));
   if(!q&&pack==='all'&&typeFilter==='all')list=diverseMix(list.slice());
   return list;
@@ -1626,7 +1666,7 @@ function resetBank(){pack='all';levelFilter='all';typeFilter='all';bankShown=30;
   const si=$('search');if(si)si.value='';renderFilters();renderPacks();renderBank()}
 function openBank(kind){
   /* One tap from Home or Words straight to a ready-filtered list. */
-  const map={word:['all','word'],expression:['all','expression'],slang:['native','all'],
+  const map={word:['all','word'],expression:['all','expression'],slang:['all','slang'],
              sentence:['all','sentence'],idiom:['all','idiom'],all:['all','all']};
   const m=map[kind]||map.all;pack=m[0];typeFilter=m[1];levelFilter='all';bankShown=30;
   const si=$('search');if(si)si.value='';
@@ -1639,18 +1679,14 @@ const QUICK=[['word','Words','#2456e6',x=>x.type==='word'],
   ['slang','Native & slang','#e04a2a',x=>x.pack==='native'],
   ['sentence','Sentences','#0c1425',x=>x.type==='sentence'],
   ['idiom','Idioms','#7c4dff',x=>x.type==='idiom']];
-function renderQuick(){
-  const html=QUICK.map(([k,label,color,test])=>'<button class="quick" onclick="openBank(\''+k+'\')"><i style="background:'+color+'"></i>'+label+' <small>'+BANK.filter(test).length+'</small></button>').join('');
-  document.querySelectorAll('[data-quickrow]').forEach(el=>el.innerHTML=html);
-}
+function renderQuick(){}
 function renderBank(){
   const list=bankList();
   const shown=list.slice(0,bankShown);
   $('bank').innerHTML=list.length?shown.map(tileHTML).join('')
     +(list.length>bankShown?'<button class="morebtn" onclick="bankShown+=30;renderBank()">Show more · '+(list.length-bankShown)+' left</button>':'')
     :'<div class="empty">No matches for this mix yet.<br><button class="pill add" onclick="resetBank()">Show everything · '+BANK.length+'</button></div>';
-  const b1=BANK.filter(x=>x.lv==='B1').length,b2=BANK.length-b1;
-  $('bankCount').textContent=list.length+' shown · '+BANK.length+' total · B1 '+b1+' · B2 '+b2;
+  $('bankCount').textContent=list.length===BANK.length?BANK.length:list.length+' of '+BANK.length;
 }
 function toggleFav(w,btn){const on=!S.fav[w];on?S.fav[w]=1:delete S.fav[w];save();
   if(on&&btn){btn.classList.add('on','pop');setTimeout(()=>{renderPacks();renderBank()},420)}
@@ -2211,6 +2247,7 @@ function vrGrade(g){S.vrDone=(S.vrDone||0)+1;
 window.addEventListener('popstate',()=>{
   trapArmed=false;
   if(suppressPop){suppressPop=false;armTrap();return}
+  const fd=$('filterDlg');if(fd&&fd.open){fd.close();armTrap();return}
   const d=$('addDlg');
   if(d&&d.open){d.close();pending=null;$('quickAdd').classList.remove('open');document.body.classList.remove('kb');armTrap();return}
   try{if(typeof diaryRec!=='undefined'&&diaryRec&&diaryRec.state==='recording'){diaryRec.stop();armTrap();return}}catch(e){}
@@ -2223,7 +2260,7 @@ window.addEventListener('popstate',()=>{
 });
 /* Esc / native dialog cancel = same as back for the sheet */
 document.addEventListener('DOMContentLoaded',()=>{const d=$('addDlg');
-  if(d)d.addEventListener('cancel',e=>{e.preventDefault();closeAdd()})});
+  if(d)d.addEventListener('cancel',e=>{e.preventDefault();closeAdd()});const fd=$('filterDlg');if(fd)fd.addEventListener('cancel',e=>{e.preventDefault();closeFilters()})});
 
 /* ===== 2) My mistakes notebook: collected from his speech/writing, trained with spacing ===== */
 S.mistakes=S.mistakes||{};
@@ -2738,5 +2775,18 @@ if('serviceWorker' in navigator){
     navigator.serviceWorker.register('sw.js').then(function(r){r.update();}).catch(function(){});
   });
 }
+</script>
+
+<script>
+/* FAB dodge: if the + would cover a visible button, slide it up-left */
+(function(){var fab=document.getElementById('quickAdd');if(!fab)return;var tick=false;
+function check(){tick=false;var r=fab.getBoundingClientRect();var hit=false;
+var els=document.querySelectorAll('.page.on .pill,.page.on .opts button,.page.on .quick,.page.on .fchip');
+for(var i=0;i<els.length;i++){var b=els[i].getBoundingClientRect();
+if(b.width&&b.bottom>0&&b.top<innerHeight&&b.left<r.right-6&&b.right>r.left+6&&b.top<r.bottom-6&&b.bottom>r.top+6){hit=true;break}}
+fab.classList.toggle('dodge',hit)}
+function queue(){if(!tick){tick=true;requestAnimationFrame(check)}}
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);
+setInterval(check,900);check()})();
 </script>
 </body></html>
