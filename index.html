@@ -101,6 +101,7 @@ body:not(.showar) .ar{display:none}
 .sayrow input{flex:1;padding:13px 16px;border:1.5px solid #33456b;border-radius:99px;font-size:16px;min-width:0;background:#16223d;color:#fff}
 .sayrow input::placeholder{color:#8fa3c8}
 .sayrow button{border:0;background:var(--blue);color:#fff;border-radius:99px;padding:0 20px;font-weight:800;cursor:pointer}
+.qmeta{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.qmeta span{font-size:11px;font-weight:800;padding:4px 8px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}.qchips{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.qchips button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:99px;padding:8px 11px;font-weight:800}.qchips button:disabled{opacity:.35}.qbuilt{min-height:42px;border:1px dashed var(--line);border-radius:14px;padding:10px 12px;font-weight:800;color:var(--ink)}.qcount{font-size:12px;color:var(--mut);font-weight:700;margin-top:6px}
 .feedback{margin-top:12px;font-size:13.5px;line-height:1.55;display:none;border-radius:16px;padding:13px 15px;color:var(--ink)}
 .feedback.show{display:block}.feedback.good{background:#e7f7f0}.feedback.fix{background:#fff1ec}
 .feedback b.good{color:var(--green)}.feedback b.bad{color:#b23a22}
@@ -1046,11 +1047,7 @@ body.night #updateDlg .upd-chips span{background:#eef2ff;color:#0c1425}
   <article class="tile guess">
     <span class="tag" style="color:#ff5a3c" id="guessTag">Finish it · +1 word</span>
     <h2>“I was so <span class="blank" id="blank">?</span> after the gym.”</h2>
-    <div class="opts" id="guessOpts">
-      <button onclick="guess(this,false)">hungry-ish</button>
-      <button onclick="guess(this,true)">exhausted</button>
-      <button onclick="guess(this,false)">figure out</button>
-    </div>
+    <div class="opts" id="guessOpts"></div>
     <p id="guessMsg" style="display:none"></p>
   </article>
 
@@ -1097,7 +1094,7 @@ body.night #updateDlg .upd-chips span{background:#eef2ff;color:#0c1425}
   <article class="tile pick blue">
     <span class="tag" style="color:#2456e6">Daily challenge</span>
     <h2 style="font-size:17px" id="challengeTitle">Use 3 words out loud</h2><p id="challengeMsg">figure out · exhausted · by the way — in one minute.</p>
-    <div class="acts"><button class="pill add" id="challengeBtn" onclick="go('talk')">Start</button></div>
+    <div class="acts"><button class="pill add" id="challengeBtn" onclick="go('talk')">Start</button><button class="pill" id="qChallengeBtn" onclick="startQChallenge()">5 questions</button></div><div id="qChallengeBox"></div>
   </article>
   <article class="tile pick mint">
     <span class="tag" style="color:#0d7a55">Shadowing</span>
@@ -1216,13 +1213,9 @@ body.night #updateDlg .upd-chips span{background:#eef2ff;color:#0c1425}
     </div>
   </article>
 <article class="tile wide" id="practiceTile" style="margin-top:var(--gap)">
-    <div class="tiletop"><span class="tag" style="color:#0d7a55">Practice lab · every shape, one path</span><span class="lvl b1" id="exScore">0 right</span></div>
-    <p id="exKind" style="font-weight:900;color:var(--ink)">Match · recall · order · dictation · native</p>
-    <p class="vrprompt" id="exPrompt">Same station words, a new shape each time. Wrong returns tomorrow in another shape.</p>
-    <div class="opts" id="exOpts" style="grid-template-columns:1fr"></div>
-    <div class="memrow" id="exTypeRow" style="display:none"><input id="exInput" placeholder="Type it…" autocomplete="off" onkeydown="if(event.key==='Enter')exCheckType()">
-    <button class="pill add" onclick="exCheckType()">Check</button></div>
-    <div class="feedback" id="exFeedback"></div>
+    <div class="tiletop"><span class="tag" style="color:#0d7a55">Practice lab · <span id="qTotal">10,000+</span> questions</span><span class="lvl b1" id="exScore">0 right</span></div>
+    <p id="exKind" style="font-weight:900;color:var(--ink)">Blank · meaning · listen · order · write · native · slang</p>
+    <p class="vrprompt" id="exPrompt">Station first, then your level. Solved today never repeats today.</p><div id="exBox"></div>
     <div class="acts"><button class="pill add" id="exStart" onclick="exNext()">Start practice</button>
     <button class="pill" id="exListen" onclick="exListen()" style="display:none">Listen</button></div>
   </article>
@@ -1403,7 +1396,7 @@ body.night #updateDlg .upd-chips span{background:#eef2ff;color:#0c1425}
       <div><b>3′</b><span>speak</span></div>
     </div>
     <p style="margin-top:10px">12 minutes: listen → read → write → speak, same words. Night review 9:40.</p>
-    <div class="acts"><button class="pill add" onclick="stationCheck()">Station check · 5 questions</button></div>
+    <div class="acts"><button class="pill add" onclick="stationCheck()">Station check · 10 questions</button></div>
     <div id="checkBox"></div>
     <div class="pathlist" id="pathList"></div>
   </article>
@@ -1417,7 +1410,7 @@ body.night #updateDlg .upd-chips span{background:#eef2ff;color:#0c1425}
     <p id="stRule"></p>
     <p class="ex" id="stExample" style="font-weight:700"></p>
     <div class="opts" id="stOpts" style="grid-template-columns:1fr"></div>
-    <div class="feedback" id="stFeedback"></div>
+    <div class="feedback" id="stFeedback"></div><h2 style="font-size:16px;margin-top:16px">Station questions · 10</h2><p id="stQMsg">Mixed shapes from this station. Solved today never repeats today.</p><div id="stationQBox"></div><div class="acts"><button class="pill add" id="stationQBtn" onclick="startStationQuestions()">Start 10</button></div>
     <h2 style="font-size:16px;margin-top:14px" id="stPron"></h2>
     <p class="shadowline" style="font-size:16px" id="stShadow"></p>
     <div class="acts">
@@ -1435,7 +1428,7 @@ body.night #updateDlg .upd-chips span{background:#eef2ff;color:#0c1425}
     <div class="storytext" id="storyText" style="display:none"></div>
     <p id="storyQ" style="margin-top:12px;font-weight:800;color:var(--ink)"></p>
     <div class="opts" id="storyOpts" style="grid-template-columns:1fr"></div>
-    <div class="feedback" id="storyFeedback"></div>
+    <div class="feedback" id="storyFeedback"></div><div id="storyQBox"></div>
     <h2 style="font-size:16px;margin-top:14px">Write · your turn</h2>
     <p id="storyWritePrompt"></p>
     <div class="memrow"><input id="storyWrite" placeholder="Write 1-2 sentences…" autocomplete="off" onkeydown="if(event.key==='Enter')storyWriteCheck()">
@@ -1746,7 +1739,8 @@ const BANK=(window.BANK2||[]).map(a=>({w:a[0],lv:a[1],type:a[2],pack:a[3],ar:a[4
 let pack='all',levelFilter='all',typeFilter='all',bankShown=30;
 const bankTotal=()=>BANK.length;
 const allBank=()=>BANK;
-const bankFind=w=>BANK.find(x=>x.w.toLowerCase()===String(w).toLowerCase());
+const BANK_MAP=new Map(BANK.map(x=>[x.w.toLowerCase(),x]));
+const bankFind=w=>BANK_MAP.get(String(w).toLowerCase())||BANK.find(x=>x.w.toLowerCase()===String(w).toLowerCase());
 
 /* navigation — one sliding indicator, single movement */
 const ORDER=['today','words','talk','progress'];let curPage='today';
@@ -1833,29 +1827,35 @@ function renderMine(){
     const t=stationTasks(cs);$('todayStationMsg').textContent=t.words+'/5 words · '+(t.grammar?'grammar ✓':'grammar')+' · '+(t.shadow?'shadow ✓':'shadow')+' · '+(t.speak?'talk ✓':'talk')}
   $('mineCount').textContent=n+(n===1?' word':' words');const jm=$('jumpMineCount');if(jm)jm.textContent=n;aliveGreeting();
 }
+function dailyFinishQ(){
+  S.daily[today]=S.daily[today]||{};
+  const g=S.daily[today].finishIt=S.daily[today].finishIt||{wrong:[]};
+  if(g.qid&&qBuild(g.qid))return qBuild(g.qid);
+  if(g.solved)return null;
+  const st=currentStation();
+  const ids=qPick({surface:'finish',count:1,types:['blank'],lv:st.lv,pack:st.pack,seed:today+':finish'});
+  g.qid=ids[0];save();return qBuild(g.qid);
+}
 function renderGuess(){
-  /* migration: solved before this fix existed — the word is already his
-     with the Finish-it sentence, so today counts as solved, no repeat */
   S.daily[today]=S.daily[today]||{};
   if(!S.daily[today].finishIt&&S.mine['exhausted']
      &&S.mine['exhausted'].ex==='I was so exhausted after the gym.'){
     S.daily[today].finishIt={solved:true,wrong:[],migrated:true};save()}
-  const g=S.daily[today].finishIt;const box=$('guessOpts');if(!box)return;
-  const btns=[...box.querySelectorAll('button')];
-  btns.forEach(b=>{b.classList.remove('right','wrong');b.disabled=false});
-  if(g&&g.wrong)g.wrong.forEach(w=>{const b=btns.find(x=>x.textContent.trim()===w);
-    if(b){b.classList.add('wrong');b.disabled=true}});
-  const msg=$('guessMsg'),tag=$('guessTag');
-  if(g&&g.solved){
-    $('blank').textContent='exhausted';
-    btns.forEach(b=>{b.disabled=true;
-      if(b.textContent.trim()==='exhausted')b.classList.add('right')});
-    if(tag)tag.textContent='Finish it · done ✓';
-    if(msg){msg.style.display='';msg.innerHTML='✓ Solved today — <b>exhausted</b> is yours and returns tonight 9:40 for review. New one tomorrow.'}
+  S.daily[today].finishIt=S.daily[today].finishIt||{wrong:[]};const g=S.daily[today].finishIt,box=$('guessOpts');if(!box)return;
+  const msg=$('guessMsg'),tag=$('guessTag'),h=box.previousElementSibling;
+  if(g&&g.solved&&!g.qid){
+    if(h)h.innerHTML='“I was so <span class="blank">exhausted</span> after the gym.”';
+    box.innerHTML='';if(tag)tag.textContent='Finish it · done ✓';
+    if(msg){msg.style.display='';msg.innerHTML='✓ Solved today — <b>exhausted</b> is yours and returns tonight 9:40. New one tomorrow.'}
   }else{
-    $('blank').textContent='?';
-    if(tag)tag.textContent='Finish it · +1 word';
-    if(msg)msg.style.display='none';
+    const q=dailyFinishQ();if(!q)return;
+    if(h)h.textContent='“'+q.prompt+'”';
+    if(tag)tag.textContent=(g.solved?'Finish it · done ✓':'Finish it · +1 word · '+q.lv);
+    box.innerHTML=q.options.map(o=>{
+      const wrong=(g.wrong||[]).includes(o),right=g.solved&&o===q.answer;
+      return '<button '+(wrong||g.solved?'disabled ':'')+'class="'+(right?'right':wrong?'wrong':'')+'" onclick="guess(this,\''+escq(o)+'\')">'+esc(o)+'</button>'}).join('');
+    if(msg){msg.style.display=g.solved?'':'none';
+      msg.innerHTML=g.solved?'✓ Solved today — <b>'+esc(q.x.w)+'</b> is yours and returns tonight 9:40. '+esc(q.why):''}
   }
   const ch=$('challengeTitle');
   if(ch){const secs=(S.activity[today]||{}).spokenSec||0,done=secs>=60;
@@ -1864,17 +1864,17 @@ function renderGuess(){
       ?'One minute of English spoken today — counted. Same time tomorrow.'
       :'figure out · exhausted · by the way — in one minute. ('+Math.min(60,secs)+' / 60 sec today)';
     $('challengeBtn').textContent=done?'Speak more':'Start'}
+  renderQChallenge();renderQuestionCounts();
 }
-function guess(btn,right){
-  S.daily[today]=S.daily[today]||{};
-  const g=S.daily[today].finishIt=S.daily[today].finishIt||{wrong:[]};
-  if(g.solved)return;
-  if(right){g.solved=true;g.at=Date.now();save();
-    addMine('exhausted','مرهق جدًا','I was so exhausted after the gym.');
-    renderGuess();speak('I was so exhausted after the gym.');
-    toast('✓ exhausted is yours — back tonight 9:40')}
-  else{const w=btn.textContent.trim();
-    if(!g.wrong.includes(w))g.wrong.push(w);
+function guess(btn,val){
+  const q=dailyFinishQ();if(!q)return;
+  const g=S.daily[today].finishIt;if(g.solved)return;
+  const ok=val===q.answer;
+  qRecord(q,ok,val,'finish');
+  if(ok){g.solved=true;g.at=Date.now();save();
+    addMine(q.x.w);renderGuess();speak(q.x.ex);
+    toast('✓ '+q.x.w+' is yours — back tonight 9:40')}
+  else{g.wrong=g.wrong||[];if(!g.wrong.includes(val))g.wrong.push(val);
     save();renderGuess();toast('Try again — one more')}
 }
 
@@ -2124,7 +2124,7 @@ function memNext(){
   }
 }
 function memGrade(g){
-  const m=S.mine[reviewWord];if(!m)return;
+  if(memStage!==2||!S.memSession)return;const m=S.mine[reviewWord];if(!m)return;
   m.stage=g===0?1:Math.min(5,(m.stage||0)+(g===2?2:1));m.used=(m.used||0)+1;
   m.due=INTERVALS[m.stage];m.dueAt=Date.now()+[0,1,3,7,14,30][m.stage]*864e5;
   S.memSession=null;save();
@@ -2400,8 +2400,8 @@ function stationBank(){
 function renderPath(){
   const list=$('pathList');if(!list)return;
   const cb=$('checkBox');
-  if(cb&&!checkQ.length&&S.lastCheck&&!cb.innerHTML)
-    cb.innerHTML='<div class="feedback show '+(S.lastCheck.right>=4?'good':'fix')+'"><b>'
+  if(cb&&!qSurface('check').ids.length&&S.lastCheck&&!cb.innerHTML)
+    cb.innerHTML='<div class="feedback show '+(S.lastCheck.right>=8?'good':'fix')+'"><b>'
       +S.lastCheck.right+' / '+S.lastCheck.total+' right</b> — last station check.'
       +(S.lastCheck.wrong.length?' Review: '+S.lastCheck.wrong.join(', ')+'.':'')+'</div>';
   const es=$('exScore');if(es)es.textContent=exRight+' right';
@@ -2456,7 +2456,7 @@ function renderStation(){renderStory();
   $('stPron').textContent='Pronunciation · '+st.pron;
   $('stShadow').textContent='“'+st.shadow+'”';
   $('stSpeak').textContent=st.speak;
-  $('stWordsBtn').textContent='Station words ('+st.lv+')';
+  $('stWordsBtn').textContent='Station words ('+st.lv+')';renderStationQuestions();const pth=S.path[st.n]||{};if(pth.sayText){$('stSay').value=pth.sayText;const sf2=$('stSayFeedback');sf2.className='feedback show '+(pth.sayFixed!==pth.sayText?'fix':'good');sf2.innerHTML=(pth.sayFixed!==pth.sayText?'<b class="bad">Native says it like this:</b> “'+esc(pth.sayFixed)+'”':'<b class="good">✓ Natural.</b> “'+esc(pth.sayText)+'”')+'<br>Saved — station talk counted.'}
 }
 function stationDrill(btn,i){
   const st=station(),ok=i===st.drill.a;
@@ -2480,7 +2480,7 @@ function stationSay(text){
   collectFixes(v,fixed,'station');
   const secs=Math.max(8,Math.round(v.split(/\s+/).length*1.4));
   S.spokenSec+=secs;logAct('spokenSec',secs);
-  const st=station();S.path[st.n]=S.path[st.n]||{};S.path[st.n].speak=true;save();
+  const st=station();S.path[st.n]=S.path[st.n]||{};const already=S.path[st.n].sayText===v&&S.path[st.n].sayDate===today;S.path[st.n].speak=true;S.path[st.n].sayText=v;S.path[st.n].sayFixed=fixed;S.path[st.n].sayDate=today;if(already){S.spokenSec-=secs;logAct('spokenSec',-secs)}save();
   const f=$('stSayFeedback');f.className='feedback show '+(notes.length?'fix':'good');
   f.innerHTML=(notes.length?'<b class="bad">Native says it like this:</b> “'+esc(fixed)+'”':'<b class="good">✓ Natural.</b> “'+esc(v)+'”')
     +'<br>Station talk counted · '+secs+' seconds.';
@@ -2496,7 +2496,7 @@ function stationMic(){
 }
 
 /* ===== shadowing: station line first, then bank sentences at his level ===== */
-let shadowItem=null,shadowIdx=0,myRecording=null,mediaRec=null,recChunks=[];
+let shadowItem=(S.shadowItem||null),shadowIdx=S.shadowIdx||0,myRecording=null,mediaRec=null,recChunks=[];
 function shadowPool(){
   const st=currentStation();
   const lines=BANK.filter(x=>(x.type==='sentence'||x.type==='expression')&&x.lv===st.lv);
@@ -2518,14 +2518,14 @@ function paintShadow(){
 }
 function openShadow(text){
   const b=BANK.find(x=>x.ex===text||x.w===text);
-  shadowItem={text,lv:b?b.lv:currentStation().lv,why:b?('From your bank · '+b.w+' — '+(PACKLABEL[b.pack]||b.pack)):'Copy the rhythm, stress and linking.'};
+  shadowItem={text,lv:b?b.lv:currentStation().lv,why:b?('From your bank · '+b.w+' — '+(PACKLABEL[b.pack]||b.pack)):'Copy the rhythm, stress and linking.'};S.shadowItem=shadowItem;save();
   go('talk');paintShadow();
   setTimeout(()=>$('shadowTile').scrollIntoView({behavior:'smooth',block:'center'}),90);
 }
 function shadowNext(){
   const pool=shadowPool();shadowIdx=(shadowIdx+1)%pool.length;
   const x=pool[shadowIdx];
-  shadowItem={text:x.type==='sentence'?x.w:x.ex,lv:x.lv,why:'Your level '+x.lv+' · '+x.w+' — '+(PACKLABEL[x.pack]||x.pack)};
+  shadowItem={text:x.type==='sentence'?x.w:x.ex,lv:x.lv,why:'Your level '+x.lv+' · '+x.w+' — '+(PACKLABEL[x.pack]||x.pack)};S.shadowItem=shadowItem;S.shadowIdx=shadowIdx;save();
   paintShadow();shadowPlay(.85);
 }
 function shadowPlay(rate){if(shadowItem)speak(shadowItem.text,rate)}
@@ -2588,6 +2588,7 @@ function vrStart(){
     :'Nothing due yet — start with today’s 3 words. They enter your review cycle.';
   vrNext();
 }
+function vrPersist(){S.vrSession={date:today,queue:vrQueue.slice(),word:vrWord,revealed:vrRevealed};save()}
 function vrNext(){
   if(!vrQueue.length){
     $('vrPrompt').textContent='Done ✓ Come back tonight 9:40.';
@@ -2596,7 +2597,7 @@ function vrNext(){
     $('vrReveal').style.display='none';$('vrTypeRow').style.display='none';
     $('vrGrades').style.display='none';vrWord=null;renderMine();return;
   }
-  vrWord=vrQueue.shift();vrRevealed=false;
+  vrWord=vrQueue.shift();vrRevealed=false;vrPersist();
   const d=memData(vrWord);
   const cloze=d.ex.replace(new RegExp(vrWord.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),'_____');
   $('vrPrompt').innerHTML='“'+esc(cloze).replace('_____','<span class="blank">?</span>')+'”';
@@ -2607,13 +2608,13 @@ function vrNext(){
   speak('Say the missing word. '+cloze.replace('_____','...'));
 }
 function vrCheck(v){
-  if(!vrWord)return;
+  if(!vrWord||vrRevealed)return;
   const ok=String(v||'').trim().toLowerCase().includes(vrWord.toLowerCase());
   vrReveal(ok?'✓ <b class="good">'+esc(vrWord)+'</b> — recalled by voice.':'It was <b class="bad">'+esc(vrWord)+'</b>. Say it once now — it returns tomorrow.',ok);
   S.reviews++;if(ok)S.right++;logAct('reviews');save();
 }
 function vrReveal(msg,ok){
-  if(vrRevealed)return;vrRevealed=true;
+  if(vrRevealed)return;vrRevealed=true;vrPersist();
   const d=memData(vrWord);
   const f=$('vrFeedback');f.className='feedback show '+(ok?'good':'fix');
   f.innerHTML=(msg||'<b>'+esc(vrWord)+'</b>')+'<br>“'+esc(d.ex)+'” <span class="ar" style="display:inline">'+esc(d.ar)+'</span>';
@@ -2629,7 +2630,7 @@ function vrMic(){
   r.onerror=()=>{b.classList.remove('rec');toast('Didn’t catch that — try again, or type it')};
   r.start();
 }
-function vrGrade(g){S.vrDone=(S.vrDone||0)+1;
+function vrGrade(g){if(!vrWord||!vrRevealed)return;vrRevealed=false;S.vrDone=(S.vrDone||0)+1;
   if(!S.mine[vrWord])addMine(vrWord);
   const m=S.mine[vrWord];
   m.stage=g===0?1:Math.min(5,(m.stage||0)+(g===2?2:1));m.used=(m.used||0)+1;
@@ -2855,7 +2856,7 @@ function story(){return STORIES[(station().n-1)%12]}
 function storyListen(rate){speak(story().t,rate||.94);logSkill('listen');toast('Listen first — catch the main idea 🎧')}
 function storyRead(){const el=$('storyText');el.textContent=story().t;el.style.display='block';
   $('storyReadBtn').textContent='Read again';logSkill('read')}
-function renderStory(){const st=story();if(!$('storyQ'))return;
+function renderStory(){const st=story();if(!$('storyQ'))return;setTimeout(renderStoryQuestions,0);const sw=(S.storyWrite||{})[station().n];if(sw){$('storyWrite').value=sw.text;const wf=$('storyWriteFeedback');wf.className='feedback show '+(sw.fixed!==sw.text?'fix':'good');wf.innerHTML=(sw.fixed!==sw.text?'<b class="bad">Native says it like this:</b> “'+esc(sw.fixed)+'”':'<b class="good">✓ Natural writing.</b> “'+esc(sw.text)+'”')+'<br>Saved — writing feeds speaking.'}
   $('storyText').style.display='none';$('storyReadBtn').textContent='Read it';
   $('storyQ').textContent=st.q;$('storyWritePrompt').textContent=st.w;
   $('storyFeedback').className='feedback';$('storyWriteFeedback').className='feedback';
@@ -2866,19 +2867,20 @@ function renderStory(){const st=story();if(!$('storyQ'))return;
   if(sd){const f=$('storyFeedback');f.className='feedback show '+(sd.ok?'good':'fix');
     f.innerHTML=sd.ok?'<b class="good">✓ Got it.</b> Now write yours below.'
       :'<b class="bad">Not quite.</b> Listen once more, then read.'}}
+function renderStoryQuestions(){const box=$('storyQBox');if(!box)return;const key='story'+station().n;let surf=qSurface(key);if(!surf.ids.length){const words=STORIES[(station().n-1)%12].t;surf={date:today,ids:qPick({surface:key,count:3,types:['meaning','blank','listen','write'],lv:station().lv,pack:station().pack,seed:today+':'+key}),i:0,results:{}};S.qSurfaces[key]=surf;save()}if(surf.i>=surf.ids.length){box.innerHTML='<div class="feedback show good"><b>✓ Story questions done.</b> New shapes tomorrow.</div>';return}qRender('storyQBox',surf.ids[surf.i],key)}
 function storyAnswer(btn,i){const st=story(),ok=i===st.a;
   S.storyDone=S.storyDone||{};
   if(S.storyDone[station().n]&&S.storyDone[station().n].ok)return;
   S.storyDone[station().n]={pick:i,ok,at:Date.now()};save();
   renderStory();
   if(ok)logSkill('read')}
-function storyWriteCheck(){const v=$('storyWrite').value.trim();if(v.split(/\s+/).length<4){toast('Write 1-2 full sentences');return}
+function storyWriteCheck(){const v=$('storyWrite').value.trim();S.storyWrite=S.storyWrite||{};if(v.split(/\s+/).length<4){toast('Write 1-2 full sentences');return}
   let fixed=v;const notes=[];FIXES.forEach(([re,to])=>{if(re.test(fixed)){fixed=fixed.replace(re,to);notes.push(to)}});
   collectFixes(v,fixed,'writing');logSkill('write');scanNative(v);
   const f=$('storyWriteFeedback');f.className='feedback show '+(notes.length?'fix':'good');
   f.innerHTML=(notes.length?'<b class="bad">Native says it like this:</b> “'+esc(fixed)+'”':'<b class="good">✓ Natural writing.</b> “'+esc(v)+'”')
     +'<br>Now say it out loud below — writing feeds speaking.';
-  save();renderProgress()}
+  S.storyWrite[station().n]={text:v,fixed,at:Date.now()};save();renderProgress()}
 function scanNative(v){const low=' '+v.toLowerCase()+' ';
   if(BANK.some(x=>x.pack==='native'&&low.includes(x.w.toLowerCase())))S.nativeUsed=(S.nativeUsed||0)+1}
 function renderSkills(){const el=$('skillBars');if(!el)return;
@@ -2950,84 +2952,51 @@ function aliveGreeting(){const el=document.querySelector('#page-today .sub');if(
    Wrong: mistake notebook + word returns tomorrow in another shape.
    Right: word moves toward solid. Basis: retrieval + spacing + output. */
 let exCur=null,exIdx=(S.ex&&S.ex.idx)||0,exRight=(S.ex&&S.ex.right)||0;
-const EX_KINDS=['match','blank','order','native','dictation','truefalse','correct'];
-function exPool(){const st=stationBank().slice(0,14);return st.length?st:BANK.slice(0,14)}
+const EX_KINDS=['blank','meaning','listen','order','write','usage','slang','trap'];
+function exPool(){const st=stationBank();return st.length?st:BANK}
 function exNext(){
-  const pool=exPool(),x=pool[exIdx%pool.length],kind=EX_KINDS[exIdx%EX_KINDS.length];exIdx++;
-  exCur={x,kind,answered:false};S.ex={idx:exIdx,right:exRight};save();$('exStart').textContent='Next shape';$('exScore').textContent=exRight+' right';
-  $('exFeedback').className='feedback';$('exInput').value='';
-  const others=pool.filter(y=>y.w!==x.w).sort(()=>Math.random()-.5).slice(0,2);
-  const opts=a=>a.sort(()=>Math.random()-.5).map(o=>'<button onclick="exAnswer(this,\''+escq(o)+'\')">'+esc(o)+'</button>').join('');
-  $('exTypeRow').style.display='none';$('exListen').style.display='none';$('exOpts').innerHTML='';
-  if(kind==='match'){$('exKind').textContent='Match · word → meaning';
-    $('exPrompt').textContent='What does “'+x.w+'” mean?';$('exOpts').innerHTML=opts([x.def,...others.map(o=>o.def)])}
-  else if(kind==='blank'){$('exKind').textContent='Fill the blank · use it in context';
-    $('exPrompt').textContent=x.ex.replace(new RegExp(x.w,'i'),'_____')+'  ('+x.ar+')';
-    $('exOpts').innerHTML=opts([x.w,...others.map(o=>o.w)])}
-  else if(kind==='order'){$('exKind').textContent='Order the sentence · grammar in your hands';
-    const words=x.ex.replace(/[.!?]/g,'').split(' ');
-    $('exPrompt').textContent='Tap the words in order: '+words.slice().sort(()=>Math.random()-.5).join(' · ');
-    $('exTypeRow').style.display='flex';$('exInput').placeholder='Type the sentence in order…'}
-  else if(kind==='native'){$('exKind').textContent='Native choice · say it like them';
-    $('exPrompt').textContent='Which sounds native for “'+x.ar+'”?';
-    $('exOpts').innerHTML=opts([x.ex,'I am agree with '+x.w,'Yesterday I go and '+x.w])}
-  else if(kind==='dictation'){$('exKind').textContent='Dictation · ear to hand';
-    $('exPrompt').textContent='Listen, then type the word you hear.';
-    $('exTypeRow').style.display='flex';$('exListen').style.display='';exListen()}
-  else if(kind==='truefalse'){$('exKind').textContent='True or false · meaning check';
-    const wrong=Math.random()<.5;$('exPrompt').textContent='“'+x.w+'” means: '+(wrong?others[0].def:x.def);
-    exCur.answer=wrong?'False':'True';$('exOpts').innerHTML=opts(['True','False'])}
-  else{$('exKind').textContent='Correct the mistake · native fix';
-    $('exPrompt').textContent='Fix it: “Yesterday I go and '+x.w+'.”';
-    $('exTypeRow').style.display='flex';$('exInput').placeholder='Write it the native way…'}
+  let surf=qSurface('practice');
+  if(!surf.ids.length||surf.i>=surf.ids.length){
+    const st=currentStation();
+    surf={date:today,ids:qPick({surface:'practice',count:24,types:EX_KINDS,lv:st.lv,pack:st.pack,seed:today+':practice:'+Date.now()}),i:0,results:{}};
+    S.qSurfaces.practice=surf;save();
+  }
+  exCur=qBuild(surf.ids[surf.i]);exIdx=surf.i;
+  $('exStart').textContent='Next question';$('exScore').textContent=exRight+' right';
+  qRender('exBox',surf.ids[surf.i],'practice');
 }
-function exListen(){if(exCur)speak(exCur.x.w+'. '+exCur.x.ex,.85);logSkill('listen')}
-function exDone(ok,shown){
-  if(!exCur||exCur.answered)return;exCur.answered=true;
-  const f=$('exFeedback');f.className='feedback show '+(ok?'good':'fix');
-  if(ok){exRight++;S.ex={idx:exIdx,right:exRight};save();$('exScore').textContent=exRight+' right';
-    if(!S.mine[exCur.x.w])addMine(exCur.x.w);
-    const m=S.mine[exCur.x.w];m.stage=Math.min(5,(m.stage||0)+1);m.used=(m.used||0)+1;
-    m.due=INTERVALS[m.stage];m.dueAt=Date.now()+[0,1,3,7,14,30][m.stage]*864e5;save();
-    f.innerHTML='<b class="good">✓ Right.</b> “'+esc(exCur.x.w)+'” moves toward solid — back '+m.due+'.'}
-  else{logMistake(shown||exCur.x.w,exCur.x.w,'practice');
-    if(!S.mine[exCur.x.w])addMine(exCur.x.w);
-    const m=S.mine[exCur.x.w];m.due='tomorrow';m.dueAt=Date.now()+864e5;save();
-    f.innerHTML='<b class="bad">Not yet.</b> Native: “'+esc(exCur.x.ex)+'” — it returns tomorrow in another shape.'}
-  renderMine();renderAchievements(true)}
-function exAnswer(btn,val){const x=exCur.x;
-  const answer=exCur.kind==='match'?x.def:exCur.kind==='blank'?x.w:exCur.kind==='native'?x.ex:exCur.answer;
-  const ok=val===answer;btn.classList.add(ok?'right':'wrong');exDone(ok,val)}
-function exCheckType(){const v=$('exInput').value.trim();if(!v)return;const x=exCur.x;let ok=false;
-  if(exCur.kind==='order')ok=v.toLowerCase().replace(/[.!?]/g,'')===x.ex.toLowerCase().replace(/[.!?]/g,'');
-  else if(exCur.kind==='dictation')ok=v.toLowerCase()===x.w.toLowerCase();
-  else ok=/went/i.test(v);
-  if(exCur.kind==='order'||exCur.kind==='correct')logSkill('write');
-  exDone(ok,v)}
-/* station check: 5 mixed questions, real score, what to review */
+function exListen(){const surf=qSurface('practice');const q=surf.ids.length?qBuild(surf.ids[surf.i]):null;
+  if(q&&q.listen)speak(q.listen,.85);logSkill('listen')}
+function exCheckType(){/* generic question renderer owns checking */}
+
+/* station check: 10 mixed questions, real score, what to review */
 let checkQ=[],checkI=0,checkRight=0,checkWrong=[];
-function stationCheck(){const pool=exPool().slice(0,5);
-  checkQ=pool.map((x,i)=>({x,kind:['match','blank','native','truefalse','dictation'][i]}));
-  checkI=0;checkRight=0;checkWrong=[];checkRender()}
-function checkRender(){const box=$('checkBox');
-  if(checkI>=checkQ.length){box.innerHTML='<div class="feedback show '+(checkRight>=4?'good':'fix')+'"><b>'+
-    checkRight+' / '+checkQ.length+' right.</b> '+(checkWrong.length?'Review: '+checkWrong.join(', ')+' — they return tomorrow.':'Station words are yours. Speak them tonight.')+'</div>';
-    S.checks=(S.checks||0)+1;
-    S.lastCheck={right:checkRight,total:checkQ.length,wrong:checkWrong.slice(),at:Date.now()};
-    save();return}
-  const{x,kind}=checkQ[checkI],others=exPool().filter(y=>y.w!==x.w).slice(0,2);
-  const q=kind==='match'?'What does “'+x.w+'” mean?':kind==='blank'?x.ex.replace(new RegExp(x.w,'i'),'_____'):
-    kind==='native'?'Which sounds native?':kind==='truefalse'?'True or false: “'+x.w+'” = '+x.def:'Listen in your head: which word fits “'+x.ar+'”?';
-  const ans=kind==='match'?x.def:kind==='blank'?x.w:kind==='native'?x.ex:kind==='truefalse'?'True':x.w;
-  const opts=[ans,...(kind==='match'?others.map(o=>o.def):kind==='native'?['I am agree','Yesterday I go']:kind==='truefalse'?['False']:others.map(o=>o.w))]
-    .sort(()=>Math.random()-.5);
-  box.innerHTML='<p style="margin-top:12px;font-weight:900;color:var(--ink)">Check '+(checkI+1)+'/5 · '+esc(q)+'</p>'+
-    '<div class="opts" style="grid-template-columns:1fr">'+opts.map(o=>'<button onclick="checkAnswer(this,\''+escq(o)+'\',\''+escq(ans)+'\')">'+esc(o)+'</button>').join('')+'</div>'}
-function checkAnswer(btn,val,ans){if(btn.disabled)return;
-  btn.parentElement.querySelectorAll('button').forEach(b=>b.disabled=true);
-  const ok=val===ans;btn.classList.add(ok?'right':'wrong');
-  if(ok)checkRight++;else{checkWrong.push(checkQ[checkI].x.w);logMistake(val,checkQ[checkI].x.w,'station check')}
-  checkI++;setTimeout(checkRender,650)}
+function stationCheck(){
+  const st=currentStation();
+  let surf=qSurface('check');
+  if(!surf.ids.length||surf.i>=surf.ids.length){
+    surf={date:today,ids:qPick({surface:'check',count:10,types:EX_KINDS.concat(['grammar']),lv:st.lv,pack:st.pack,seed:today+':check:'+st.n+':'+Date.now()}),i:0,results:{}};
+    S.qSurfaces.check=surf;save();
+  }
+  checkQ=surf.ids;checkI=surf.i;
+  checkRight=Object.values(surf.results||{}).filter(r=>r.ok).length;
+  checkWrong=Object.entries(surf.results||{}).filter(([,r])=>!r.ok).map(([id])=>{const q=qBuild(id);return q&&q.x?q.x.w:id});
+  checkRender();
+}
+function checkRender(){
+  const surf=qSurface('check'),box=$('checkBox');if(!box)return;
+  if(!surf.ids.length)return;
+  if(surf.i>=surf.ids.length){
+    const right=Object.values(surf.results||{}).filter(r=>r.ok).length;
+    const wrong=Object.entries(surf.results||{}).filter(([,r])=>!r.ok).map(([id])=>{const q=qBuild(id);return q&&q.x?q.x.w:id});
+    box.innerHTML='<div class="feedback show '+(right>=8?'good':'fix')+'"><b>'+right+' / '+surf.ids.length+' right.</b> '
+      +(wrong.length?'Review: '+esc(wrong.join(', '))+' — they return tomorrow.':'Station words are yours. Speak them tonight.')+'</div>';
+    if(!surf.counted){surf.counted=true;S.checks=(S.checks||0)+1;
+      S.lastCheck={right,total:surf.ids.length,wrong,at:Date.now()};save()}
+    return;
+  }
+  qRender('checkBox',surf.ids[surf.i],'check');
+}
 
 
 /* ===== reads: stories, articles, interest news — educational, levelled =====
@@ -3078,7 +3047,9 @@ function openRead(i,keep){readCur=i;S.readCur=i;if(!keep)save();const r=READS[i]
     +(((S.readsDone||{})[r.title])
       ?((S.readsDone[r.title].ok)?'<b class="good">✓ Got it.</b> Say your sentence out loud now.'
         :'<b class="bad">Not quite.</b> Read once more — the answer is in the text.'):'')+'</div>'+
-    '<p style="margin-top:10px">Now say one sentence about it out loud, using: <b>'+r.words.join(' · ')+'</b></p>';
+    +'<p style="margin-top:10px">Now say one sentence about it out loud, using: <b>'+r.words.join(' · ')+'</b></p>'
+    +'<h2 style="font-size:16px;margin-top:14px">Read questions · 3</h2><div id="readQBox"></div>';
+  renderReadQuestions(r);
   if(!keep)logSkill('read')}
 function readListen(rate){speak(READS[readCur].t,rate||.94);logSkill('listen');toast('Listen, then read the same words 🎧')}
 function readWord(w){const b=bankFind(w);
@@ -3091,6 +3062,343 @@ function readAnswer(btn,j){const r=READS[readCur],ok=j===r.a;
   S.readsDone[r.title]={pick:j,ok,at:Date.now()};save();
   openRead(readCur,true);
   if(ok)logSkill('read');else if(first)logMistake(r.o[j],r.o[r.a],'reading')}
+
+
+/* ===== question bank: generated from real bank/stations/stories/reads =====
+   Every question has level + topic + a light explanation. Solved today
+   never repeats today; state persists and syncs. Arabic only when shown. */
+S.q=S.q||{};S.qSurfaces=S.qSurfaces||{};
+const Q_TYPES=['blank','meaning','listen','order','write','usage','slang','trap','grammar','story','read'];
+const Q_LABEL={blank:'Fill the blank',meaning:'Meaning',listen:'Listening',order:'Order it',write:'Write yours',usage:'Native use',slang:'Native & slang',trap:'Literal trap',grammar:'Grammar',story:'Story',read:'Reading'};
+function qHash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function qRng(seed){let a=qHash(String(seed));return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function qShuffle(a,seed){const r=qRng(seed),x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function qId(type,key){return type+':'+encodeURIComponent(key)}
+function qParse(id){const i=id.indexOf(':');return{type:id.slice(0,i),key:decodeURIComponent(id.slice(i+1))}}
+function qEligible(x,type){
+  if(type==='blank')return x.ex.toLowerCase().includes(x.w.toLowerCase());
+  if(type==='order')return x.ex.replace(/[.!?]/g,'').split(/\s+/).length>=4;
+  if(type==='slang')return x.pack==='native';
+  return true;
+}
+function qAllIds(types){
+  types=types||Q_TYPES;const ids=[];
+  for(const type of types){
+    if(type==='trap')TRAPS.forEach((t,i)=>ids.push(qId(type,i)));
+    else if(type==='grammar')STATIONS.forEach(st=>ids.push(qId(type,st.n)));
+    else if(type==='story')STORIES.forEach((st,i)=>ids.push(qId(type,i)));
+    else if(type==='read')READS.forEach((r,i)=>ids.push(qId(type,i)));
+    else BANK.forEach(x=>{if(qEligible(x,type))ids.push(qId(type,x.w))});
+  }
+  return ids;
+}
+function qCounts(){const c={};Q_TYPES.forEach(t=>c[t]=qAllIds([t]).length);c.total=Object.values(c).reduce((a,b)=>a+b,0);return c}
+function qSolvedToday(id){const d=(S.q[today]||{})[id];return !!(d&&d.ok)}
+S.qSeen=S.qSeen||{};S.qSession=S.qSession||0;
+function qDayNum(d){return Math.floor(new Date(d+'T12:00:00').getTime()/864e5)}
+function qHistory(id){
+  let last=null,correct=0,wrong=0,seen=(S.qSeen[id]||{}).last||null;
+  for(const d of Object.keys(S.q||{}).sort()){
+    const r=S.q[d][id];if(!r)continue;
+    if(r.ok)correct++;else wrong++;
+    if(!last||d>last.date)last={date:d,ok:r.ok};
+  }
+  return{last,correct,wrong,seen};
+}
+function qDueReview(id){
+  const h=qHistory(id);if(!h.last&&!h.seen)return true; /* never seen */
+  const lastDate=h.last?h.last.date:h.seen;
+  if(lastDate===today)return false;                 /* never same day */
+  const age=qDayNum(today)-qDayNum(lastDate);
+  if(h.last&&!h.last.ok)return age>=1;              /* wrong: tomorrow, new shape */
+  if(h.last&&h.last.ok){
+    const gap=[1,3,7,14,30][Math.min(4,h.correct-1)];
+    return age>=gap;                                 /* spaced review only */
+  }
+  return age>=1;                                     /* seen, unanswered */
+}
+function qWordDueDifferentShape(id){
+  /* a word may return only when its last question is due, and never
+     in the same shape/context as last time */
+  const{type,key}=qParse(id);let last=null;
+  for(const d of Object.keys(S.q||{}).sort())
+    for(const qid of Object.keys(S.q[d]||{})){
+      const p=qParse(qid);
+      if(p.key.toLowerCase()===key.toLowerCase()&&(!last||d>=last.date))last={date:d,type:p.type,ok:S.q[d][qid].ok};
+    }
+  if(!last)return true;
+  if(last.date===today)return false;
+  if(last.type===type)return false;
+  const age=qDayNum(today)-qDayNum(last.date);
+  return last.ok?age>=[1,3,7,14,30][Math.min(4,qHistory(id).correct)]:age>=1;
+}
+function qMarkSeen(id,surface){
+  const cur=S.qSeen[id];
+  if(!cur||cur.last!==today){S.qSeen[id]={first:(cur||{}).first||today,last:today,
+    count:((cur||{}).count||0)+1,surface:surface||''};save()}
+}
+function qRecord(q,ok,pick,surface){
+  S.q[today]=S.q[today]||{};
+  const prev=S.q[today][q.id];
+  if(prev&&prev.ok)return;                          /* solved never re-counts */
+  S.q[today][q.id]={ok:!!ok,pick:String(pick||''),at:Date.now(),surface:surface||''};
+  qMarkSeen(q.id,surface);
+  if(q.x&&ok&&!S.mine[q.x.w])addMine(q.x.w);
+  if(q.x&&!ok&&!(prev&&!prev.ok))logMistake(String(pick||q.x.w),q.x.w,'question · '+q.type);
+  save();
+}
+function qSurface(name){
+  let surf=S.qSurfaces[name];
+  if(!surf||surf.date!==today){surf={date:today,ids:[],i:0,results:{}};S.qSurfaces[name]=surf}
+  surf.results=surf.results||{};return surf;
+}
+const qAllCache={};
+function qAllIdsCached(types){
+  const k=types.join(',')+':'+BANK.length;
+  if(!qAllCache[k])qAllCache[k]=qAllIds(types);
+  return qAllCache[k];
+}
+function qPick(o){
+  o=o||{};const types=(o.types||EX_KINDS).filter(t=>t!=='usage'||S.ar);
+  S.qSession=(S.qSession||0)+1;save();
+  const seed=(o.seed||(today+':'+o.surface))+':session'+S.qSession;
+  /* history maps built once — fast even with thousands seen */
+  const lastById={},lastByWord={},correctById={};
+  for(const d of Object.keys(S.q||{}).sort())
+    for(const id of Object.keys(S.q[d]||{})){
+      const r=S.q[d][id],k=qParse(id).key.toLowerCase();
+      lastById[id]={date:d,ok:r.ok};
+      if(r.ok)correctById[id]=(correctById[id]||0)+1;
+      if(!lastByWord[k]||d>=lastByWord[k].date)
+        lastByWord[k]={date:d,type:qParse(id).type,ok:r.ok};
+    }
+  const todayN=qDayNum(today);
+  const eligible=id=>{
+    const{type,key}=qParse(id),k=key.toLowerCase();
+    const seen=(S.qSeen[id]||{}).last;
+    if(seen===today)return false;
+    const last=lastById[id],lw=lastByWord[k];
+    if(lw&&lw.date===today)return false;
+    if(lw&&lw.type===type)return false;          /* never same shape */
+    if(last){
+      const age=todayN-qDayNum(last.date);if(age<1)return false;
+      if(last.ok&&age<[1,3,7,14,30][Math.min(4,(correctById[id]||1)-1)])return false;
+    }else if(seen&&todayN-qDayNum(seen)<1)return false;
+    if(lw&&lw.ok&&todayN-qDayNum(lw.date)<1)return false;
+    return true;
+  };
+  const metaCache=new Map();
+  const meta=id=>{if(metaCache.has(id))return metaCache.get(id);
+    const{type,key}=qParse(id);const x=bankFind(key);
+    const m={type,key:key.toLowerCase(),x,lv:x?x.lv:(type==='grammar'?STATIONS[+key-1].lv:'B1'),
+      topic:x?x.pack:(type==='trap'?'native':type)};
+    metaCache.set(id,m);return m};
+  const rng=qRng(seed);
+  const score=new Map();
+  const pool=qAllIdsCached(types).filter(eligible);
+  for(const id of pool){const m=meta(id);let sc=rng()*2;
+    if(m.x){if(o.lv&&m.x.lv===o.lv)sc+=2;if(o.pack&&m.x.pack===o.pack)sc+=2.5;
+      if(o.words&&o.words.some(w=>w.toLowerCase()===m.key))sc+=30;
+      if(S.mine[m.x.w])sc+=1}
+    if(m.type==='grammar'&&+qParse(id).key===currentStation().n)sc+=30;
+    score.set(id,sc)}
+  pool.sort((a,b)=>score.get(b)-score.get(a));
+  const byType={};types.forEach(t=>byType[t]=pool.filter(id=>qParse(id).type===t));
+  const out=[],usedKey=new Set(),typeCount={},topicCount={},lvCount={};
+  const capTopic=Math.max(2,Math.ceil((o.count||10)*.25));
+  const take=(id,force)=>{const m=meta(id);
+    if(out.includes(id)||usedKey.has(m.key))return false;
+    if(!force&&(topicCount[m.topic]||0)>=capTopic)return false;
+    out.push(id);usedKey.add(m.key);
+    typeCount[m.type]=(typeCount[m.type]||0)+1;
+    topicCount[m.topic]=(topicCount[m.topic]||0)+1;
+    lvCount[m.lv]=(lvCount[m.lv]||0)+1;return true};
+  let guard=0;
+  while(out.length<(o.count||10)&&guard++<60){
+    let progressed=false;
+    for(const t of qShuffle(types,seed+':round'+guard)){
+      if(out.length>=(o.count||10))break;
+      const cands=(byType[t]||[]).filter(id=>!usedKey.has(qParse(id).key.toLowerCase()));
+      cands.sort((a,b)=>((topicCount[meta(a).topic]||0)-(topicCount[meta(b).topic]||0))
+        ||((lvCount[meta(a).lv]||0)-(lvCount[meta(b).lv]||0))
+        ||(score.get(b)-score.get(a)));
+      if(cands.length&&take(cands[0]))progressed=true;
+    }
+    if(!progressed)break;
+  }
+  for(const id of pool){if(out.length>=(o.count||10))break;take(id,true)}
+  return qShuffle(out,seed+':order');
+}
+function qDistractors(x,type,n,seed){
+  const same=BANK.filter(y=>y.w!==x.w&&y.lv===x.lv&&(y.pack===x.pack||y.type===x.type));
+  const rest=BANK.filter(y=>y.w!==x.w&&!same.includes(y));
+  const pool=qShuffle(same,seed).concat(qShuffle(rest,seed+':r'));
+  const vals=[];for(const y of pool){
+    const v=type==='meaning'||type==='slang'?y.def:type==='usage'?y.use:y.w;
+    if(v&&!vals.includes(v))vals.push(v);if(vals.length>=n)break}
+  return vals;
+}
+function qBuild(id){
+  if(!id)return null;const{type,key}=qParse(id);let q={id,type,lv:'B1',topic:'daily',options:null,input:null,listen:null};
+  if(type==='trap'){const t=TRAPS[+key];if(!t)return null;
+    const others=qShuffle(TRAPS.filter((_,i)=>i!==+key),id).slice(0,2).map(x=>x.wrong);
+    return{...q,lv:t.lv,topic:'native',prompt:'Say it native: “'+t.ar+'”',options:qShuffle([t.native,t.wrong,...others],id+':o'),
+      answer:t.native,why:'Literal Arabic word order sounds off. Native: “'+t.native+'”',x:null}}
+  if(type==='grammar'){const st=STATIONS.find(x=>x.n===+key);if(!st)return null;
+    return{...q,lv:st.lv,topic:st.pack,prompt:st.drill.q,options:qShuffle(st.drill.opts,id+':o'),
+      answer:st.drill.opts[st.drill.a],why:st.drill.why,x:null}}
+  if(type==='story'){const st=STORIES[+key];if(!st)return null;
+    return{...q,lv:STATIONS[+key].lv,topic:STATIONS[+key].pack,prompt:st.q,options:qShuffle(st.o,id+':o'),
+      answer:st.o[st.a],why:'From the story: “'+st.t+'”',x:null}}
+  if(type==='read'){const r=READS[+key];if(!r)return null;
+    return{...q,lv:r.lv,topic:r.topic,prompt:r.q,options:qShuffle(r.o,id+':o'),
+      answer:r.o[r.a],why:'From “'+r.title+'” — the answer is in the text.',x:null}}
+  const x=bankFind(key);if(!x)return null;
+  q={...q,lv:x.lv,topic:x.pack,x,why:'“'+x.w+'” = '+x.def+'. “'+x.ex+'”'+(S.ar?' '+x.use:'')};
+  if(type==='blank'){q.prompt=x.ex.replace(new RegExp(x.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),'_____');
+    q.answer=x.w;q.options=qShuffle([x.w,...qDistractors(x,type,2,id)],id+':o')}
+  else if(type==='meaning'){q.prompt='What does “'+x.w+'” mean?';q.answer=x.def;
+    q.options=qShuffle([x.def,...qDistractors(x,type,2,id)],id+':o')}
+  else if(type==='slang'){q.prompt='Native & slang: “'+x.w+'” — in “'+x.ex+'” it means…';q.answer=x.def;
+    q.options=qShuffle([x.def,...qDistractors(x,type,2,id)],id+':o')}
+  else if(type==='listen'){q.prompt='Listen. Which one did you hear?';q.listen=x.w+'. '+x.ex;q.answer=x.w;
+    q.options=qShuffle([x.w,...qDistractors(x,type,2,id)],id+':o')}
+  else if(type==='usage'){q.prompt='Where would you say “'+x.w+'”?';q.answer=x.use;
+    q.options=qShuffle([x.use,...qDistractors(x,type,2,id)],id+':o')}
+  else if(type==='order'){q.prompt='Tap the words in order.';q.answer=x.ex.replace(/[.!?]/g,'');
+    q.words=qShuffle(q.answer.split(/\s+/),id+':w');q.input='order'}
+  else if(type==='write'){q.prompt='Write your sentence with “'+x.w+'” ('+x.def+').';q.answer=x.w;q.input='write'}
+  return q;
+}
+const qBuilt={};
+function qMeta(q,surface){
+  const surf=qSurface(surface),total=surf.ids.length,pos=Math.min(surf.i+1,total||1);
+  return '<div class="qmeta"><span>'+Q_LABEL[q.type]+'</span><span>'+q.lv+'</span><span>'+esc(q.topic)+'</span>'
+    +(total?'<span>'+pos+' / '+total+'</span>':'')+'</div>';
+}
+function qRender(boxId,id,surface){
+  const box=$(boxId),q=qBuild(id);if(!box||!q)return;qMarkSeen(id,surface);
+  const surf=qSurface(surface),res=surf.results[id];
+  let h=qMeta(q,surface)+'<p class="vrprompt">'+esc(q.prompt)+'</p>';
+  if(q.listen)h+='<div class="acts"><button class="pill add" onclick="qListen(\''+escq(id)+'\')">Listen</button>'
+    +'<button class="pill" onclick="qListen(\''+escq(id)+'\',.72)">Slow</button></div>';
+  if(q.options)h+='<div class="opts" style="grid-template-columns:1fr">'+q.options.map(o=>{
+    const cls=res?(o===q.answer?'right':res.pick===o?'wrong':''):'';
+    return '<button class="'+cls+'" '+(res?'disabled ':'')+'onclick="qAnswer(\''+boxId+'\',\''+escq(id)+'\',\''+surface+'\',this,\''+escq(o)+'\')">'+esc(o)+'</button>'}).join('')+'</div>';
+  if(q.input==='order'){
+    const built=qBuilt[surface]||[];
+    h+='<div class="qbuilt">'+(built.length?esc(built.join(' ')):'Your sentence…')+'</div>'
+      +'<div class="qchips">'+q.words.map((w,i)=>'<button '+(res||built.includes(i)?'disabled ':'')
+        +'onclick="qOrderTap(\''+boxId+'\',\''+escq(id)+'\',\''+surface+'\','+i+')">'+esc(w)+'</button>').join('')+'</div>'
+      +(res?'':'<div class="acts"><button class="pill" onclick="qOrderClear(\''+boxId+'\',\''+escq(id)+'\',\''+surface+'\')">Clear</button>'
+        +'<button class="pill add" onclick="qOrderCheck(\''+boxId+'\',\''+escq(id)+'\',\''+surface+'\')">Check</button></div>');
+  }
+  if(q.input==='write'){
+    h+='<div class="memrow"><input id="'+boxId+'Input" placeholder="Your sentence…" autocomplete="off" '
+      +'value="'+(res?esc(res.pick):'')+'" '+(res?'disabled ':'')
+      +'onkeydown="if(event.key===\'Enter\')qWriteCheck(\''+boxId+'\',\''+escq(id)+'\',\''+surface+'\')">'
+      +(res?'':'<button class="pill add" onclick="qWriteCheck(\''+boxId+'\',\''+escq(id)+'\',\''+surface+'\')">Check</button>')+'</div>';
+  }
+  if(res)h+='<div class="feedback show '+(res.ok?'good':'fix')+'"><b class="'+(res.ok?'good':'bad')+'">'
+    +(res.ok?'✓ Right.':'Not yet.')+'</b> '+esc(q.why)+'</div>'
+    +(surface!=='practice'&&surf.i<surf.ids.length-1
+      ?'<div class="acts"><button class="pill add" onclick="qNext(\''+boxId+'\',\''+surface+'\')">Next question</button></div>'
+      :'<div class="feedback show good"><b>✓ Set done.</b> Solved today will not repeat today.</div>');
+  box.innerHTML=h;
+  if(q.listen&&!res&&surface==='practice')qListen(id);
+}
+function qListen(id,rate){const q=qBuild(id);if(q&&q.listen){speak(q.listen,rate||.88);logSkill('listen')}}
+function qFinish(boxId,id,surface,ok,pick){
+  const q=qBuild(id),surf=qSurface(surface);
+  if(surf.results[id])return;
+  surf.results[id]={ok:!!ok,pick:String(pick||''),at:Date.now()};
+  qRecord(q,ok,pick,surface);
+  if(surface==='practice'){if(ok)exRight++;S.ex={idx:surf.i,right:exRight};save();
+    const es=$('exScore');if(es)es.textContent=exRight+' right'}
+  if(q.type==='listen')logSkill('listen');
+  if(q.type==='write'||q.type==='order')logSkill('write');
+  save();qRender(boxId,id,surface);
+  if(surface==='check')setTimeout(()=>{if(qSurface('check').results[id])qNext(boxId,surface)},900);
+}
+function qAnswer(boxId,id,surface,btn,val){const q=qBuild(id);qFinish(boxId,id,surface,val===q.answer,val)}
+function qOrderTap(boxId,id,surface,i){qBuilt[surface]=qBuilt[surface]||[];qBuilt[surface].push(i);qRender(boxId,id,surface)}
+function qOrderClear(boxId,id,surface){qBuilt[surface]=[];qRender(boxId,id,surface)}
+function qOrderCheck(boxId,id,surface){const q=qBuild(id),built=(qBuilt[surface]||[]).map(i=>q.words[i]).join(' ');
+  qFinish(boxId,id,surface,built.toLowerCase()===q.answer.toLowerCase(),built)}
+function qWriteCheck(boxId,id,surface){
+  const q=qBuild(id),v=($(boxId+'Input')||{}).value||'',t=v.trim();
+  const target=q.x.w.toLowerCase(),low=t.toLowerCase();
+  const stem=target.split(/\s+/)[0].replace(/e$/,'');
+  const ok=t.split(/\s+/).length>=5&&(low.includes(target)||low.includes(stem));
+  qFinish(boxId,id,surface,ok,t);
+}
+function qNext(boxId,surface){
+  const surf=qSurface(surface);surf.i++;qBuilt[surface]=[];save();
+  if(surface==='practice'){exNext();return}
+  if(surface==='check'){checkRender();return}
+  if(surface==='challenge'){renderQChallenge();return}
+  if(surface.startsWith('station')){renderStationQuestions();return}
+  if(surface.startsWith('story')){renderStoryQuestions();return}
+  if(surface.startsWith('read')){renderReadQuestions(READS[readCur]);return}
+  if(surf.i<surf.ids.length)qRender(boxId,surf.ids[surf.i],surface);
+}
+function startQChallenge(){
+  let surf=qSurface('challenge');
+  if(!surf.ids.length||surf.i>=surf.ids.length){
+    const st=currentStation();
+    surf={date:today,ids:qPick({surface:'challenge',count:5,types:EX_KINDS,lv:st.lv,pack:st.pack,seed:today+':challenge'}),i:0,results:{}};
+    S.qSurfaces.challenge=surf;save();
+  }
+  renderQChallenge();
+  $('qChallengeBox').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function renderQChallenge(){
+  const box=$('qChallengeBox');if(!box)return;const surf=qSurface('challenge');
+  const btn=$('qChallengeBtn');
+  if(!surf.ids.length){box.innerHTML='';if(btn)btn.textContent='5 questions';return}
+  if(surf.i>=surf.ids.length){
+    const right=Object.values(surf.results).filter(r=>r.ok).length;
+    box.innerHTML='<div class="feedback show good"><b>✓ Question challenge done · '+right+' / '+surf.ids.length+'.</b> New five tomorrow.</div>';
+    if(btn)btn.textContent='Done ✓';return;
+  }
+  if(btn)btn.textContent='Questions '+(surf.i+1)+'/'+surf.ids.length;
+  qRender('qChallengeBox',surf.ids[surf.i],'challenge');
+}
+function startStationQuestions(){
+  const st=station(),key='station'+st.n;let surf=qSurface(key);
+  if(!surf.ids.length||surf.i>=surf.ids.length){
+    const ids=qPick({surface:key,count:9,types:EX_KINDS,lv:st.lv,pack:st.pack,seed:today+':'+key+':'+Date.now()});
+    surf={date:today,ids:[qId('grammar',st.n),...ids].filter(id=>!qSolvedToday(id)).slice(0,10),i:0,results:{}};
+    S.qSurfaces[key]=surf;save();
+  }
+  renderStationQuestions();
+}
+function renderStationQuestions(){
+  const box=$('stationQBox');if(!box)return;const key='station'+station().n,surf=qSurface(key);
+  const btn=$('stationQBtn');
+  if(!surf.ids.length){box.innerHTML='';if(btn)btn.textContent='Start 10';return}
+  if(surf.i>=surf.ids.length){
+    const right=Object.values(surf.results).filter(r=>r.ok).length;
+    box.innerHTML='<div class="feedback show good"><b>✓ Station questions done · '+right+' / '+surf.ids.length+'.</b></div>';
+    if(btn)btn.textContent='Done ✓';return;
+  }
+  if(btn)btn.textContent='Questions '+(surf.i+1)+'/'+surf.ids.length;
+  qRender('stationQBox',surf.ids[surf.i],key);
+}
+function renderReadQuestions(r){
+  const box=$('readQBox');if(!box||!r)return;const key='read'+READS.indexOf(r);let surf=qSurface(key);
+  if(!surf.ids.length){
+    surf={date:today,ids:qPick({surface:key,count:3,types:['meaning','blank','listen','write'],lv:r.lv,words:r.words,seed:today+':'+key}),i:0,results:{}};
+    S.qSurfaces[key]=surf;save();
+  }
+  if(surf.i>=surf.ids.length){box.innerHTML='<div class="feedback show good"><b>✓ Read questions done.</b></div>';return}
+  qRender('readQBox',surf.ids[surf.i],key);
+}
+function renderQuestionCounts(){
+  const c=qCounts(),el=$('qTotal');if(el)el.textContent=c.total.toLocaleString('en-US');
+  const p=$('exPrompt');
+  if(p&&!qSurface('practice').ids.length)p.textContent='Station first, then your level. Solved today never repeats today.';
+}
 
 
 /* ===== settings page: every control real, saved on device ===== */
@@ -3140,7 +3448,7 @@ function deleteData(btn){
     setTimeout(()=>{deleteArmed=false;btn.textContent='Delete'},4000);return}
   localStorage.removeItem(KEY);location.reload()}
 
-function renderAll(){renderMine();renderStats();renderQuick();renderFilters();renderPacks();renderBank();renderMineWords();renderReview();renderPath();renderShadow();renderMistakes();renderTrap();renderDiary();renderReads();renderSettings();renderAchievements(false)}
+function renderAll(){renderGuess();renderMine();renderStats();renderQuick();renderFilters();renderPacks();renderBank();renderMineWords();renderReview();renderPath();renderShadow();renderMistakes();renderTrap();renderDiary();renderReads();renderSettings();renderAchievements(false)}
 document.body.classList.toggle('showar',!!S.ar);
 $('arBtn').textContent=S.ar?'Hide Arabic':'Show Arabic';
 applyTheme();save();renderAll();renderReminder();scheduleReminder();loadVoices();moveInd();requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
@@ -3331,13 +3639,31 @@ function mergeState(remote){
     if(!diary.some(x=>x.date===e.date&&x.text===e.text))diary.push(e);
   const skills=Object.assign({},S.skills);
   for(const k of Object.keys(remote.skills||{}))skills[k]=Math.max(skills[k]||0,remote.skills[k]||0);
-  const daily=Object.assign({},(remote.daily||{}),S.daily);
-  for(const d of Object.keys(daily)){
-    const a=(S.daily||{})[d],b=(remote.daily||{})[d];
-    if(a&&b)daily[d]=Object.assign({},b,a,
+  const daily={};
+  for(const d of new Set([...Object.keys(remote.daily||{}),...Object.keys(S.daily||{})])){
+    const a=(S.daily||{})[d]||{},b=(remote.daily||{})[d]||{};
+    daily[d]=Object.assign({},b,a,
       {finishIt:(a.finishIt&&a.finishIt.solved)?a.finishIt:(b.finishIt||a.finishIt)})}
+  const q={};
+  for(const d of new Set([...Object.keys(remote.q||{}),...Object.keys(S.q||{})])){
+    q[d]={};for(const id of new Set([...Object.keys((remote.q||{})[d]||{}),...Object.keys((S.q||{})[d]||{})])){
+      const a=((S.q||{})[d]||{})[id],b=((remote.q||{})[d]||{})[id];
+      q[d][id]=!a?b:!b?a:(a.ok?a:b.ok?b:(a.at>b.at?a:b))}}
+  const qSurfaces={};
+  for(const k of new Set([...Object.keys(remote.qSurfaces||{}),...Object.keys(S.qSurfaces||{})])){
+    const a=(S.qSurfaces||{})[k],b=(remote.qSurfaces||{})[k];
+    if(!a){qSurfaces[k]=b;continue}if(!b){qSurfaces[k]=a;continue}
+    const base=(a.date>b.date||(a.date===b.date&&a.i>=b.i))?a:b,other=base===a?b:a;
+    qSurfaces[k]={...base,results:Object.assign({},other.results,base.results),
+      i:Math.max(base.i||0,other.date===base.date?(other.i||0):0)}}
+
   const keep={mine,fav,mistakes,activity,diary,skills,tomb,daily,
-    storyDone:Object.assign({},remote.storyDone,S.storyDone),
+    storyDone:Object.assign({},remote.storyDone,S.storyDone),q,qSurfaces,
+    qSeen:Object.assign({},remote.qSeen,S.qSeen),qSession:Math.max(S.qSession||0,remote.qSession||0),
+    path:Object.assign({},remote.path,S.path),storyWrite:Object.assign({},remote.storyWrite,S.storyWrite),
+    shadowItem:S.shadowItem||remote.shadowItem,shadowIdx:Math.max(S.shadowIdx||0,remote.shadowIdx||0),
+    trapIdx:S.trapIdx||remote.trapIdx||0,memSession:S.memSession||remote.memSession,
+    vrSession:S.vrSession||remote.vrSession,vrDone:Math.max(S.vrDone||0,remote.vrDone||0),
     readsDone:Object.assign({},remote.readsDone,S.readsDone),
     ex:{idx:Math.max((S.ex||{}).idx||0,(remote.ex||{}).idx||0),
         right:Math.max((S.ex||{}).right||0,(remote.ex||{}).right||0)},
@@ -3389,7 +3715,7 @@ function saveCloudFields(){
 addEventListener('online',()=>{checkContent(false);syncNow(true)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkContent(false);syncNow(true)}});
 /* ---- update popup: new app version or new words, never mid-exercise ---- */
-const APP_VERSION='2026.12.31.2';
+const APP_VERSION='2026.12.31.3';
 let pendingUpdate=null,updateTimer=null,swReg=null;
 function updateBusy(){
   if(document.querySelector('dialog[open]:not(#updateDlg)'))return true;

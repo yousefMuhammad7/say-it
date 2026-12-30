@@ -1,8 +1,8 @@
 {
-  "version": "2026.12.31.2",
+  "version": "2026.12.31.3",
   "notes": [
-    "Solved stays solved: Finish it and every daily exercise keep their result after refresh.",
-    "Update popup: new versions and new words appear inside the app \u2014 Update now or Later, never mid-exercise.",
-    "Rich notifications: new words, app updates and tonight's review, even when Say It is closed."
+    "Thousands more questions: blank, meaning, listening, order, write, native use, slang and literal traps.",
+    "Questions everywhere: Finish it, Practice lab, station training, stories, reads and the daily challenge.",
+    "Solved today never repeats today — results stay after refresh and sync between devices."
   ]
 }
