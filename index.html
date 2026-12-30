@@ -1044,13 +1044,14 @@ body.night #updateDlg .upd-chips span{background:#eef2ff;color:#0c1425}
   </article>
 
   <article class="tile guess">
-    <span class="tag" style="color:#ff5a3c">Finish it · +1 word</span>
+    <span class="tag" style="color:#ff5a3c" id="guessTag">Finish it · +1 word</span>
     <h2>“I was so <span class="blank" id="blank">?</span> after the gym.”</h2>
-    <div class="opts">
+    <div class="opts" id="guessOpts">
       <button onclick="guess(this,false)">hungry-ish</button>
       <button onclick="guess(this,true)">exhausted</button>
       <button onclick="guess(this,false)">figure out</button>
     </div>
+    <p id="guessMsg" style="display:none"></p>
   </article>
 
   <article class="tile pick blue">
@@ -1095,8 +1096,8 @@ body.night #updateDlg .upd-chips span{background:#eef2ff;color:#0c1425}
   </article>
   <article class="tile pick blue">
     <span class="tag" style="color:#2456e6">Daily challenge</span>
-    <h2 style="font-size:17px">Use 3 words out loud</h2><p>figure out · exhausted · by the way — in one minute.</p>
-    <div class="acts"><button class="pill add" onclick="go('talk')">Start</button></div>
+    <h2 style="font-size:17px" id="challengeTitle">Use 3 words out loud</h2><p id="challengeMsg">figure out · exhausted · by the way — in one minute.</p>
+    <div class="acts"><button class="pill add" id="challengeBtn" onclick="go('talk')">Start</button></div>
   </article>
   <article class="tile pick mint">
     <span class="tag" style="color:#0d7a55">Shadowing</span>
@@ -1715,6 +1716,7 @@ let S=JSON.parse(localStorage.getItem(KEY)||'{"mine":{},"fav":{},"spokenSec":0,"
 const today=new Date().toDateString();
 if(!S.days.includes(today))S.days.push(today);
 S.activity=S.activity||{};S.activity[today]=S.activity[today]||{spokenSec:0,reviews:0,words:0};
+S.daily=S.daily||{};S.daily[today]=S.daily[today]||{};
 function logAct(k,v){S.activity[today]=S.activity[today]||{spokenSec:0,reviews:0,words:0};S.activity[today][k]=(S.activity[today][k]||0)+(v||1)}
 function save(){localStorage.setItem(KEY,JSON.stringify(S))}
 S.set=Object.assign({themeMode:S.theme==='night'?'dark':'light',rate:0.94,dailyMin:12,dailyWords:5,
@@ -1809,6 +1811,7 @@ function toggleMine(btn){
   renderAll();
 }
 function renderMine(){
+  renderGuess();
   const n=mineWords().length,goal=(S.set&&S.set.dailyWords)||5,shown=Math.min(n,goal);
   const cEl=$('count');if(cEl.textContent!==shown+' / '+goal){cEl.textContent=shown+' / '+goal;cEl.classList.remove('pop');void cEl.offsetWidth;cEl.classList.add('pop')}
   $('bar').style.width=(shown/goal*100)+'%';
@@ -1830,11 +1833,49 @@ function renderMine(){
     const t=stationTasks(cs);$('todayStationMsg').textContent=t.words+'/5 words · '+(t.grammar?'grammar ✓':'grammar')+' · '+(t.shadow?'shadow ✓':'shadow')+' · '+(t.speak?'talk ✓':'talk')}
   $('mineCount').textContent=n+(n===1?' word':' words');const jm=$('jumpMineCount');if(jm)jm.textContent=n;aliveGreeting();
 }
+function renderGuess(){
+  /* migration: solved before this fix existed — the word is already his
+     with the Finish-it sentence, so today counts as solved, no repeat */
+  S.daily[today]=S.daily[today]||{};
+  if(!S.daily[today].finishIt&&S.mine['exhausted']
+     &&S.mine['exhausted'].ex==='I was so exhausted after the gym.'){
+    S.daily[today].finishIt={solved:true,wrong:[],migrated:true};save()}
+  const g=S.daily[today].finishIt;const box=$('guessOpts');if(!box)return;
+  const btns=[...box.querySelectorAll('button')];
+  btns.forEach(b=>{b.classList.remove('right','wrong');b.disabled=false});
+  if(g&&g.wrong)g.wrong.forEach(w=>{const b=btns.find(x=>x.textContent.trim()===w);
+    if(b){b.classList.add('wrong');b.disabled=true}});
+  const msg=$('guessMsg'),tag=$('guessTag');
+  if(g&&g.solved){
+    $('blank').textContent='exhausted';
+    btns.forEach(b=>{b.disabled=true;
+      if(b.textContent.trim()==='exhausted')b.classList.add('right')});
+    if(tag)tag.textContent='Finish it · done ✓';
+    if(msg){msg.style.display='';msg.innerHTML='✓ Solved today — <b>exhausted</b> is yours and returns tonight 9:40 for review. New one tomorrow.'}
+  }else{
+    $('blank').textContent='?';
+    if(tag)tag.textContent='Finish it · +1 word';
+    if(msg)msg.style.display='none';
+  }
+  const ch=$('challengeTitle');
+  if(ch){const secs=(S.activity[today]||{}).spokenSec||0,done=secs>=60;
+    ch.textContent=done?'Daily challenge done ✓':'Use 3 words out loud';
+    $('challengeMsg').textContent=done
+      ?'One minute of English spoken today — counted. Same time tomorrow.'
+      :'figure out · exhausted · by the way — in one minute. ('+Math.min(60,secs)+' / 60 sec today)';
+    $('challengeBtn').textContent=done?'Speak more':'Start'}
+}
 function guess(btn,right){
-  if(right){btn.classList.add('right');$('blank').textContent='exhausted';
+  S.daily[today]=S.daily[today]||{};
+  const g=S.daily[today].finishIt=S.daily[today].finishIt||{wrong:[]};
+  if(g.solved)return;
+  if(right){g.solved=true;g.at=Date.now();save();
     addMine('exhausted','مرهق جدًا','I was so exhausted after the gym.');
-    speak('I was so exhausted after the gym.');toast('✓ exhausted is yours now')}
-  else{btn.classList.add('wrong');toast('Try again — one more')}
+    renderGuess();speak('I was so exhausted after the gym.');
+    toast('✓ exhausted is yours — back tonight 9:40')}
+  else{const w=btn.textContent.trim();
+    if(!g.wrong.includes(w))g.wrong.push(w);
+    save();renderGuess();toast('Try again — one more')}
 }
 
 /* add your word: translate + preview BEFORE saving */
@@ -2022,6 +2063,28 @@ function memUI(){
 }
 function renderReview(){
   if(memStage!==0)return;
+  const sess=S.memSession;
+  if(sess&&sess.date===today&&sess.stage>0&&S.mine[sess.word]!==undefined||sess&&sess.date===today&&sess.stage>0){
+    reviewWord=sess.word;memStage=sess.stage;memRight=!!sess.right;
+    const d=memData(reviewWord);
+    if(memStage===1){
+      $('reviewQ').textContent='Use “'+reviewWord+'” in your sentence';
+      $('reviewHint').textContent='About your real day — gym, friends, work. Your own sentence sticks best.';
+      $('memInput').style.display='';$('memInput').value='';$('memInput').placeholder='Today I…';
+      $('reviewBtn').style.display='';$('reviewBtn').textContent='Use it';
+      memFeedback(memRight?'✓ <b class="good">'+reviewWord+'</b> — recalled. Now use it in your own sentence.'
+        :'It was <b class="bad">'+reviewWord+'</b>. Use it in your sentence — it returns sooner.',memRight);
+    }else if(memStage===2){
+      $('reviewQ').textContent='How well did you recall it?';
+      $('reviewHint').textContent='Again = tomorrow · Good = next gap · Easy = skip a gap.';
+      $('memInput').style.display='none';$('reviewBtn').style.display='none';
+      if(!$('memGrades')){const g=document.createElement('div');g.className='grades';g.id='memGrades';
+        g.innerHTML='<button onclick="memGrade(0)">Again<small>tomorrow</small></button><button onclick="memGrade(1)">Good<small>next gap</small></button><button onclick="memGrade(2)">Easy<small>skip a gap</small></button>';
+        $('memFeedback').after(g)}
+      memFeedback('✓ Your sentence is saved with <b class="good">'+reviewWord+'</b>. Now grade it — spacing does the rest.',true);
+    }
+    memUI();return;
+  }
   reviewWord=memPick();const d=memData(reviewWord);
   const cloze=d.ex.replace(new RegExp(reviewWord.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),'_____');
   $('reviewQ').textContent='What word means: '+d.ar+'?';
@@ -2036,7 +2099,8 @@ function memNext(){
   if(memStage===0){
     if(!v){toast('Try to recall it first — guessing counts');return}
     memRight=v===reviewWord.toLowerCase();
-    S.reviews++;if(memRight)S.right++;logAct('reviews');save();
+    S.reviews++;if(memRight)S.right++;logAct('reviews');
+    S.memSession={date:today,word:reviewWord,stage:1,right:memRight};save();
     memFeedback(memRight?'✓ <b class="good">'+reviewWord+'</b> — recalled, not reread. Now use it in your own sentence.'
       :'It was <b class="bad">'+reviewWord+'</b>. Say it once, then use it in your sentence — it returns sooner.',memRight);
     speak(reviewWord+'. '+d.ex);
@@ -2048,7 +2112,8 @@ function memNext(){
     const stem=reviewWord.toLowerCase().split(' ')[0].replace(/e$/,'');
     if(v.length<8||!v.includes(stem)){toast('Write a full sentence with “'+reviewWord+'”');return}
     if(!S.mine[reviewWord])addMine(reviewWord,d.ar,d.ex);
-    S.mine[reviewWord].mySentence=$('memInput').value.trim();save();
+    S.mine[reviewWord].mySentence=$('memInput').value.trim();
+    S.memSession={date:today,word:reviewWord,stage:2,right:memRight};save();
     memFeedback('✓ Your sentence is saved with <b class="good">'+reviewWord+'</b>. Now grade it — spacing does the rest.',true);
     memStage=2;$('reviewQ').textContent='How well did you recall it?';
     $('reviewHint').textContent='Again = tomorrow · Good = next gap · Easy = skip a gap.';
@@ -2061,7 +2126,8 @@ function memNext(){
 function memGrade(g){
   const m=S.mine[reviewWord];if(!m)return;
   m.stage=g===0?1:Math.min(5,(m.stage||0)+(g===2?2:1));m.used=(m.used||0)+1;
-  m.due=INTERVALS[m.stage];m.dueAt=Date.now()+[0,1,3,7,14,30][m.stage]*864e5;save();
+  m.due=INTERVALS[m.stage];m.dueAt=Date.now()+[0,1,3,7,14,30][m.stage]*864e5;
+  S.memSession=null;save();
   toast('✓ '+reviewWord+' returns '+m.due);
   const gr=$('memGrades');if(gr)gr.remove();
   $('memInput').style.display='';$('reviewBtn').style.display='';
@@ -2333,6 +2399,12 @@ function stationBank(){
 }
 function renderPath(){
   const list=$('pathList');if(!list)return;
+  const cb=$('checkBox');
+  if(cb&&!checkQ.length&&S.lastCheck&&!cb.innerHTML)
+    cb.innerHTML='<div class="feedback show '+(S.lastCheck.right>=4?'good':'fix')+'"><b>'
+      +S.lastCheck.right+' / '+S.lastCheck.total+' right</b> — last station check.'
+      +(S.lastCheck.wrong.length?' Review: '+S.lastCheck.wrong.join(', ')+'.':'')+'</div>';
+  const es=$('exScore');if(es)es.textContent=exRight+' right';
   const cur=currentStation(),done=STATIONS.filter(stationDone).length;
   $('pathLvl').textContent='Station '+cur.n+' / 12';
   $('pathLvl').className='lvl '+(cur.lv==='B2'?'b2':'b1');
@@ -2370,7 +2442,16 @@ function renderStation(){renderStory();
     +row(t.speak,'Speak 1 minute on the topic');
   $('stGrammar').textContent='Grammar · '+st.grammar;
   $('stRule').textContent=st.rule;$('stExample').textContent='“'+st.example+'”';
-  $('stOpts').innerHTML=st.drill.opts.map((o,i)=>'<button onclick="stationDrill(this,'+i+')">'+esc(o)+'</button>').join('');
+  const pick=(S.path[st.n]||{}).drillPick;
+  $('stOpts').innerHTML=st.drill.opts.map((o,i)=>'<button onclick="stationDrill(this,'+i+')"'
+    +(pick!==undefined&&pick===i?' class="'+(i===st.drill.a?'right':'wrong')+'"':'')
+    +(t.grammar?' disabled':'')+'>'+esc(o)+'</button>').join('');
+  const sf=$('stFeedback');
+  if(t.grammar){sf.className='feedback show good';
+    sf.innerHTML='<b class="good">✓ Right.</b> '+esc(st.drill.why)}
+  else if(pick!==undefined){sf.className='feedback show fix';
+    sf.innerHTML='<b class="bad">Not yet.</b> '+esc(st.drill.why)}
+  else sf.className='feedback';
   $('stOpts').insertAdjacentHTML('beforebegin','');
   $('stPron').textContent='Pronunciation · '+st.pron;
   $('stShadow').textContent='“'+st.shadow+'”';
@@ -2379,10 +2460,12 @@ function renderStation(){renderStory();
 }
 function stationDrill(btn,i){
   const st=station(),ok=i===st.drill.a;
-  btn.classList.add(ok?'right':'wrong');
-  const f=$('stFeedback');f.className='feedback show '+(ok?'good':'fix');
-  f.innerHTML=(ok?'<b class="good">✓ Right.</b> ':'<b class="bad">Not yet.</b> ')+esc(st.drill.why);
-  if(ok){S.path[st.n]=S.path[st.n]||{};S.path[st.n].grammar=true;save();renderPath();speak(st.example)}
+  S.path[st.n]=S.path[st.n]||{};
+  if(S.path[st.n].grammar)return;
+  S.path[st.n].drillPick=i;
+  if(ok)S.path[st.n].grammar=true;
+  save();renderStation();renderPath();
+  if(ok)speak(st.example);
 }
 function stationWords(){
   const st=station();pack=st.pack;levelFilter=st.lv;typeFilter='all';bankShown=30;
@@ -2649,7 +2732,7 @@ const TRAPS=[
 ['هي بتتكلم إنجليزي كويس','She speaks English good','She speaks English well.','وصف حد، عادي','B1'],
 ['أنا محتاج أروح بدري','I need to go early to home','I need to head home early.','وداع وخروج، كاجوال','B2']
 ].map(a=>({ar:a[0],wrong:a[1],native:a[2],use:a[3],lv:a[4]}));
-let trapIdx=0;
+let trapIdx=S.trapIdx||0;
 function renderTrap(){
   const t=TRAPS[trapIdx];
   $('trapAr').textContent=t.ar;
@@ -2658,7 +2741,7 @@ function renderTrap(){
   $('trapUse').innerHTML='<b>تتقال فين؟</b> '+esc(t.use);
   $('trapLvl').textContent=t.lv;$('trapLvl').className='lvl '+(t.lv==='B2'?'b2':'b1');
 }
-function trapNext(){trapIdx=(trapIdx+1)%TRAPS.length;renderTrap();speak(TRAPS[trapIdx].native)}
+function trapNext(){trapIdx=(trapIdx+1)%TRAPS.length;S.trapIdx=trapIdx;save();renderTrap();speak(TRAPS[trapIdx].native)}
 
 /* ===== 4) Voice diary: 1 minute a night, dated, corrected, comparable ===== */
 S.diary=S.diary||[];
@@ -2776,11 +2859,18 @@ function renderStory(){const st=story();if(!$('storyQ'))return;
   $('storyText').style.display='none';$('storyReadBtn').textContent='Read it';
   $('storyQ').textContent=st.q;$('storyWritePrompt').textContent=st.w;
   $('storyFeedback').className='feedback';$('storyWriteFeedback').className='feedback';
-  $('storyOpts').innerHTML=st.o.map((o,i)=>'<button onclick="storyAnswer(this,'+i+')">'+esc(o)+'</button>').join('')}
+  const sd=(S.storyDone||{})[station().n];
+  $('storyOpts').innerHTML=st.o.map((o,i)=>'<button onclick="storyAnswer(this,'+i+')"'
+    +(sd&&sd.pick===i?' class="'+(sd.ok?'right':'wrong')+'"':'')
+    +(sd&&sd.ok?' disabled':'')+'>'+esc(o)+'</button>').join('');
+  if(sd){const f=$('storyFeedback');f.className='feedback show '+(sd.ok?'good':'fix');
+    f.innerHTML=sd.ok?'<b class="good">✓ Got it.</b> Now write yours below.'
+      :'<b class="bad">Not quite.</b> Listen once more, then read.'}}
 function storyAnswer(btn,i){const st=story(),ok=i===st.a;
-  btn.classList.add(ok?'right':'wrong');
-  const f=$('storyFeedback');f.className='feedback show '+(ok?'good':'fix');
-  f.innerHTML=ok?'<b class="good">✓ Got it.</b> Now write yours below.':'<b class="bad">Not quite.</b> Listen once more, then read.';
+  S.storyDone=S.storyDone||{};
+  if(S.storyDone[station().n]&&S.storyDone[station().n].ok)return;
+  S.storyDone[station().n]={pick:i,ok,at:Date.now()};save();
+  renderStory();
   if(ok)logSkill('read')}
 function storyWriteCheck(){const v=$('storyWrite').value.trim();if(v.split(/\s+/).length<4){toast('Write 1-2 full sentences');return}
   let fixed=v;const notes=[];FIXES.forEach(([re,to])=>{if(re.test(fixed)){fixed=fixed.replace(re,to);notes.push(to)}});
@@ -2859,12 +2949,12 @@ function aliveGreeting(){const el=document.querySelector('#page-today .sub');if(
    recognise -> recall -> written use -> spoken use -> real situation.
    Wrong: mistake notebook + word returns tomorrow in another shape.
    Right: word moves toward solid. Basis: retrieval + spacing + output. */
-let exCur=null,exIdx=0,exRight=0;
+let exCur=null,exIdx=(S.ex&&S.ex.idx)||0,exRight=(S.ex&&S.ex.right)||0;
 const EX_KINDS=['match','blank','order','native','dictation','truefalse','correct'];
 function exPool(){const st=stationBank().slice(0,14);return st.length?st:BANK.slice(0,14)}
 function exNext(){
   const pool=exPool(),x=pool[exIdx%pool.length],kind=EX_KINDS[exIdx%EX_KINDS.length];exIdx++;
-  exCur={x,kind};$('exStart').textContent='Next shape';
+  exCur={x,kind,answered:false};S.ex={idx:exIdx,right:exRight};save();$('exStart').textContent='Next shape';$('exScore').textContent=exRight+' right';
   $('exFeedback').className='feedback';$('exInput').value='';
   const others=pool.filter(y=>y.w!==x.w).sort(()=>Math.random()-.5).slice(0,2);
   const opts=a=>a.sort(()=>Math.random()-.5).map(o=>'<button onclick="exAnswer(this,\''+escq(o)+'\')">'+esc(o)+'</button>').join('');
@@ -2893,8 +2983,9 @@ function exNext(){
 }
 function exListen(){if(exCur)speak(exCur.x.w+'. '+exCur.x.ex,.85);logSkill('listen')}
 function exDone(ok,shown){
+  if(!exCur||exCur.answered)return;exCur.answered=true;
   const f=$('exFeedback');f.className='feedback show '+(ok?'good':'fix');
-  if(ok){exRight++;$('exScore').textContent=exRight+' right';
+  if(ok){exRight++;S.ex={idx:exIdx,right:exRight};save();$('exScore').textContent=exRight+' right';
     if(!S.mine[exCur.x.w])addMine(exCur.x.w);
     const m=S.mine[exCur.x.w];m.stage=Math.min(5,(m.stage||0)+1);m.used=(m.used||0)+1;
     m.due=INTERVALS[m.stage];m.dueAt=Date.now()+[0,1,3,7,14,30][m.stage]*864e5;save();
@@ -2921,7 +3012,9 @@ function stationCheck(){const pool=exPool().slice(0,5);
 function checkRender(){const box=$('checkBox');
   if(checkI>=checkQ.length){box.innerHTML='<div class="feedback show '+(checkRight>=4?'good':'fix')+'"><b>'+
     checkRight+' / '+checkQ.length+' right.</b> '+(checkWrong.length?'Review: '+checkWrong.join(', ')+' — they return tomorrow.':'Station words are yours. Speak them tonight.')+'</div>';
-    S.checks=(S.checks||0)+1;save();return}
+    S.checks=(S.checks||0)+1;
+    S.lastCheck={right:checkRight,total:checkQ.length,wrong:checkWrong.slice(),at:Date.now()};
+    save();return}
   const{x,kind}=checkQ[checkI],others=exPool().filter(y=>y.w!==x.w).slice(0,2);
   const q=kind==='match'?'What does “'+x.w+'” mean?':kind==='blank'?x.ex.replace(new RegExp(x.w,'i'),'_____'):
     kind==='native'?'Which sounds native?':kind==='truefalse'?'True or false: “'+x.w+'” = '+x.def:'Listen in your head: which word fits “'+x.ar+'”?';
@@ -2930,7 +3023,9 @@ function checkRender(){const box=$('checkBox');
     .sort(()=>Math.random()-.5);
   box.innerHTML='<p style="margin-top:12px;font-weight:900;color:var(--ink)">Check '+(checkI+1)+'/5 · '+esc(q)+'</p>'+
     '<div class="opts" style="grid-template-columns:1fr">'+opts.map(o=>'<button onclick="checkAnswer(this,\''+escq(o)+'\',\''+escq(ans)+'\')">'+esc(o)+'</button>').join('')+'</div>'}
-function checkAnswer(btn,val,ans){const ok=val===ans;btn.classList.add(ok?'right':'wrong');
+function checkAnswer(btn,val,ans){if(btn.disabled)return;
+  btn.parentElement.querySelectorAll('button').forEach(b=>b.disabled=true);
+  const ok=val===ans;btn.classList.add(ok?'right':'wrong');
   if(ok)checkRight++;else{checkWrong.push(checkQ[checkI].x.w);logMistake(val,checkQ[checkI].x.w,'station check')}
   checkI++;setTimeout(checkRender,650)}
 
@@ -2957,13 +3052,13 @@ const READS=[
 {kind:'News-style',topic:'daily',lv:'B2',min:2,title:'Night owls and the quiet city',words:['actually','instead','make sense'],
  t:'Actually, the city at 2 a.m. makes sense to night owls: empty streets, open cafés, and time to think. Instead of fighting their rhythm, many young workers plan study and training around it. Sleep still matters — it just starts later.',
  q:'What do night owls do?',o:['Fight their rhythm','Plan around their rhythm','Never sleep'],a:1}];
-let readCur=0;
+let readCur=S.readCur||0;
 function renderReads(){const row=$('readsRow');if(!row)return;
   $('readsLvl').textContent=currentStation().lv;
   row.innerHTML=READS.map((r,i)=>'<button class="pack'+(i===readCur?' on':'')+'" onclick="openRead('+i+')">'+
     '<span class="pdot" style="background:'+(PACKCOLOR[r.topic]||'#2456e6')+'"></span>'+r.kind+' · '+esc(r.title)+' <small>'+r.lv+' · '+r.min+' min</small></button>').join('');
   openRead(readCur,true)}
-function openRead(i,keep){readCur=i;const r=READS[i];
+function openRead(i,keep){readCur=i;S.readCur=i;if(!keep)save();const r=READS[i];
   document.querySelectorAll('#readsRow .pack').forEach((b,j)=>b.classList.toggle('on',j===i));
   let html=esc(r.t);
   r.words.forEach(w=>{html=html.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','i'),
@@ -2974,18 +3069,28 @@ function openRead(i,keep){readCur=i;const r=READS[i];
     '<div class="acts"><button class="pill add" onclick="readListen()">Listen</button>'+
     '<button class="pill" onclick="readListen(.72)">Slow</button></div>'+
     '<p style="margin-top:12px;font-weight:800;color:var(--ink)">'+esc(r.q)+'</p>'+
-    '<div class="opts" style="grid-template-columns:1fr">'+r.o.map((o,j)=>'<button onclick="readAnswer(this,'+j+')">'+esc(o)+'</button>').join('')+'</div>'+
-    '<div class="feedback" id="readFeedback"></div>'+
+    '<div class="opts" style="grid-template-columns:1fr">'+r.o.map((o,j)=>{
+      const rd=(S.readsDone||{})[r.title];
+      return '<button onclick="readAnswer(this,'+j+')"'
+        +(rd&&rd.pick===j?' class="'+(rd.ok?'right':'wrong')+'"':'')
+        +(rd&&rd.ok?' disabled':'')+'>'+esc(o)+'</button>'}).join('')+'</div>'+
+    '<div class="feedback'+(((S.readsDone||{})[r.title])?' show '+((S.readsDone[r.title].ok)?'good':'fix'):'')+'" id="readFeedback">'
+    +(((S.readsDone||{})[r.title])
+      ?((S.readsDone[r.title].ok)?'<b class="good">✓ Got it.</b> Say your sentence out loud now.'
+        :'<b class="bad">Not quite.</b> Read once more — the answer is in the text.'):'')+'</div>'+
     '<p style="margin-top:10px">Now say one sentence about it out loud, using: <b>'+r.words.join(' · ')+'</b></p>';
   if(!keep)logSkill('read')}
 function readListen(rate){speak(READS[readCur].t,rate||.94);logSkill('listen');toast('Listen, then read the same words 🎧')}
 function readWord(w){const b=bankFind(w);
   if(b&&!S.mine[w]){addMine(w);toast(w+' saved — back tonight 9:40')}
   else toast(w+(b?' · '+b.def:' — tap + to add it'))}
-function readAnswer(btn,j){const r=READS[readCur],ok=j===r.a;btn.classList.add(ok?'right':'wrong');
-  const f=$('readFeedback');f.className='feedback show '+(ok?'good':'fix');
-  f.innerHTML=ok?'<b class="good">✓ Got it.</b> Say your sentence out loud now.':'<b class="bad">Not quite.</b> Read once more — the answer is in the text.';
-  if(ok)logSkill('read');else logMistake(r.o[j],r.o[r.a],'reading')}
+function readAnswer(btn,j){const r=READS[readCur],ok=j===r.a;
+  S.readsDone=S.readsDone||{};
+  if(S.readsDone[r.title]&&S.readsDone[r.title].ok)return;
+  const first=!S.readsDone[r.title];
+  S.readsDone[r.title]={pick:j,ok,at:Date.now()};save();
+  openRead(readCur,true);
+  if(ok)logSkill('read');else if(first)logMistake(r.o[j],r.o[r.a],'reading')}
 
 
 /* ===== settings page: every control real, saved on device ===== */
@@ -3226,7 +3331,16 @@ function mergeState(remote){
     if(!diary.some(x=>x.date===e.date&&x.text===e.text))diary.push(e);
   const skills=Object.assign({},S.skills);
   for(const k of Object.keys(remote.skills||{}))skills[k]=Math.max(skills[k]||0,remote.skills[k]||0);
-  const keep={mine,fav,mistakes,activity,diary,skills,tomb,
+  const daily=Object.assign({},(remote.daily||{}),S.daily);
+  for(const d of Object.keys(daily)){
+    const a=(S.daily||{})[d],b=(remote.daily||{})[d];
+    if(a&&b)daily[d]=Object.assign({},b,a,
+      {finishIt:(a.finishIt&&a.finishIt.solved)?a.finishIt:(b.finishIt||a.finishIt)})}
+  const keep={mine,fav,mistakes,activity,diary,skills,tomb,daily,
+    storyDone:Object.assign({},remote.storyDone,S.storyDone),
+    readsDone:Object.assign({},remote.readsDone,S.readsDone),
+    ex:{idx:Math.max((S.ex||{}).idx||0,(remote.ex||{}).idx||0),
+        right:Math.max((S.ex||{}).right||0,(remote.ex||{}).right||0)},
     days:[...new Set([...(S.days||[]),...(remote.days||[])])],
     spokenSec:Math.max(S.spokenSec||0,remote.spokenSec||0),
     reviews:Math.max(S.reviews||0,remote.reviews||0),
@@ -3275,7 +3389,7 @@ function saveCloudFields(){
 addEventListener('online',()=>{checkContent(false);syncNow(true)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkContent(false);syncNow(true)}});
 /* ---- update popup: new app version or new words, never mid-exercise ---- */
-const APP_VERSION='2026.12.31.1';
+const APP_VERSION='2026.12.31.2';
 let pendingUpdate=null,updateTimer=null,swReg=null;
 function updateBusy(){
   if(document.querySelector('dialog[open]:not(#updateDlg)'))return true;

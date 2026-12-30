@@ -1,8 +1,8 @@
 {
-  "version": "2026.12.31.1",
+  "version": "2026.12.31.2",
   "notes": [
-    "Update popup: new versions and new words appear inside the app — Update now or Later, never mid-exercise.",
-    "Rich notifications: new words, app updates and tonight's review, even when Say It is closed.",
-    "Tap a notification and land exactly on the review or the new words."
+    "Solved stays solved: Finish it and every daily exercise keep their result after refresh.",
+    "Update popup: new versions and new words appear inside the app \u2014 Update now or Later, never mid-exercise.",
+    "Rich notifications: new words, app updates and tonight's review, even when Say It is closed."
   ]
 }
