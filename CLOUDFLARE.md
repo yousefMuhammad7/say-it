@@ -51,6 +51,26 @@ Then either:
   Every push (code or content) then deploys itself.
 - Or deploy manually with the command above after each push.
 
+### Dashboard-only route (no token anywhere)
+
+If `wrangler` is not signed in on the machine, everything can be done from
+the Cloudflare dashboard with the saved account sign-in — no API token is
+created, pasted, or stored:
+
+1. Dashboard → Workers & Pages → KV → **Create namespace** named `SAYIT_KV`.
+   Copy its **namespace ID** (an identifier, not a secret) into
+   `worker/wrangler.toml`, commit, and push.
+2. Dashboard → Workers & Pages → Create → **Import a repository** →
+   GitHub `yousefMuhammad7/say-it`, Worker name `say-it`, root directory
+   `/`, build command empty, deploy command
+   `npx wrangler deploy --config worker/wrangler.toml`. Deploy.
+3. Worker → Settings → Variables and Secrets → add secret `ADMIN_SECRET`
+   with a fresh random value typed/generated in the dashboard only; never
+   copy it into chat, files, or memory. Until it is set, the admin endpoint
+   stays locked (501) and content updates still flow through the repo feed.
+4. Verify the `*.workers.dev` URL: `/health`, `/content/updates`, the app
+   itself, and a sync push/pull round-trip.
+
 After deploy, open the `*.workers.dev` URL, install the PWA from there, and
 paste that URL into Settings → Sync & updates on each device (same-origin
 serving also makes content updates automatic). A custom domain can be
