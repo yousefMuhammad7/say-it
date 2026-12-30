@@ -989,6 +989,32 @@ body.night nav#nav button[data-page].on{color:#c2d4ff;background:linear-gradient
 @media(max-width:380px){nav#nav .mainpill{height:60px}#navAdd{flex-basis:60px;width:60px;height:60px}
  nav#nav.compact .mainpill{height:50px}nav#nav.compact #navAdd{flex-basis:50px;width:50px;height:50px}}
 @media(prefers-reduced-motion:reduce){nav#nav button[data-page],#navAdd{transition:none}}
+
+/* --- update popup: bottom sheet, same language as add/filter sheets --- */
+dialog#updateDlg{border:0;border-radius:26px 26px 0 0;padding:22px 20px calc(30px + env(safe-area-inset-bottom));
+ width:min(430px,100%);max-width:100%;margin:auto auto 0;box-shadow:0 -18px 50px -20px rgba(12,20,37,.45);
+ background:#fff;color:var(--ink)}
+dialog#updateDlg[open]{animation:sheetUp .34s cubic-bezier(.3,.75,.25,1)}
+body.night dialog#updateDlg{background:#111a2e;color:var(--ink)}
+#updateDlg .upd-ic{width:52px;height:52px;border-radius:16px;background:linear-gradient(150deg,#2b63f0,#2456e6);
+ display:grid;place-items:center;margin-bottom:12px;box-shadow:0 10px 22px -10px rgba(36,86,230,.65)}
+#updateDlg .upd-ic svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#updateDlg h3{font-size:20px;letter-spacing:-.02em;margin-bottom:5px}
+#updateDlg p{font-size:13.5px;color:var(--mut);line-height:1.55;margin-bottom:12px}
+#updateDlg .upd-notes{list-style:none;margin:0 0 14px;display:grid;gap:8px}
+#updateDlg .upd-notes li{font-size:13.5px;line-height:1.45;padding:10px 12px;background:var(--soft);
+ border:1px solid var(--line);border-radius:14px}
+#updateDlg .upd-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+#updateDlg .upd-chips span{font-size:13px;font-weight:800;background:var(--ink);color:#fff;
+ padding:7px 12px;border-radius:99px}
+body.night #updateDlg .upd-chips span{background:#eef2ff;color:#0c1425}
+#updateDlg .upd-acts{display:flex;gap:10px}
+#updateDlg .upd-now{flex:1;border:0;background:var(--blue);color:#fff;padding:15px;border-radius:99px;
+ font-weight:900;font-size:15px;cursor:pointer}
+#updateDlg .upd-now:active{transform:scale(.97)}
+#updateDlg .upd-later{border:1px solid var(--line);background:none;color:var(--mut);
+ padding:15px 20px;border-radius:99px;font-weight:900;font-size:14px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){dialog#updateDlg[open]{animation:none}}
 </style></head><body>
 <div class="wrap">
 <header><div class="logo"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4M9.5 7v10M14 4.5v15M18.5 9v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M14 4.5v15" stroke="#ff5a3c" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></i><div class="brand"><b>Say It</b><div class="stats"><span class="stat" id="stDay"><i class="ic ic-fire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1-4 2 1.5 3 3.5 3 6a8 8 0 1 1-16 0c0-5 5-6 8-9z"/></svg></i><b>Day 1</b></span><span class="stat" id="stMin"><i class="ic ic-mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><b>0 min</b></span></div></div></div>
@@ -1609,8 +1635,10 @@ body.night nav#nav button[data-page].on{color:#c2d4ff;background:linear-gradient
   <div class="setrow"><div class="st"><b>Sleep silence</b><span>No notifications while you sleep.</span></div>
     <span><input class="settime" type="time" id="setQuietFrom" onchange="setSetting('quietFrom',this.value)">
     <input class="settime" type="time" id="setQuietTo" onchange="setSetting('quietTo',this.value)"></span></div>
+  <div class="setrow"><div class="st"><b>Push on this device</b><span id="pushStatus">New words, updates and tonight’s review — even when Say It is closed.</span></div>
+    <button class="pill add" id="pushBtn" onclick="enablePush()">Enable</button></div>
   <div class="acts"><button class="pill add" onclick="testReminder()">Test with my word</button></div>
-  <p style="margin-top:10px">Reminders fire from the app. Push while closed needs the Cloudflare address below plus notification permission.</p>
+  <p style="margin-top:10px">Rich notifications only: a real word or what is new, never “open the app”. Daily cap and sleep silence above always apply. The reminder word is sent to your Cloudflare server so the push can name it; your words and progress stay encrypted.</p>
 </article>
 
 <div class="sec secanchor" id="setSync"><h3>Sync &amp; updates</h3><span>cloudflare · encrypted</span></div>
@@ -1659,6 +1687,15 @@ body.night nav#nav button[data-page].on{color:#c2d4ff;background:linear-gradient
 <p id="pvMeta" style="margin:10px 0 0;font-size:12px;color:var(--mut)"></p></div>
 <button class="save" id="addBtn" onclick="previewOwn()">Translate &amp; preview</button>
 <button class="ghost" onclick="closeAdd()">Cancel</button></dialog>
+<dialog id="updateDlg" aria-label="Update available">
+<div class="upd-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+<h3 id="updTitle">Update ready</h3>
+<p id="updBody"></p>
+<ul class="upd-notes" id="updNotes"></ul>
+<div class="upd-chips" id="updChips"></div>
+<div class="upd-acts"><button class="upd-now" id="updNow" onclick="applyUpdate()">Update now</button>
+<button class="upd-later" onclick="laterUpdate()">Later</button></div>
+</dialog>
 <div class="toast" id="toast"></div>
 <script>
 /* Bank inlined: the preview must work opened as ONE file on the phone.
@@ -2066,9 +2103,9 @@ function mic(){
 }
 let drillT=null;
 function drill(){
-  let s=45;clearInterval(drillT);$('drillTimer').textContent='0:45';
+  let s=45;clearInterval(drillT);window.__drillActive=true;$('drillTimer').textContent='0:45';
   drillT=setInterval(()=>{s--;$('drillTimer').textContent='0:'+String(Math.max(0,s)).padStart(2,'0');
-    if(s<=0){clearInterval(drillT);S.spokenSec+=45;logAct('spokenSec',45);save();renderStats();toast('✓ 45 seconds of English — counted')}},1000);
+    if(s<=0){clearInterval(drillT);window.__drillActive=false;S.spokenSec+=45;logAct('spokenSec',45);save();renderStats();toast('✓ 45 seconds of English — counted')}},1000);
   toast('Speak now — tell me about yourself');
 }
 
@@ -2139,7 +2176,7 @@ function scheduleReminder(){
   at.setHours(h,m,0,0);if(at<=now)at.setDate(at.getDate()+1);
   remindTimer=setTimeout(()=>{if(dueCount())fireReminder();scheduleReminder()},Math.min(at-now,2147483647));
 }
-S.notif=S.notif||{due:true,streak:true,diary:true,ach:true,station:true};
+S.notif=S.notif||{due:true,streak:true,diary:true,ach:true,station:true,updates:true};
 S.notifLog=S.notifLog||{};
 function notifAllowed(type){
   const now=new Date(),mins=now.getHours()*60+now.getMinutes();
@@ -2155,7 +2192,8 @@ function fireReminder(force){
   const b=bankFind(w);const body='Quick: what does “'+w+'” mean? Say it out loud — 10 seconds.';
   if(!force&&!notifAllowed('due'))return;
   const todayKey=new Date().toDateString();S.notifLog[todayKey]=(S.notifLog[todayKey]||0)+1;save();
-  if('Notification'in window&&Notification.permission==='granted'){
+  if(window.showRichNotif)showRichNotif('Say It · tonight 9:40',body,'./#review','sayit-review');
+  else if('Notification'in window&&Notification.permission==='granted'){
     const n=new Notification('Say It · tonight 9:40',{body,tag:'sayit-review'});
     n.onclick=()=>{window.focus();go('words');setTimeout(()=>document.getElementById('voiceReviewTile').scrollIntoView({behavior:'smooth',block:'center'}),90);n.close()}}
   toast('🔔 '+body);
@@ -2164,18 +2202,18 @@ function notifPreview(){const due=dueWords();const w=due[0]||'figure out';
   $('notifMsg').textContent='Tonight 9:40 → “Quick: what does “'+w+'” mean? Say it out loud — 10 seconds.” Tap opens voice review.';
   toast('Preview ready below 🔔')}
 function renderNotifTypes(){const els=[$('notifTypes'),$('setNotifTypes')].filter(Boolean);if(!els.length)return;
-  const types=[['due','Due words · 9:40'],['streak','Streak at risk · evening'],['diary','Voice diary · night'],['ach','Achievement close'],['station','New station / check']];
+  const types=[['updates','New words & app updates'],['due','Due words · 9:40'],['streak','Streak at risk · evening'],['diary','Voice diary · night'],['ach','Achievement close'],['station','New station / check']];
   const html=types.map(([k,label])=>'<div class="taskrow"><span>'+label+'</span>'+
     '<button class="switch'+(S.notif[k]!==false?' on':'')+'" onclick="toggleNotifType(\''+k+'\',this);renderNotifTypes()" aria-label="'+label+'"><i></i></button></div>').join('');
   els.forEach(el=>el.innerHTML=html)}
-function toggleNotifType(k,el){S.notif[k]=S.notif[k]===false?true:false;save();el.classList.toggle('on',S.notif[k])}
+function toggleNotifType(k,el){S.notif[k]=S.notif[k]===false?true:false;save();el.classList.toggle('on',S.notif[k]);if(window.refreshPushPlan)refreshPushPlan()}
 async function toggleReminder(el){
   S.reminder=!S.reminder;save();
   if(S.reminder&&'Notification'in window&&Notification.permission==='default')await Notification.requestPermission();
   renderReminder();scheduleReminder();
   toast(S.reminder?'Smart reminder on · '+S.reminderTime+' 🔔':'Smart reminder off');
 }
-function setReminderTime(t){S.reminderTime=t;if(!S.reminder)S.reminder=true;save();renderReminder();scheduleReminder();toast('Reminder at '+t)}
+function setReminderTime(t){S.reminderTime=t;if(!S.reminder)S.reminder=true;save();renderReminder();scheduleReminder();if(window.refreshPushPlan)refreshPushPlan();toast('Reminder at '+t)}
 async function testReminder(){
   if('Notification'in window&&Notification.permission==='default')await Notification.requestPermission();
   fireReminder(true);
@@ -3126,12 +3164,20 @@ async function checkContent(manual){
     if(!r.ok)throw new Error(r.status);
     const j=await r.json();
     if(j.version>(cloudCfg.contentVersion||0)){
-      const added=applyContent(j.items);
-      cloudCfg.contentVersion=j.version;cloudSaveCfg();
-      localStorage.setItem('sayit.content.v1',JSON.stringify(j));
-      renderFilters();renderBank();renderPacks();
-      if(added)toast(added+' new '+(added===1?'word':'words')+' arrived — content v'+j.version);
-      else if(manual)toast('Content updated to v'+j.version);
+      const seen=new Set(BANK.map(x=>x.w.toLowerCase()+'|'+x.type));
+      const fresh=(j.items||[]).filter(it=>it&&it.w&&!seen.has(it.w.toLowerCase()+'|'+it.type));
+      if(!fresh.length){ /* version bump with nothing new for him: apply silently */
+        applyContent(j.items);cloudCfg.contentVersion=j.version;cloudSaveCfg();
+        localStorage.setItem('sayit.content.v1',JSON.stringify(j));
+        if(manual)toast('Content updated to v'+j.version);
+      }else{
+        queueUpdate({kind:'content',key:'content:'+j.version,feed:j,fresh,
+          title:fresh.length+' new '+(fresh.length===1?'word':'words')+' arrived',
+          body:'Fresh from Muse — added to your bank, your words and progress untouched.',
+          chips:fresh.slice(0,6).map(x=>x.w)},manual);
+        if(document.hidden)notifyUpdate(fresh.length+' new '+(fresh.length===1?'word':'words')+' arrived',
+          fresh.slice(0,3).map(x=>x.w).join(' · ')+' — tap to see what is new.','sayit-content-v'+j.version);
+      }
     }else if(manual)toast('Content is up to date · v'+(cloudCfg.contentVersion||j.version||1));
   }catch(e){if(manual)toast('No connection — content updates when you are back online')}
   renderCloud()}
@@ -3228,19 +3274,207 @@ function saveCloudFields(){
   cloudSaveCfg();toast('Saved');syncNow(true);checkContent(false)}
 addEventListener('online',()=>{checkContent(false);syncNow(true)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkContent(false);syncNow(true)}});
+/* ---- update popup: new app version or new words, never mid-exercise ---- */
+const APP_VERSION='2026.12.31.1';
+let pendingUpdate=null,updateTimer=null,swReg=null;
+function updateBusy(){
+  if(document.querySelector('dialog[open]:not(#updateDlg)'))return true;
+  if(document.querySelector('.rec'))return true;              /* recording / mic live */
+  if(window.__drillActive)return true;                        /* timed speaking drill */
+  if(document.body.classList.contains('kb'))return true;      /* typing */
+  try{if(speechSynthesis.speaking)return true}catch(e){}
+  return false}
+function snoozeGet(){try{return JSON.parse(localStorage.getItem('sayit.update.snooze')||'null')}catch(e){return null}}
+function queueUpdate(u,force){
+  const sn=snoozeGet();
+  if(!force&&sn&&sn.key===u.key&&sn.until>Date.now())return;
+  pendingUpdate=u;tryShowUpdate()}
+function tryShowUpdate(){
+  clearTimeout(updateTimer);
+  if(!pendingUpdate)return;
+  if(updateBusy()){updateTimer=setTimeout(tryShowUpdate,4000);return}
+  const u=pendingUpdate,d=$('updateDlg');if(!d||d.open)return;
+  $('updTitle').textContent=u.title;
+  $('updBody').textContent=u.body||'';
+  $('updNotes').innerHTML=(u.notes||[]).map(n=>'<li>'+n.replace(/</g,'&lt;')+'</li>').join('');
+  $('updNotes').style.display=(u.notes&&u.notes.length)?'':'none';
+  $('updChips').innerHTML=(u.chips||[]).map(c=>'<span>'+String(c).replace(/</g,'&lt;')+'</span>').join('');
+  $('updChips').style.display=(u.chips&&u.chips.length)?'':'none';
+  $('updNow').textContent=u.kind==='content'?'Add them now':'Update now';
+  try{d.showModal()}catch(e){}
+}
+function laterUpdate(){
+  if(pendingUpdate)localStorage.setItem('sayit.update.snooze',
+    JSON.stringify({key:pendingUpdate.key,until:Date.now()+24*3600000}));
+  pendingUpdate=null;const d=$('updateDlg');if(d&&d.open)d.close();
+  toast('Later — it will wait, nothing is lost')}
+async function applyUpdate(){
+  const u=pendingUpdate;if(!u)return;
+  const d=$('updateDlg');if(d&&d.open)d.close();
+  localStorage.removeItem('sayit.update.snooze');pendingUpdate=null;
+  if(u.kind==='content'){
+    const added=applyContent(u.feed.items);
+    cloudCfg.contentVersion=u.feed.version;cloudSaveCfg();
+    localStorage.setItem('sayit.content.v1',JSON.stringify(u.feed));
+    renderFilters();renderBank();renderPacks();renderCloud();refreshPushPlan();
+    toast(added+' new '+(added===1?'word':'words')+' in your bank ✓');
+    go('words');return;
+  }
+  /* app version: activate the waiting worker, data in localStorage is untouched */
+  toast('Updating… your words stay exactly as they are');
+  try{
+    if(swReg)await swReg.update();
+    const waiting=swReg&&(swReg.waiting||swReg.installing);
+    sessionStorage.setItem('sayit.applying','1');
+    if(waiting){waiting.postMessage('SKIP_WAITING');
+      setTimeout(()=>{if(sessionStorage.getItem('sayit.applying'))location.reload()},2500)}
+    else location.reload();
+  }catch(e){location.reload()}
+}
+const verParts=v=>String(v||'0').split('.').map(x=>parseInt(x,10)||0);
+function verNewer(a,b){const x=verParts(a),y=verParts(b);
+  for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false}
+async function checkAppVersion(manual){
+  try{
+    const base=cloudBase();
+    const r=await fetch((base?base+'/version.json':'version.json')+'?v='+Date.now(),{cache:'no-store'});
+    if(!r.ok)return;
+    const j=await r.json();
+    if(j.version&&verNewer(j.version,APP_VERSION)){
+      queueUpdate({kind:'app',key:'app:'+j.version,version:j.version,
+        title:'Say It updated · '+j.version,
+        body:'A new version is ready. Updating takes a second and keeps every word and all your progress.',
+        notes:(j.notes||[]).slice(0,4)},manual);
+      if(document.hidden)notifyUpdate('Say It updated · '+j.version,
+        (j.notes&&j.notes[0])||'Tap to update.','sayit-app-'+j.version);
+    }else if(manual)toast('Say It is up to date · '+APP_VERSION);
+  }catch(e){if(manual)toast('No connection — updates check when you are back online')}
+}
+function checkUpdates(manual){checkContent(manual);checkAppVersion(manual)}
+
+/* ---- rich notifications (in-app + push) ---- */
+async function showRichNotif(title,body,url,tag){
+  if(!('Notification'in window)||Notification.permission!=='granted')return false;
+  try{
+    const reg=swReg||await navigator.serviceWorker.ready;
+    await reg.showNotification(title,{body,icon:'icon-192.png',badge:'icon-192.png',
+      tag:tag||'sayit',renotify:false,data:{url:url||'./#today'},
+      actions:[{action:'open',title:'Open'}]});
+    return true;
+  }catch(e){
+    try{new Notification(title,{body,tag:tag||'sayit'});return true}catch(_){return false}
+  }
+}
+function notifyUpdate(title,body,tag){
+  if(S.notif&&S.notif.updates===false)return;
+  if(!notifAllowed('updates'))return;
+  const todayKey=new Date().toDateString();
+  S.notifLog[todayKey]=(S.notifLog[todayKey]||0)+1;save();
+  showRichNotif('Say It · '+title,body,'./#updates',tag);
+}
+/* deep links from notifications: #review #updates #words #talk #progress #today */
+function handleDeepLink(){
+  const h=(location.hash||'').replace('#','');
+  if(h==='review'){go('words');setTimeout(()=>{const el=$('voiceReviewTile');
+    if(el)el.scrollIntoView({behavior:'smooth',block:'center'})},160)}
+  else if(h==='updates'){checkUpdates(true)}
+  else if(['today','words','talk','progress'].includes(h))go(h);
+}
+addEventListener('hashchange',handleDeepLink);
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{
+  if(e.data&&e.data.type==='deeplink'&&e.data.url){
+    try{location.hash=new URL(e.data.url,location.href).hash}catch(_){}
+    handleDeepLink()}});
+
+/* ---- Web Push subscription + reminder plan ---- */
+function pushBase(){return cloudBase()||(/^https?:$/.test(location.protocol)?location.origin:'')}
+function renderPushStatus(msg){
+  const el=$('pushStatus'),btn=$('pushBtn');if(!el)return;
+  const perm=('Notification'in window)?Notification.permission:'unsupported';
+  if(msg)el.textContent=msg;
+  else if(perm==='granted'&&localStorage.getItem('sayit.push.on'))
+    el.textContent='On for this device — new words, updates and tonight’s review, even when closed.';
+  else if(perm==='denied')
+    el.textContent='Notifications are blocked in the browser — allow them for Say It, then tap Enable.';
+  else el.textContent='New words, updates and tonight’s review — even when Say It is closed.';
+  if(btn)btn.textContent=localStorage.getItem('sayit.push.on')?'Refresh':'Enable';
+}
+function nextPlan(){
+  if(!S.reminder)return null;
+  const due=dueWords();if(!due.length)return null;
+  const[h,m]=(S.reminderTime||'21:40').split(':').map(Number);
+  const at=new Date();at.setHours(h,m,0,0);
+  if(at<=new Date())at.setDate(at.getDate()+1);
+  const w=due[0];
+  return {at:at.getTime(),title:'Say It · tonight '+(S.reminderTime||'21:40'),
+    body:'Quick: what does “'+w+'” mean? Say it out loud — 10 seconds.',
+    url:'./#review',tag:'sayit-review'};
+}
+async function pushPayload(sub){
+  let id=null;
+  if(cloudCfg.code)id=await syncId(cloudCfg.code);
+  return {id,subscription:sub.toJSON(),prefs:S.notif||{},
+    quietFrom:(S.set&&S.set.quietFrom)||'05:00',quietTo:(S.set&&S.set.quietTo)||'16:00',
+    tzOffsetMin:-new Date().getTimezoneOffset(),cap:(S.set&&S.set.notifCap)||3,
+    plan:nextPlan(),contentVersion:cloudCfg.contentVersion||0,appVersion:APP_VERSION};
+}
+async function refreshPushPlan(){
+  if(!localStorage.getItem('sayit.push.on'))return;
+  try{
+    const reg=swReg||await navigator.serviceWorker.ready;
+    const sub=await reg.pushManager.getSubscription();if(!sub)return;
+    await fetch(pushBase()+'/push/subscribe',{method:'POST',
+      headers:{'content-type':'application/json'},body:JSON.stringify(await pushPayload(sub))});
+  }catch(e){}
+}
+async function enablePush(){
+  if(!('serviceWorker'in navigator)||!('PushManager'in window)){
+    renderPushStatus('Push needs the installed app in Chrome — in-app reminders still work.');return}
+  if(!pushBase()){renderPushStatus('Add your Cloudflare address in Sync & updates first.');return}
+  try{
+    const perm=await Notification.requestPermission();
+    if(perm!=='granted'){renderPushStatus();toast('Allow notifications to get push');return}
+    const reg=swReg||await navigator.serviceWorker.ready;
+    const kr=await fetch(pushBase()+'/push/vapid-public',{cache:'no-store'});
+    if(!kr.ok)throw new Error('vapid');
+    const {key}=await kr.json();
+    const raw=atob(key.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(key.length/4)*4,'='));
+    const appKey=Uint8Array.from(raw,c=>c.charCodeAt(0));
+    let sub=await reg.pushManager.getSubscription();
+    if(sub&&sub.options&&sub.options.applicationServerKey){
+      const cur=new Uint8Array(sub.options.applicationServerKey);
+      if(cur.length!==appKey.length||cur.some((v,i)=>v!==appKey[i])){await sub.unsubscribe();sub=null}
+    }
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:appKey});
+    const r=await fetch(pushBase()+'/push/subscribe',{method:'POST',
+      headers:{'content-type':'application/json'},body:JSON.stringify(await pushPayload(sub))});
+    if(!r.ok)throw new Error('subscribe '+r.status);
+    localStorage.setItem('sayit.push.on','1');renderPushStatus();
+    toast('Push on — new words and tonight’s review will reach you 🔔');
+  }catch(e){renderPushStatus('Push could not start here — in-app reminders still work.')}
+}
+
 /* ---- PWA: install + smooth updates ---- */
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){
   let refreshing=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
-    if(refreshing)return;refreshing=true;location.reload()});
+    if(refreshing)return;
+    if(sessionStorage.getItem('sayit.applying')){
+      refreshing=true;sessionStorage.removeItem('sayit.applying');location.reload()}});
   navigator.serviceWorker.register('sw.js').then(reg=>{
+    swReg=reg;
     reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;
       w.addEventListener('statechange',()=>{
-        if(w.state==='installed'&&navigator.serviceWorker.controller)
-          toast('New version ready — reopen Say It to update')})});
+        if(w.state==='installed'&&navigator.serviceWorker.controller)checkAppVersion(false)})});
+    if(reg.waiting&&navigator.serviceWorker.controller)checkAppVersion(false);
+    renderPushStatus();
+    if(localStorage.getItem('sayit.push.on'))refreshPushPlan();
   }).catch(()=>{});
 }
-renderCloud();checkContent(false);syncNow(true);
+addEventListener('online',()=>checkAppVersion(false));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAppVersion(false)});
+setInterval(()=>{if(!document.hidden)checkUpdates(false)},30*60000);
+renderCloud();checkUpdates(false);syncNow(true);renderPushStatus();setTimeout(handleDeepLink,350);
 
 /* split-pills bar: ripple + light haptic */
 (function(){const nav=document.getElementById('nav');if(!nav)return;
