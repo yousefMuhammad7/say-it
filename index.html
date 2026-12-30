@@ -991,6 +991,131 @@ body.night nav#nav button[data-page].on{color:#c2d4ff;background:linear-gradient
  nav#nav.compact .mainpill{height:50px}nav#nav.compact #navAdd{flex-basis:50px;width:50px;height:50px}}
 @media(prefers-reduced-motion:reduce){nav#nav button[data-page],#navAdd{transition:none}}
 
+/* --- compact bar gathered: narrower, selected icon disc, same split pills --- */
+nav#nav{transition:transform .42s cubic-bezier(.32,.72,0,1),opacity .3s ease,padding .42s cubic-bezier(.32,.72,0,1),gap .42s cubic-bezier(.32,.72,0,1)}
+nav#nav .nic{border-radius:50%;transition:width .42s cubic-bezier(.32,.72,0,1),height .42s cubic-bezier(.32,.72,0,1),flex-basis .42s cubic-bezier(.32,.72,0,1),background-color .32s ease,color .28s ease,box-shadow .32s ease}
+nav#nav .nic svg{transition:width .42s cubic-bezier(.32,.72,0,1),height .42s cubic-bezier(.32,.72,0,1)}
+#navAdd svg{transition:width .42s cubic-bezier(.32,.72,0,1),height .42s cubic-bezier(.32,.72,0,1),transform .35s cubic-bezier(.34,1.4,.4,1)}
+nav#nav.compact{padding:0 38px;gap:8px;transform:translateY(2px);align-items:center}
+nav#nav.compact .mainpill{height:50px;padding:4px;gap:0;
+ background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(246,248,253,.93));
+ box-shadow:0 1px 2px rgba(16,24,40,.05),0 10px 24px -12px rgba(16,24,40,.3),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(18,32,64,.04)}
+nav#nav.compact button[data-page]{color:#7286ab}
+nav#nav.compact button[data-page].on{background:transparent;box-shadow:none;color:#fff}
+nav#nav.compact .nic{width:38px;height:38px;flex-basis:38px}
+nav#nav.compact .nic svg{width:20px;height:20px;stroke-width:2.05}
+nav#nav.compact .nic.aa{font-size:15px}
+nav#nav.compact button[data-page].on .nic{background:linear-gradient(155deg,#2f68f2,#1f4fd8);
+ box-shadow:0 6px 14px -6px rgba(36,86,230,.65),inset 0 1px 0 rgba(255,255,255,.35)}
+nav#nav.compact #navAdd{flex-basis:50px;width:50px;height:50px;
+ box-shadow:0 1px 2px rgba(120,30,10,.14),0 10px 22px -10px rgba(255,90,60,.58),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -5px 10px rgba(190,50,20,.15)}
+nav#nav.compact #navAdd svg{width:21px;height:21px}
+nav#nav.compact .badge{top:1px;right:calc(50% - 23px);min-width:16px;height:16px;font-size:9.5px}
+body.night nav#nav.compact .mainpill{background:linear-gradient(180deg,rgba(30,44,74,.96),rgba(18,29,52,.94));
+ box-shadow:0 1px 2px rgba(0,0,0,.35),0 12px 26px -12px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.1),inset 0 -1px 0 rgba(0,0,0,.25)}
+body.night nav#nav.compact button[data-page]{color:#8ea2c6}
+body.night nav#nav.compact button[data-page].on{color:#fff}
+body.night nav#nav.compact button[data-page].on .nic{background:linear-gradient(155deg,#3b74f5,#2658dc);
+ box-shadow:0 6px 16px -6px rgba(43,99,240,.8),inset 0 1px 0 rgba(255,255,255,.3)}
+@media(max-width:380px){nav#nav.compact{padding:0 28px;gap:8px}
+ nav#nav.compact .mainpill{height:48px}nav#nav.compact #navAdd{flex-basis:48px;width:48px;height:48px;box-sizing:border-box}
+ nav#nav.compact .nic{width:36px;height:36px;flex-basis:36px}nav#nav.compact .nic svg{width:19px;height:19px}}
+@media(prefers-reduced-motion:reduce){nav#nav,nav#nav .nic,nav#nav .nic svg,#navAdd svg{transition:none}}
+#navAdd{box-sizing:border-box}
+
+/* --- flip word card: smaller front, Arabic + use on the back --- */
+.bank .tile.wordcard.flipcard{padding:0;height:258px;background:none;box-shadow:none;overflow:visible;perspective:900px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flipcard .flipinner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .58s cubic-bezier(.32,.72,0,1)}
+.flipcard.flipped .flipinner{transform:rotateY(180deg)}
+.flipcard .face{position:absolute;inset:0;border-radius:24px;padding:14px;color:#fff;overflow:hidden;isolation:isolate;
+ display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ box-shadow:0 16px 30px -20px rgba(12,20,37,.55)}
+.flipcard .face:before{content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(165deg,rgba(255,255,255,.16),transparent 42%,rgba(0,0,0,.3))}
+.flipcard .face.back{transform:rotateY(180deg)}
+.flipcard .face.v-daily{background:linear-gradient(140deg,#1d46c4,#3f74e8)}
+.flipcard .face.v-feelings{background:linear-gradient(140deg,#a62e57,#d94f7d)}
+.flipcard .face.v-social{background:linear-gradient(140deg,#c73e1d,#ef6a3a)}
+.flipcard .face.v-gym{background:linear-gradient(140deg,#087a52,#149e6e)}
+.flipcard .face.v-work{background:linear-gradient(140deg,#4636a8,#6d58d6)}
+.flipcard .face.v-travel{background:linear-gradient(140deg,#00616e,#0d93a5)}
+.flipcard .face.v-money{background:linear-gradient(140deg,#7d5c00,#b8890f)}
+.flipcard .face.v-study{background:linear-gradient(140deg,#2b3a42,#4d6572)}
+.flipcard .face.v-expressions{background:linear-gradient(140deg,#c73e1d,#ef6a3a)}
+.flipcard .face.v-native{background:linear-gradient(140deg,#b93a1c,#e85d33)}
+.flipcard .face.v-sayit{background:linear-gradient(140deg,#0c1425,#2c3d63)}
+.flipcard .face.v-idioms{background:linear-gradient(140deg,#5e35b1,#8561e0)}
+.flipcard .face.v-mine{background:linear-gradient(140deg,#0c1425,#2c3d63)}
+body.night .flipcard .face{filter:saturate(.94) brightness(.94)}
+.flipcard .wm{font-size:72px;top:-12px}
+.flipcard .topicic{width:32px;height:32px}.flipcard .topicic svg{width:17px;height:17px}
+.flipcard .tag{font-size:10px;letter-spacing:.07em}
+.bank .tile.wordcard.flipcard h2{font-size:22px;margin-top:9px;line-height:1.12}
+.flipcard .def{font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.flipcard .ex{font-size:13px;line-height:1.42;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.flipcard .fliphint{align-self:flex-start;margin-top:8px;padding:3px 9px;border-radius:99px;font-size:10.5px;font-weight:900;
+ color:rgba(255,255,255,.92);background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28)}
+.flipcard .acts{padding-top:9px;margin-top:auto}
+.flipcard .acts .pill{height:34px;font-size:12px}
+.flipcard .backtop{display:flex;align-items:center;gap:8px;position:relative}
+.flipcard .backtop b{font-size:17px;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flipcard .backtop .lvl{margin-left:auto}
+.flipcard .bigar{font-size:16px;font-weight:900;line-height:1.5;margin-top:10px;padding:7px 12px;border-radius:16px;direction:rtl;text-align:right;width:auto}
+.flipcard .arhidden{display:none;margin-top:12px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.88);
+ background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:9px 11px}
+body:not(.showar) .flipcard .arhidden{display:block}
+.flipcard .back .def{margin-top:8px;-webkit-line-clamp:2}
+.flipcard .back .use{margin-top:8px;font-size:12px;line-height:1.5;padding:8px 10px}
+.flipcard .back .ex{margin-top:8px}
+.flipcard .back .fliphint{margin-top:auto}
+@media(max-width:380px){.bank .tile.wordcard.flipcard{height:246px}.flipcard .face{padding:12px;border-radius:22px}
+ .bank .tile.wordcard.flipcard h2{font-size:20px}.flipcard .bigar{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.flipcard .flipinner{transition:none}}
+
+
+/* --- settings: no cut text anywhere --- */
+#page-settings .jumpnav{display:flex;flex-wrap:wrap;gap:8px;overflow:visible}
+#page-settings .jumpnav button{flex:1 1 30%;text-align:center;padding:10px 6px}
+.setrow{flex-wrap:wrap}
+.setrow .st{flex:1 1 150px}
+.setsel,.settime{max-width:100%;min-width:0;box-sizing:border-box}
+#setStation,#setVoiceSel{flex:1 1 190px;width:auto}
+.timepair{display:flex;gap:8px;flex:1 1 230px;min-width:0}
+.timepair .settime{flex:1 1 0;width:auto;padding:10px 8px;font-size:13.5px}
+.memrow input{min-width:0}
+#page-settings .tile p{line-height:1.55}
+@media(max-width:380px){.seg button{padding:8px 10px}.setrange{width:110px}}
+/* --- add preview: category chips --- */
+#pvCat{margin-top:12px}
+#pvCat .pvcatlab{font-size:11px;font-weight:900;color:var(--mut);letter-spacing:.04em}
+#pvWhy{font-size:12px;color:var(--mut);margin:4px 0 8px;line-height:1.5}
+.pvchips{display:flex;flex-wrap:wrap;gap:6px}
+.pvchips button{border:1px solid var(--line);background:var(--card,#fff);color:var(--mut);border-radius:99px;
+ padding:7px 11px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;line-height:1}
+.pvchips button .pdot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.pvchips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+body.night .pvchips button{background:#0d1628}
+body.night .pvchips button.on{background:#eef2ff;color:#0c1425;border-color:#eef2ff}
+
+
+/* reward word popup */
+dialog#rewardDlg{border:0;border-radius:28px;padding:0;width:min(380px,calc(100% - 32px));max-width:100%;
+ background:linear-gradient(150deg,#1d46c4,#3f74e8);color:#fff;box-shadow:0 30px 60px -24px rgba(12,20,37,.6)}
+dialog#rewardDlg::backdrop{background:rgba(8,14,28,.45);backdrop-filter:blur(3px)}
+dialog#rewardDlg[open]{animation:sheetUp .38s cubic-bezier(.3,.75,.25,1)}
+.rewardbox{padding:24px 22px 20px;position:relative;overflow:hidden}
+.rewardtag{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);
+ border-radius:99px;padding:5px 12px;font-size:11px;font-weight:900;letter-spacing:.05em}
+.rewardbox h3{font-size:32px;letter-spacing:-.03em;margin:14px 0 4px;line-height:1.1}
+.rewardar{font-size:17px;font-weight:900;color:#ffe1a8;margin:0 0 10px}
+.rewardbox p{line-height:1.55;font-size:14px;color:rgba(255,255,255,.94);margin:0 0 8px}
+#rewardEx{font-weight:800;color:#fff}
+.rewarduse{font-size:12.5px!important;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+ border-radius:14px;padding:9px 11px;direction:rtl;text-align:right}
+.rewardbox .acts{margin-top:16px}
+.rewardbox .pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff}
+.rewardbox .pill.add{background:#fff;color:#0c1425;border-color:#fff}
+
 /* --- update popup: bottom sheet, same language as add/filter sheets --- */
 dialog#updateDlg{border:0;border-radius:26px 26px 0 0;padding:22px 20px calc(30px + env(safe-area-inset-bottom));
  width:min(430px,100%);max-width:100%;margin:auto auto 0;box-shadow:0 -18px 50px -20px rgba(12,20,37,.45);
@@ -1035,20 +1160,20 @@ body.night #updateDlg .upd-chips span{background:#eef2ff;color:#0c1425}
 
 <section class="wall" aria-label="Today's word wall">
   <article class="tile hero">
-    <span class="tag">Word of today · daily life</span>
-    <h2>figure out</h2><span class="pron">/ˈfɪɡjər aʊt/ · <span class="ar">يفهم / يلاقي الحل</span></span>
-    <p>Find the answer yourself. <b>“I’ll figure it out.”</b></p>
+    <span class="tag" id="heroTag">Word of today · daily life</span>
+    <h2 id="heroWord">figure out</h2><span class="pron" id="heroPron">/ˈfɪɡjər aʊt/ · <span class="ar">يفهم / يلاقي الحل</span></span>
+    <p id="heroDef">Find the answer yourself. <b>“I’ll figure it out.”</b></p>
     <div class="wave" aria-hidden="true"><i style="height:8px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:19px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:21px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:8px"></i></div>
     <div class="acts"><button class="pill go" onclick="go('talk')"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>Use it now</button>
-    <button class="pill listen" onclick="speak('figure out. I will figure it out.')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>Listen</button>
-    <button class="pill add" data-word="figure out" onclick="toggleMine(this)"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine</button></div>
+    <button class="pill listen" id="heroListen" onclick="heroSpeak()"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>Listen</button>
+    <button class="pill add" id="heroMine" data-word="figure out" onclick="toggleMine(this)"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine</button></div>
   </article>
 
   <article class="tile guess">
     <span class="tag" style="color:#ff5a3c" id="guessTag">Finish it · +1 word</span>
     <h2>“I was so <span class="blank" id="blank">?</span> after the gym.”</h2>
     <div class="opts" id="guessOpts"></div>
-    <p id="guessMsg" style="display:none"></p>
+    <p id="guessMsg" style="display:none"></p><div class="acts" style="margin-top:10px"><button class="pill" onclick="newFinishQ()">↻ New question</button></div>
   </article>
 
   <article class="tile pick blue">
@@ -1627,7 +1752,7 @@ body.night #updateDlg .upd-chips span{background:#eef2ff;color:#0c1425}
     <select class="setsel" id="setNotifCap" onchange="setSetting('notifCap',+this.value)">
       <option>1</option><option>2</option><option>3</option><option>5</option></select></div>
   <div class="setrow"><div class="st"><b>Sleep silence</b><span>No notifications while you sleep.</span></div>
-    <span><input class="settime" type="time" id="setQuietFrom" onchange="setSetting('quietFrom',this.value)">
+    <span class="timepair"><input class="settime" type="time" id="setQuietFrom" onchange="setSetting('quietFrom',this.value)">
     <input class="settime" type="time" id="setQuietTo" onchange="setSetting('quietTo',this.value)"></span></div>
   <div class="setrow"><div class="st"><b>Push on this device</b><span id="pushStatus">New words, updates and tonight’s review — even when Say It is closed.</span></div>
     <button class="pill add" id="pushBtn" onclick="enablePush()">Enable</button></div>
@@ -1678,7 +1803,7 @@ body.night #updateDlg .upd-chips span{background:#eef2ff;color:#0c1425}
 <input id="pvAr" style="margin:6px 0 10px">
 <p id="pvEx" style="margin:0"></p>
 <div class="use" id="pvUse" style="margin-top:10px;font-size:12px;line-height:1.55;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px;direction:rtl;text-align:right"></div>
-<p id="pvMeta" style="margin:10px 0 0;font-size:12px;color:var(--mut)"></p></div>
+<div id="pvCat"><span class="pvcatlab">CATEGORY · TAP TO CHANGE</span><p id="pvWhy"></p><div class="pvchips" id="pvChips"></div></div><p id="pvMeta" style="margin:10px 0 0;font-size:12px;color:var(--mut)"></p></div>
 <button class="save" id="addBtn" onclick="previewOwn()">Translate &amp; preview</button>
 <button class="ghost" onclick="closeAdd()">Cancel</button></dialog>
 <dialog id="updateDlg" aria-label="Update available">
@@ -1690,6 +1815,7 @@ body.night #updateDlg .upd-chips span{background:#eef2ff;color:#0c1425}
 <div class="upd-acts"><button class="upd-now" id="updNow" onclick="applyUpdate()">Update now</button>
 <button class="upd-later" onclick="laterUpdate()">Later</button></div>
 </dialog>
+<dialog id="rewardDlg" aria-label="Reward word"><div class="rewardbox"><span class="rewardtag" id="rewardTag">🎁 Reward</span><h3 id="rewardWord"></h3><p class="rewardar ar" id="rewardAr"></p><p id="rewardDef"></p><p id="rewardEx"></p><p class="rewarduse" id="rewardUse"></p><div class="acts"><button class="pill add" id="rewardSave" onclick="rewardSave()">Save to mine</button><button class="pill" onclick="rewardUse()">Use it now</button><button class="pill" onclick="closeReward()">Later</button></div></div></dialog>
 <div class="toast" id="toast"></div>
 <script>
 /* Bank inlined: the preview must work opened as ONE file on the phone.
@@ -1836,7 +1962,102 @@ function dailyFinishQ(){
   const ids=qPick({surface:'finish',count:1,types:['blank'],lv:st.lv,pack:st.pack,seed:today+':finish'});
   g.qid=ids[0];save();return qBuild(g.qid);
 }
-function renderGuess(){
+
+/* hero word: word of the day on first open, then a fresh word every
+   hour and on every new open — never a recent repeat */
+function heroPick(exclude){
+  const st=currentStation();
+  const seen=new Set([...((S.hero&&S.hero.seen)||[]),...(exclude||[])].map(w=>w.toLowerCase()));
+  let pool=BANK.filter(x=>!seen.has(x.w.toLowerCase())&&x.type!=='sentence');
+  const scored=pool.map(x=>({x,sc:Math.random()*2+(x.lv===st.lv?2:0)+(x.pack===st.pack?2.5:0)+(x.pack==='native'?1.2:0)+(!S.mine[x.w]?1:0)}));
+  scored.sort((a,b)=>b.sc-a.sc);
+  return (scored[0]||{x:BANK[0]}).x;
+}
+function heroSet(x,notify){
+  S.hero={date:today,word:x.w,at:Date.now(),seen:[...new Set([...((S.hero&&S.hero.seen)||[]),x.w])].slice(-60)};
+  save();renderHero();
+  if(notify&&typeof notifAllowed==='function'&&notifAllowed('updates')&&window.showRichNotif){
+    const k=new Date().toDateString();S.notifLog=S.notifLog||{};S.notifLog[k]=(S.notifLog[k]||0)+1;save();
+    showRichNotif('Say It · new word','“'+x.w+'” — '+x.def+'. Tap to use it.','./#today','sayit-hero');
+  }
+}
+function renderHero(){
+  const x=bankFind((S.hero&&S.hero.word)||'figure out')||BANK[0];if(!x)return;
+  const tag=$('heroTag');if(!tag)return;
+  tag.textContent=(S.hero&&S.hero.date===today&&S.hero.seen&&S.hero.seen.length>1?'Fresh word · ':'Word of today · ')+(PACKLABEL[x.pack]||x.pack)+' · '+x.lv;
+  $('heroWord').textContent=x.w;
+  $('heroPron').innerHTML=(x.w==='figure out'?'/ˈfɪɡjər aʊt/ · ':'')+'<span class="ar">'+esc(x.ar)+'</span>';
+  $('heroDef').innerHTML=esc(x.def)+'. <b>“'+esc(x.ex)+'”</b>';
+  const m=$('heroMine');m.dataset.word=x.w;
+  m.innerHTML=(S.mine[x.w]?ICN.check:ICN.plus)+'Mine';m.classList.toggle('mine',!!S.mine[x.w]);
+}
+function heroSpeak(){const x=bankFind((S.hero&&S.hero.word)||'figure out');if(x)speak(x.w+'. '+x.ex)}
+function heroTick(){
+  const now=Date.now();
+  if(!S.hero||S.hero.date!==today){heroSet(heroPick([]),false);return}
+  if(now-(S.hero.at||0)>=3600e3)heroSet(heroPick([S.hero.word]),document.hidden);
+}
+function heroInit(){
+  const fresh=!sessionStorage.getItem('sayit.opened');
+  sessionStorage.setItem('sayit.opened','1');
+  if(!S.hero||S.hero.date!==today){heroSet(heroPick([]),false)}
+  else if(fresh||Date.now()-(S.hero.at||0)>=3600e3){heroSet(heroPick([S.hero.word]),false)}
+  else renderHero();
+  /* solved Finish it also refreshes on a new open */
+  const g=S.daily[today]&&S.daily[today].finishIt;
+  if(fresh&&g&&g.solved)newFinishQ(true);
+}
+setInterval(heroTick,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)heroTick()});
+
+/* reward: a fresh word / expression / slang after real active study */
+let rewardWord=null,activeSec=0,lastInteract=Date.now();
+['pointerdown','keydown','scroll'].forEach(ev=>addEventListener(ev,()=>lastInteract=Date.now(),{passive:true}));
+function rewardPick(){
+  S.reward=S.reward||{date:today,count:0,seen:[]};
+  if(S.reward.date!==today)S.reward={date:today,count:0,seen:S.reward.seen||[]};
+  const seen=new Set([...(S.reward.seen||[]),...((S.hero&&S.hero.seen)||[])].map(w=>w.toLowerCase()));
+  const kinds=[['word',null],['expression','expressions'],['idiom','native'],['sentence','sayit']];
+  const kind=kinds[(S.reward.count||0)%kinds.length];
+  let pool=BANK.filter(x=>!seen.has(x.w.toLowerCase())&&x.type===kind[0]&&(kind[1]?x.pack===kind[1]:true));
+  if(!pool.length)pool=BANK.filter(x=>!seen.has(x.w.toLowerCase()));
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function showReward(){
+  if(document.hidden||document.querySelector('dialog[open]'))return false;
+  S.reward=S.reward||{date:today,count:0,seen:[]};
+  if(S.reward.date!==today)S.reward={date:today,count:0,seen:S.reward.seen||[]};
+  if((S.reward.count||0)>=4)return false;
+  const x=rewardPick();if(!x)return false;
+  rewardWord=x;
+  S.reward.count=(S.reward.count||0)+1;S.reward.seen=[...new Set([...(S.reward.seen||[]),x.w])].slice(-80);S.reward.at=Date.now();save();
+  $('rewardTag').textContent='🎁 Reward · '+(x.pack==='native'?'native & slang':x.type)+' · '+x.lv;
+  $('rewardWord').textContent=x.w;$('rewardAr').textContent=x.ar;
+  $('rewardDef').textContent=x.def+'.';$('rewardEx').textContent='“'+x.ex+'”';
+  $('rewardUse').innerHTML='<b>يتقال فين؟</b> '+esc(x.use||'');
+  $('rewardSave').textContent=S.mine[x.w]?'✓ In mine':'Save to mine';
+  $('rewardDlg').showModal();speak(x.w);return true;
+}
+function closeReward(){const d=$('rewardDlg');if(d.open)d.close()}
+function rewardSave(){if(!rewardWord)return;addMine(rewardWord.w);$('rewardSave').textContent='✓ In mine';toast(rewardWord.w+' is yours — back tonight 9:40');renderAll()}
+function rewardUse(){if(!rewardWord)return;addMine(rewardWord.w);closeReward();go('talk');toast('Use “'+rewardWord.w+'” out loud')}
+setInterval(()=>{
+  if(document.hidden||Date.now()-lastInteract>90000)return;
+  activeSec+=15;
+  if(activeSec>=300){activeSec=0;showReward()}
+},15000);
+function newFinishQ(auto){
+  S.daily[today]=S.daily[today]||{};
+  const g=S.daily[today].finishIt=S.daily[today].finishIt||{wrong:[]};
+  if(g.qid&&typeof qMarkSeen==='function')qMarkSeen(g.qid,'finish-skip');
+  const st=currentStation();
+  const ids=qPick({surface:'finish',count:1,types:['blank'],lv:st.lv,pack:st.pack,seed:today+':finish:'+Date.now()});
+  g.qid=ids[0];g.solved=false;g.wrong=[];g.count=(g.count||0)+1;save();
+  renderGuess();
+  if(!auto)toast('New question — the skipped one will not repeat today');
+}
+let heroStarted=false;
+function renderGuess(){if(!heroStarted){heroStarted=true;try{heroInit()}catch(e){}}
   S.daily[today]=S.daily[today]||{};
   if(!S.daily[today].finishIt&&S.mine['exhausted']
      &&S.mine['exhausted'].ex==='I was so exhausted after the gym.'){
@@ -1846,7 +2067,7 @@ function renderGuess(){
   if(g&&g.solved&&!g.qid){
     if(h)h.innerHTML='“I was so <span class="blank">exhausted</span> after the gym.”';
     box.innerHTML='';if(tag)tag.textContent='Finish it · done ✓';
-    if(msg){msg.style.display='';msg.innerHTML='✓ Solved today — <b>exhausted</b> is yours and returns tonight 9:40. New one tomorrow.'}
+    if(msg){msg.style.display='';msg.innerHTML='✓ Solved today — <b>exhausted</b> is yours and returns tonight 9:40. Tap New question for another now.'}
   }else{
     const q=dailyFinishQ();if(!q)return;
     if(h)h.textContent='“'+q.prompt+'”';
@@ -1855,7 +2076,7 @@ function renderGuess(){
       const wrong=(g.wrong||[]).includes(o),right=g.solved&&o===q.answer;
       return '<button '+(wrong||g.solved?'disabled ':'')+'class="'+(right?'right':wrong?'wrong':'')+'" onclick="guess(this,\''+escq(o)+'\')">'+esc(o)+'</button>'}).join('');
     if(msg){msg.style.display=g.solved?'':'none';
-      msg.innerHTML=g.solved?'✓ Solved today — <b>'+esc(q.x.w)+'</b> is yours and returns tonight 9:40. '+esc(q.why):''}
+      msg.innerHTML=g.solved?'✓ Solved — <b>'+esc(q.x.w)+'</b> is yours and returns tonight 9:40. '+esc(q.why)+' Tap New question for another.':''}
   }
   const ch=$('challengeTitle');
   if(ch){const secs=(S.activity[today]||{}).spokenSec||0,done=secs>=60;
@@ -1896,17 +2117,56 @@ function estimateLevel(w){
   const words=w.trim().split(/\s+/).length;
   return (words>=3||w.length>=9)?'B2':'B1';
 }
+
+const CATKEYS={
+ gym:['gym','workout','muscle','exercise','training','protein','diet','health','doctor','pain','sleep','tired','run','lift','weight','جيم','تمرين','عضل','صحة','دكتور','وجع','نوم','تعب','وزن','أكل صحي'],
+ money:['money','price','pay','paid','buy','sell','cost','cheap','expensive','discount','salary','bank','cash','shop','pound','فلوس','سعر','يدفع','يشتري','يبيع','خصم','مرتب','بنك','كاش','محل','غالي','رخيص'],
+ work:['work','job','office','manager','meeting','email','interview','boss','team','project','deadline','شغل','وظيفة','مكتب','مدير','اجتماع','إنترفيو','مشروع'],
+ travel:['travel','trip','flight','hotel','train','bus','car','road','city','food','eat','restaurant','coffee','سفر','رحلة','طيارة','فندق','قطار','عربية','مدينة','أكل','مطعم','قهوة'],
+ feelings:['feel','happy','sad','angry','afraid','love','hate','stress','worried','proud','shy','حاسس','سعيد','حزين','غضبان','خايف','حب','ضغط','قلقان','فخور'],
+ social:['friend','family','mother','father','brother','sister','people','party','talk','chat','صحاب','عيلة','أم','أب','أخ','أخت','ناس','حفلة','كلام'],
+ study:['study','learn','book','read','school','exam','lesson','computer','phone','app','code','internet','مذاكرة','يتعلم','كتاب','قراءة','مدرسة','امتحان','درس','كمبيوتر','موبايل','تطبيق'],
+ daily:['home','house','door','kitchen','clothes','wear','morning','night','day','water','بيت','باب','مطبخ','هدوم','يلبس','صبح','ليل','يوم','مية']};
+const SLANG=['gonna','wanna','kinda','sorta','yeah','cool','awesome','chill','vibe','low-key','high-key','literally','basically','stuff','guy','dude','bro','nope','yep','huge','crazy','sick','dope','lit','flex','ghost','binge','cringe','awkward'];
+function classifyWord(w,ar,ex){
+  const hit=BANK.find(x=>x.w.toLowerCase()===w.toLowerCase());
+  if(hit)return{pack:hit.pack,type:hit.type,lv:hit.lv,why:'It is already in your bank under '+(PACKLABEL[hit.pack]||hit.pack)+'.'};
+  const text=(w+' '+(ar||'')+' '+(ex||'')).toLowerCase();
+  const words=w.trim().split(/\s+/).length;
+  let type=words>=5?'sentence':words>=2?'expression':'word';
+  if(SLANG.some(k=>text.includes(k)))return{pack:'native',type:words>=2?'idiom':'word',lv:estimateLevel(w),why:'Sounds like everyday native / slang talk, so it goes to Native & slang.'};
+  let best='daily',score=0,matched='';
+  for(const[pack,keys]of Object.entries(CATKEYS)){
+    let sc=0,m='';
+    for(const k of keys){if(text.includes(k)){sc+=k.length>3?2:1;m=k}}
+    if(sc>score){score=sc;best=pack;matched=m}
+  }
+  if(type==='expression'&&score===0)best='expressions';
+  if(type==='sentence')best=score?best:'sayit';
+  const why=score?('Its meaning points to '+(PACKLABEL[best]||best)+' (“'+matched+'”).'):'No strong topic signal, so it starts in '+(PACKLABEL[best]||best)+' — tap another category if you met it somewhere else.';
+  return{pack:best,type,lv:estimateLevel(w),why};
+}
+function renderPvCat(){
+  if(!pending)return;
+  $('pvWhy').textContent=pending.why||'';
+  $('pvChips').innerHTML=PACKS.map(([k,label])=>'<button type="button" class="'+(pending.pack===k?'on':'')+'" onclick="pending.pack=\''+k+'\';pending.why=\'Your pick — saved exactly like this.\';renderPvCat()"><span class="pdot" style="background:'+(PACKCOLOR[k]||'#888')+'"></span>'+label+'</button>').join('');
+  $('pvMeta').textContent='Level ≈ '+pending.lv+' · '+(pending.type||'word')+' · '+(PACKLABEL[pending.pack]||pending.pack)+' · enters tonight’s review, voice review and shadowing like bank words.';
+}
+function ownItems(){
+  return Object.keys(S.mine).filter(w=>S.mine[w].own&&!BANK.some(x=>x.w.toLowerCase()===w.toLowerCase()))
+    .map(w=>{const m=S.mine[w];return{w,ar:m.ar||'',def:m.def||'',ex:m.ex||'',use:m.use||'',lv:m.lv||'B1',type:m.type||'word',pack:m.pack||'daily'}});
+}
 async function previewOwn(){
   if(pending){
     pending.ar=$('pvAr').value.trim()||pending.ar;
     addMine(pending.w,pending.ar,pending.ex);
-    const m=S.mine[pending.w];m.own=true;m.pack='mine';m.lv=pending.lv;m.use=pending.use;save();
+    const m=S.mine[pending.w];m.own=true;m.pack=pending.pack||'daily';m.lv=pending.lv;m.use=pending.use;m.type=pending.type||'word';m.def=pending.def||'';save();
     const savedWord=pending.w;pending=null;closeAdd(true);toast(savedWord+' is yours — back tonight 9:40, then 1 · 3 · 7 · 14 · 30');
     renderAll();return;
   }
   const v=$('ownWord').value.trim();if(!v)return;
   const hit=BANK.find(x=>x.w.toLowerCase()===v.toLowerCase()||x.ar===v);
-  if(hit){pending={...hit}}
+  if(hit){pending={...hit,why:'It is already in your bank under '+(PACKLABEL[hit.pack]||hit.pack)+'.'}}
   else{
     $('addBtn').textContent='Translating…';
     try{
@@ -1914,12 +2174,14 @@ async function previewOwn(){
       const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(v)+'&langpair='+(isAr?'ar|en':'en|ar'));
       const j=await r.json();const t=(j.responseData&&j.responseData.translatedText)||'';
       const en=isAr?t.toLowerCase():v.toLowerCase();
-      pending={w:en,ar:isAr?v:t,lv:estimateLevel(en),pack:'mine',
-        ex:'Today I learned '+en+', and now it is mine.',
-        use:'كلمة من عندك قابلتها بنفسك — استخدمها في جملة عن يومك، كاجوال مع صحابك'};
+      const ex2='Today I learned '+en+', and now it is mine.';
+      const cl=classifyWord(en,isAr?v:t,ex2);
+      pending={w:en,ar:isAr?v:t,lv:cl.lv,pack:cl.pack,type:cl.type,why:cl.why,def:'',
+        ex:ex2,use:'كلمة من عندك قابلتها بنفسك — استخدمها في جملة عن يومك، كاجوال مع صحابك'};
       if(!t)toast('Translation came back empty — write your meaning below');
     }catch(e){
-      pending={w:v.toLowerCase(),ar:'',lv:estimateLevel(v),pack:'mine',
+      const cl2=classifyWord(v.toLowerCase(),'','');
+      pending={w:v.toLowerCase(),ar:'',lv:cl2.lv,pack:cl2.pack,type:cl2.type,why:cl2.why,def:'',
         ex:'Today I learned '+v.toLowerCase()+', and now it is mine.',
         use:'كلمة من عندك — اكتب معناها بنفسك دلوقتي وكمل بعدين'};
       toast('No connection — save it with your own meaning, finish later');
@@ -1929,7 +2191,7 @@ async function previewOwn(){
   $('pvAr').placeholder='اكتب المعنى بنفسك…';
   $('pvEx').textContent='“'+pending.ex+'”';
   $('pvUse').innerHTML='<b>يتقال فين؟</b> '+esc(pending.use||'في كلامك اليومي، كاجوال');
-  $('pvMeta').textContent='Level ≈ '+pending.lv+' · enters tonight’s review, voice review and shadowing like bank words.';
+  renderPvCat();
   const pv=$('previewBox');pv.style.display='block';pv.classList.remove('show');void pv.offsetWidth;pv.classList.add('show');
   $('addBtn').textContent='Save to my words';
   setTimeout(()=>$('addBtn').scrollIntoView({behavior:'smooth',block:'nearest'}),80);
@@ -1939,7 +2201,7 @@ async function previewOwn(){
 /* words: packs, search, bank, mine, review */
 function renderFilters(){
   const tp=[['all','All'],['word','Words'],['expression','Expressions'],['slang','Native & slang'],['sentence','Sentences'],['idiom','Idioms']];
-  const cnt=k=>k==='all'?BANK.length:k==='slang'?BANK.filter(x=>x.pack==='native').length:BANK.filter(x=>x.type===k).length;
+  const ALL=[...ownItems(),...BANK];const cnt=k=>k==='all'?ALL.length:k==='slang'?ALL.filter(x=>x.pack==='native').length:ALL.filter(x=>x.type===k).length;
   $('typefilter').innerHTML=tp.map(([k,l])=>'<button class="fchip'+(typeFilter===k?' on':'')+'" onclick="typeFilter=\''+k+'\';bankShown=30;renderFilters();renderBank()">'+l+(k==='all'?'':' <small>'+cnt(k)+'</small>')+'</button>').join('');
   const lv=[['all','All levels'],['B1','B1'],['B2','B2']];
   $('levelfilter').innerHTML=lv.map(([k,l])=>'<button class="fchip'+(levelFilter===k?' on':'')+'" onclick="levelFilter=\''+k+'\';bankShown=30;renderFilters();renderBank()">'+l+'</button>').join('');
@@ -1956,7 +2218,7 @@ function closeFilters(){const d=$('filterDlg');if(d&&d.open)d.close()}
 function renderPacks(){
   $('packrow').innerHTML='<button class="pack'+(pack==='all'?' on':'')+'" onclick="pack=\'all\';bankShown=30;renderFilters();renderPacks();renderBank()">All topics</button>'
     +'<button class="pack'+(pack==='station'?' on':'')+'" onclick="pack=\'station\';bankShown=30;renderFilters();renderPacks();renderBank()">My station <small>'+stationBank().length+'</small></button>'
-    +PACKS.map(([k,label])=>'<button class="pack'+(pack===k?' on':'')+'" onclick="pack=\''+k+'\';bankShown=30;renderFilters();renderPacks();renderBank()"><span class="pdot" style="background:'+PACKCOLOR[k]+'"></span>'+label+' <small>'+BANK.filter(x=>x.pack===k).length+'</small></button>').join('')
+    +PACKS.map(([k,label])=>'<button class="pack'+(pack===k?' on':'')+'" onclick="pack=\''+k+'\';bankShown=30;renderFilters();renderPacks();renderBank()"><span class="pdot" style="background:'+PACKCOLOR[k]+'"></span>'+label+' <small>'+[...ownItems(),...BANK].filter(x=>x.pack===k).length+'</small></button>').join('')
     +'<button class="pack'+(pack==='fav'?' on':'')+'" onclick="pack=\'fav\';bankShown=30;renderFilters();renderPacks();renderBank()"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg></span>Favourites <small>'+Object.keys(S.fav).length+'</small></button>';
 }
 const ICN={play:'<span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>',plus:'<span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>',check:'<span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>',heart:'<span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg></span>',mic:'<span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>'};
@@ -1978,21 +2240,31 @@ function visualHTML(x){const pack=x.pack||'mine';
  return '<div class="visual v-'+pack+'" aria-hidden="true"><svg viewBox="0 0 24 24">'+(ICONS[pack]||ICONS.mine)+'</svg><b>'+x.w.charAt(0).toUpperCase()+'</b></div>'}
 const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const escq=s=>String(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+const flippedCards=new Set();
+function flipCard(ev,el,w){if(ev.target.closest('button,a,input,select,textarea'))return;el.classList.toggle('flipped');el.classList.contains('flipped')?flippedCards.add(w):flippedCards.delete(w)}
 function tileHTML(x){
   const on=!!S.mine[x.w],fav=!!S.fav[x.w];
-  const typeLabel={word:'Word',expression:'Expression',sentence:'Sentence',idiom:'Idiom'}[x.type]||'Mine';
-  return '<article class="tile wordcard v-'+(x.pack||'mine')+'"><span class="wm" aria-hidden="true">'+esc(x.w.charAt(0).toUpperCase())+'</span>'
-    +'<div class="tiletop"><span class="topicic" aria-hidden="true"><svg viewBox="0 0 24 24">'+(ICONS[x.pack]||ICONS.mine)+'</svg></span><span class="tag">'+esc({daily:'Daily life',feelings:'Feelings',social:'Friends & family',gym:'Health & gym',work:'Work',travel:'Travel & food',money:'Money',study:'Study & ideas',expressions:'Expressions',native:'Native & slang',sayit:'Say it',idioms:'Idioms',mine:'Mine'}[x.pack]||PACKLABEL[x.pack]||x.pack)+'</span>'
-    +(x.lv?'<span class="lvl '+x.lv.toLowerCase()+'">'+x.lv+'</span>':'')+'</div>'
-    +'<h2>'+esc(x.w)+'</h2>'
-    +(x.def?'<p class="def">'+esc(x.def)+'</p>':'')
-    +'<span class="ar">'+esc(x.ar)+'</span>'
-    +(x.ex?'<p class="ex">“'+esc(x.ex)+'”</p>':'')
-    +(x.use?'<div class="use"><b>يتقال فين؟</b> '+esc(x.use)+'</div>':'')
-    +'<div class="acts"><button class="pill" aria-label="Listen" onclick="speak(\''+escq(x.w)+'. '+escq(x.ex)+'\')">'+ICN.play+'Listen</button>'
+  const pack=x.pack||'mine';
+  const top='<div class="tiletop"><span class="topicic" aria-hidden="true"><svg viewBox="0 0 24 24">'+(ICONS[x.pack]||ICONS.mine)+'</svg></span><span class="tag">'+esc({daily:'Daily life',feelings:'Feelings',social:'Friends & family',gym:'Health & gym',work:'Work',travel:'Travel & food',money:'Money',study:'Study & ideas',expressions:'Expressions',native:'Native & slang',sayit:'Say it',idioms:'Idioms',mine:'Mine'}[x.pack]||PACKLABEL[x.pack]||x.pack)+'</span>'
+    +(x.lv?'<span class="lvl '+x.lv.toLowerCase()+'">'+x.lv+'</span>':'')+'</div>';
+  const acts='<div class="acts"><button class="pill" aria-label="Listen" onclick="speak(\''+escq(x.w)+'. '+escq(x.ex)+'\')">'+ICN.play+'Listen</button>'
     +'<button class="pill add'+(on?' mine':'')+'" data-word="'+esc(x.w)+'" onclick="toggleMine(this)">'+(on?ICN.check:ICN.plus)+'Mine</button>'
     +'<button class="pill" aria-label="Shadow this" onclick="openShadow(\''+escq(x.type==='sentence'?x.w:x.ex||x.w)+'\')">'+ICN.mic+'Shadow</button>'
-    +'<button class="pill fav'+(fav?' on':'')+'" onclick="toggleFav(\''+escq(x.w)+'\',this)" aria-label="Favourite">'+ICN.heart+'Fav</button></div></article>';
+    +'<button class="pill fav'+(fav?' on':'')+'" onclick="toggleFav(\''+escq(x.w)+'\',this)" aria-label="Favourite">'+ICN.heart+'Fav</button></div>';
+  return '<article class="tile wordcard flipcard'+(flippedCards.has(x.w)?' flipped':'')+'" onclick="flipCard(event,this,\''+escq(x.w)+'\')" title="Tap to flip"><div class="flipinner">'
+    +'<section class="face front v-'+pack+'"><span class="wm" aria-hidden="true">'+esc(x.w.charAt(0).toUpperCase())+'</span>'+top
+    +'<h2>'+esc(x.w)+'</h2>'
+    +(x.def?'<p class="def">'+esc(x.def)+'</p>':'')
+    +(x.ex?'<p class="ex">“'+esc(x.ex)+'”</p>':'')
+    +'<span class="fliphint" aria-hidden="true">↻ Meaning</span>'+acts+'</section>'
+    +'<section class="face back v-'+pack+'"><span class="wm" aria-hidden="true">'+esc(x.w.charAt(0).toUpperCase())+'</span>'
+    +'<div class="backtop"><b>'+esc(x.w)+'</b>'+(x.lv?'<span class="lvl '+x.lv.toLowerCase()+'">'+x.lv+'</span>':'')+'</div>'
+    +'<span class="ar bigar">'+esc(x.ar)+'</span><span class="arhidden">Arabic is hidden — turn on Show Arabic in filters.</span>'
+    +(x.def?'<p class="def">'+esc(x.def)+'</p>':'')
+    +(x.use?'<div class="use"><b>يتقال فين؟</b> '+esc(x.use)+'</div>':'')
+    +(x.ex?'<p class="ex">“'+esc(x.ex)+'”</p>':'')
+    +'<span class="fliphint" aria-hidden="true">↻ Back</span></section>'
+    +'</div></article>';
 }
 function diverseMix(list){
   /* Round-robin across topic+type buckets: browsing shows variety, not a block of lookalikes. */
@@ -2004,7 +2276,7 @@ function diverseMix(list){
 }
 function bankList(){
   const q=($('search').value||'').trim().toLowerCase();
-  let list=BANK;
+  let list=[...ownItems(),...BANK];
   if(pack==='fav')list=list.filter(x=>S.fav[x.w]);
   else if(pack==='station')list=stationBank();
   else if(pack!=='all')list=list.filter(x=>x.pack===pack);
@@ -2044,7 +2316,7 @@ function toggleFav(w,btn){const on=!S.fav[w];on?S.fav[w]=1:delete S.fav[w];save(
   if(on&&btn){btn.classList.add('on','pop');setTimeout(()=>{renderPacks();renderBank()},420)}
   else{renderPacks();renderBank()}}
 function renderMineWords(){
-  const list=mineWords().map(w=>{const b=bankFind(w)||{};return{w,ar:S.mine[w].ar,ex:S.mine[w].ex,def:b.def||('Back '+S.mine[w].due),use:b.use||'',lv:S.mine[w].lv||b.lv||'',type:b.type||'word',pack:S.mine[w].pack||b.pack||'mine'}});
+  const list=mineWords().map(w=>{const b=bankFind(w)||{};return{w,ar:S.mine[w].ar,ex:S.mine[w].ex,def:S.mine[w].def||b.def||('Back '+S.mine[w].due),use:S.mine[w].use||b.use||'',lv:S.mine[w].lv||b.lv||'',type:S.mine[w].type||b.type||'word',pack:S.mine[w].pack||b.pack||'mine'}});
   $('myWords').innerHTML=list.length?list.map(tileHTML).join(''):'<div class="empty">No words yet. Tap the + button to add your first word — it comes back tonight 9:40.</div>';
 }
 let reviewWord=null,memStage=0,memRight=false;
@@ -3304,6 +3576,7 @@ function qRender(boxId,id,surface){
     +(surface!=='practice'&&surf.i<surf.ids.length-1
       ?'<div class="acts"><button class="pill add" onclick="qNext(\''+boxId+'\',\''+surface+'\')">Next question</button></div>'
       :'<div class="feedback show good"><b>✓ Set done.</b> Solved today will not repeat today.</div>');
+  if(!res)h+='<div class="acts" style="margin-top:10px"><button class="pill" onclick="qSkip(\''+boxId+'\',\''+escq(id)+'\',\''+surface+'\')">↻ New question</button></div>';
   box.innerHTML=h;
   if(q.listen&&!res&&surface==='practice')qListen(id);
 }
@@ -3331,6 +3604,18 @@ function qWriteCheck(boxId,id,surface){
   const stem=target.split(/\s+/)[0].replace(/e$/,'');
   const ok=t.split(/\s+/).length>=5&&(low.includes(target)||low.includes(stem));
   qFinish(boxId,id,surface,ok,t);
+}
+
+function qSkip(boxId,id,surface){
+  qMarkSeen(id,surface+'-skip');
+  const surf=qSurface(surface);
+  const st=currentStation();
+  const types=surface==='practice'?EX_KINDS:['blank','meaning','listen','order','write'];
+  const ids=qPick({surface,count:1,types,lv:st.lv,pack:st.pack,seed:today+':'+surface+':skip:'+Date.now()});
+  if(!ids.length){toast('No fresh question left today');return}
+  surf.ids[surf.i]=ids[0];qBuilt[surface]=[];save();
+  qRender(boxId,ids[0],surface);
+  toast('New question — skipped one will not repeat today');
 }
 function qNext(boxId,surface){
   const surf=qSurface(surface);surf.i++;qBuilt[surface]=[];save();
@@ -3715,7 +4000,7 @@ function saveCloudFields(){
 addEventListener('online',()=>{checkContent(false);syncNow(true)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkContent(false);syncNow(true)}});
 /* ---- update popup: new app version or new words, never mid-exercise ---- */
-const APP_VERSION='2026.12.31.3';
+const APP_VERSION='2026.12.31.4';
 let pendingUpdate=null,updateTimer=null,swReg=null;
 function updateBusy(){
   if(document.querySelector('dialog[open]:not(#updateDlg)'))return true;
