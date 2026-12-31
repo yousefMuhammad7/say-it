@@ -1299,6 +1299,18 @@ body.night #updateDlg .upd-chips span{background:#eef2ff;color:#0c1425}
 #updateDlg .upd-later{border:1px solid var(--line);background:none;color:var(--mut);
  padding:15px 20px;border-radius:99px;font-weight:900;font-size:14px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){dialog#updateDlg[open]{animation:none}}
+
+/* --- day loop, a touch smaller --- */
+.loop{padding:12px 6px 10px;border-radius:22px}
+.loop:before,.loop:after{top:29px}
+.loop .node{width:38px;height:38px}
+.loop .node svg{width:18px;height:18px}
+.loop .pt small{margin-top:7px;font-size:12px}
+.loop .pt em{margin-top:2px;padding:1px 7px;font-size:10px}
+.loop .pt.now .node{animation-name:nodePulseSm}
+@keyframes nodePulseSm{0%,100%{box-shadow:0 0 0 4px #ffe3dc,0 8px 16px -8px rgba(255,90,60,.8)}50%{box-shadow:0 0 0 6px #ffe9e2,0 10px 18px -8px rgba(255,90,60,.85)}}
+body.night .loop .pt.now .node{animation-name:nodePulseNightSm}
+@keyframes nodePulseNightSm{0%,100%{box-shadow:0 0 0 4px #3a2118,0 8px 16px -8px rgba(255,90,60,.8)}50%{box-shadow:0 0 0 6px #4a2a1c,0 10px 18px -8px rgba(255,90,60,.85)}}
 </style></head><body>
 <div class="wrap">
 <header><div class="logo"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4M9.5 7v10M14 4.5v15M18.5 9v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M14 4.5v15" stroke="#ff5a3c" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></i><div class="brand"><b>Say It</b><div class="stats"><span class="stat" id="stDay"><i class="ic ic-fire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1-4 2 1.5 3 3.5 3 6a8 8 0 1 1-16 0c0-5 5-6 8-9z"/></svg></i><b>Day 1</b></span><span class="stat" id="stMin"><i class="ic ic-mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><b>0 min</b></span></div></div></div>
@@ -4320,7 +4332,7 @@ function saveCloudFields(){
 addEventListener('online',()=>{checkContent(false);syncNow(true)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkContent(false);syncNow(true)}});
 /* ---- update popup: new app version or new words, never mid-exercise ---- */
-const APP_VERSION='2026.12.31.6';
+const APP_VERSION='2026.12.31.7';
 let pendingUpdate=null,updateTimer=null,swReg=null;
 function updateBusy(){
   if(document.querySelector('dialog[open]:not(#updateDlg)'))return true;
