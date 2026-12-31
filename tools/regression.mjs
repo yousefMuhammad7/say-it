@@ -156,6 +156,56 @@ await page.reload();await page.waitForTimeout(700);await dismiss();
 out.cardAfterReload=await ev(()=>({keys:S.wordsSession.keys,
   overlap:S.wordsSession.keys.some(k=>false)}));
 assert(!out.cardAfterReload.keys.some(k=>oldSessionKeys.includes(k)),'fresh session on reopen');
+
+// 9) improved home: cardless loop fractional progress + small Finish it, hint explanation
+await ev(()=>{go('today');window.scrollTo(0,0)});
+await page.waitForTimeout(300);
+out.home=await ev(()=>{
+  S.activity[today]={spokenSec:90,reviews:1,words:1};S.mine={};
+  S.mine['__due1']={ar:'',ex:'',addedAt:Date.now(),stage:0,dueAt:0};
+  S.mine['__due2']={ar:'',ex:'',addedAt:Date.now(),stage:0,dueAt:0};
+  S.mine['__due3']={ar:'',ex:'',addedAt:Date.now(),stage:0,dueAt:0};
+  paintLoop();
+  const loop=document.querySelector('#page-today .loop'),cs=getComputedStyle(loop);
+  const card=document.getElementById('guessCard');
+  return{progress:loop.dataset.progress,bg:cs.backgroundColor,border:cs.borderTopWidth,
+    shadow:cs.boxShadow,cardH:card.getBoundingClientRect().height,
+    ring:!!document.querySelector('#page-today .qring,#page-today [class*=ring]')&&
+      document.querySelector('#page-today').textContent.includes('1/4')};
+});
+assert(out.home.progress==='100,50,25','loop fractional progress '+out.home.progress);
+assert(out.home.bg==='rgba(0, 0, 0, 0)'&&out.home.border==='0px','loop has no card');
+await ev(()=>{newFinishQ(true)});
+await page.waitForTimeout(250);
+const fin2=await ev(()=>{const q=dailyFinishQ();
+  return{answer:q.answer,options:q.options,h:document.getElementById('guessCard').getBoundingClientRect().height}});
+await page.locator('#guessHint').click();await page.waitForTimeout(150);
+out.hint=await ev(()=>({msg:document.getElementById('guessMsg').textContent,
+  saved:S.daily[today].finishIt.hint}));
+assert(out.hint.saved&&out.hint.msg.startsWith('💡')&&
+  !out.hint.msg.toLowerCase().includes(fin2.answer.toLowerCase()),'hint is explanation, not answer/letter');
+const wrongOpt=fin2.options.find(o=>o!==fin2.answer);
+await page.locator('#guessOpts button',{hasText:wrongOpt}).first().click();
+await page.waitForTimeout(200);
+out.guessWrong=await ev(()=>({msg:document.getElementById('guessMsg').textContent,
+  blank:document.querySelector('#guessCard .blank').textContent,
+  h:document.getElementById('guessCard').getBoundingClientRect().height}));
+await page.locator('#guessOpts button',{hasText:fin2.answer}).first().click();
+await page.waitForTimeout(250);
+out.guessSolved=await ev(()=>({solved:S.daily[today].finishIt.solved,
+  solvedToday:S.daily[today].finishIt.solvedToday,
+  score:document.getElementById('guessScore').textContent,
+  msg:document.getElementById('guessMsg').textContent,
+  h:document.getElementById('guessCard').getBoundingClientRect().height,
+  opts:[...document.querySelectorAll('#guessOpts button')].map(b=>b.getBoundingClientRect().height)}));
+assert(out.guessSolved.solved&&out.guessSolved.solvedToday>=1,'finish solvedToday saved');
+assert(Math.abs(out.guessSolved.h-fin2.h)<2,'guess card fixed height '+fin2.h+'->'+out.guessSolved.h);
+assert(Math.max(...out.guessSolved.opts)-Math.min(...out.guessSolved.opts)<1,'guess options equal height');
+await page.reload();await page.waitForTimeout(700);await dismiss();
+out.homeAfterReload=await ev(()=>({solved:S.daily[today].finishIt.solved,
+  hint:S.daily[today].finishIt.hint,score:document.getElementById('guessScore').textContent}));
+assert(out.homeAfterReload.solved&&out.homeAfterReload.hint,'home finish state survives refresh');
+
 out.errors=errors;assert(!errors.length,'no page errors: '+errors.join('; '));
 console.log(JSON.stringify(out,null,2));
 await browser.close();server.close();

@@ -1,8 +1,8 @@
 {
-  "version": "2026.12.31.10",
+  "version": "2026.12.31.11",
   "notes": [
-    "Word cards: explanation and meaning, no guessing question; icon buttons listen/pause, say it, Mine, another example, my sentence, knew it/still learning.",
-    "Words opens with a fresh diverse group from the full bank; seen words rest, new-words button, bank stays for search and filters.",
-    "Bottom bar rebuilt with one motion at a time; every button row stays on one line in every state."
+    "Home improved, not replaced: compact header, day loop without a card, colours and gentle motion, progress bar moves by real quarter/half review.",
+    "Finish it is smaller: word slot, equal options, light correction, hint is a short explanation, New question without repeats.",
+    "Word card and summaries stay in the same live home organisation, real numbers only."
   ]
 }

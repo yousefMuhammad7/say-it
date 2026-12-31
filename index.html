@@ -1668,6 +1668,197 @@ body.night nav#nav .badge{box-shadow:0 0 0 2px #16233f,0 4px 10px -3px rgba(255,
 }
 body.reduce-motion nav#nav .navshell,body.reduce-motion nav#nav button[data-page],
 body.reduce-motion nav#nav .lbl{transition:none!important}
+
+/* ===== Home improved exactly as approved preview (2026-12-31) =====
+   Live home kept, not replaced: compact header, cardless coloured day loop
+   with real fractional progress, tighter hero, small Finish it card. */
+.wrap{padding-top:16px}
+#page-today h1{font-size:28px;margin:18px 0 5px;white-space:nowrap}
+#page-today .sub{font-size:13.5px;margin-bottom:14px}
+/* day loop floats on the page — no card around it */
+#page-today .loop{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:none;border:0;
+ border-radius:0;padding:8px 2px 6px;margin:2px 0 16px;position:relative;box-shadow:none}
+#page-today .loop:before{content:"";display:block;position:absolute;left:12.5%;right:12.5%;top:25px;
+ height:4px;border-radius:99px;background:repeating-linear-gradient(90deg,#dbe6fa 0 7px,transparent 7px 13px)}
+body.night #page-today .loop{background:none;border:0;box-shadow:none}
+body.night #page-today .loop:before{background:repeating-linear-gradient(90deg,#2c3d63 0 7px,transparent 7px 13px)}
+#page-today .loop:after{content:"";position:absolute;left:12.5%;top:25px;height:4px;width:var(--loop-pct,0%);
+ border-radius:99px;background:linear-gradient(90deg,#25c48d,var(--green) 55%,#ff7a5c,var(--coral));
+ background-size:200% 100%;box-shadow:0 3px 10px -3px rgba(255,90,60,.65);
+ transition:width 1s cubic-bezier(.32,.72,0,1);animation:loopFlow 3.2s ease-in-out infinite}
+@keyframes loopFlow{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+#page-today .loop .pt{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;
+ gap:0;min-width:0;padding:0;background:none;box-shadow:none;transition:transform .25s cubic-bezier(.32,.72,0,1)}
+#page-today .loop .pt:active{transform:scale(.94)}
+#page-today .loop .node{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+ background:#eef3ff;border:2px solid #fff;color:#7d8fb3;box-shadow:0 6px 16px -8px rgba(12,20,37,.35);
+ transition:background .5s,color .5s,box-shadow .5s;transform:none}
+body.night #page-today .loop .node{background:#182540;border-color:#0a1120;color:#8fa3c8}
+#page-today .loop .node svg{width:17px;height:17px}
+#page-today .loop .pt:nth-child(3) .node{background:linear-gradient(150deg,#e7e2ff,#d9d2ff);color:#6d5bd0}
+body.night #page-today .loop .pt:nth-child(3) .node{background:#241f4d;color:#b7aaff}
+#page-today .loop .pt:last-child .node{background:#fff;border:2px dashed #c9d6f2;color:#9db0d4;box-shadow:none}
+body.night #page-today .loop .pt:last-child .node{background:#0a1120;border-color:#2c3d63}
+#page-today .loop .pt.done .node{background:linear-gradient(150deg,#2fd39a,var(--green));color:#fff;
+ border-color:#fff;box-shadow:0 0 0 5px #dcf6ea,0 10px 20px -10px rgba(13,157,108,.8);transform:none}
+body.night #page-today .loop .pt.done .node{border-color:#0a1120;box-shadow:0 0 0 5px #123528,0 10px 20px -10px rgba(13,157,108,.8)}
+#page-today .loop .pt.now .node{background:linear-gradient(150deg,#ff8a66,var(--coral));color:#fff;
+ border-color:#fff;box-shadow:0 0 0 6px #ffe7df,0 12px 24px -10px rgba(255,90,60,.85);
+ animation:loopNodePulse 2.6s ease-in-out infinite}
+body.night #page-today .loop .pt.now .node{border-color:#0a1120;box-shadow:0 0 0 6px #3a2118,0 12px 24px -10px rgba(255,90,60,.85)}
+@keyframes loopNodePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#page-today .loop .pt.now .node svg{animation:none}
+#page-today .loop .pt:nth-child(2).now .node svg{animation:loopTalk 2.6s ease-in-out infinite;transform-origin:50% 85%}
+@keyframes loopTalk{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}55%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
+#page-today .loop .pt small{font-size:12px;font-weight:900;margin-top:8px;line-height:1;white-space:nowrap;color:var(--ink)}
+#page-today .loop .pt.done small{color:var(--green)}
+#page-today .loop .pt.now small{color:var(--coral)}
+#page-today .loop .pt:nth-child(3) small{color:#6d5bd0}
+body.night #page-today .loop .pt:nth-child(3) small{color:#b7aaff}
+#page-today .loop .pt.done small{color:var(--green)}
+#page-today .loop .pt.now small{color:var(--coral)}
+#page-today .loop .pt em{font-style:normal;font-size:10px;font-weight:800;color:#5f7195;background:#eef3ff;
+ padding:2px 8px;border-radius:99px;margin-top:4px;white-space:nowrap;line-height:1.35}
+body.night #page-today .loop .pt em{background:#182540;color:#a7b4d4}
+#page-today .loop .pt:nth-child(3) em{background:#e9e5ff;color:#5b4bc4}
+body.night #page-today .loop .pt:nth-child(3) em{background:#241f4d;color:#c4baff}
+#page-today .loop .pt.done em{background:#dcf6ea;color:#0a7a53}
+body.night #page-today .loop .pt.done em{background:#123528;color:#7fe3bb}
+#page-today .loop .pt.now em{background:#ffe7df;color:#c23a1e}
+body.night #page-today .loop .pt.now em{background:#3a2118;color:#ffb59f}
+/* wall tiles: preview spacing, actions pinned on one line */
+#page-today .wall{gap:12px}
+#page-today .tile{border-radius:24px;padding:15px;min-height:0}
+#page-today .tile .acts{padding-top:12px;gap:7px}
+#page-today .tile .acts>.pill{height:38px;min-height:38px;max-height:38px}
+#page-today .tile .acts>.pill.icononly{flex:0 0 38px;padding:0}
+#page-today .hero{background:linear-gradient(150deg,#16264a,#0c1425 62%);padding:19px 18px 17px;border-radius:27px}
+#page-today .hero h2{font-size:42px;margin-top:8px;line-height:1}
+#page-today .hero p{font-size:14px;margin-top:8px;line-height:1.5}
+#page-today .hero .wave{height:18px;margin:13px 0 2px}
+#page-today .hero .acts{padding-top:13px}
+#page-today .hero .acts>.pill{height:43px;min-height:43px;max-height:43px}
+#page-today .hero .pill.go{flex:1.5 1 0;font-size:13.5px}
+#page-today .hero .pill.listen.on{background:var(--coral);border-color:var(--coral);color:#fff}
+#page-today .segs{display:flex;gap:4px;margin-top:10px}
+#page-today .segs i{flex:1;height:5px;border-radius:99px;background:#dbe4f5}
+body.night #page-today .segs i{background:#2c3d63}
+#page-today .segs i.on{background:var(--blue)}
+/* Finish it: small card, header / sentence panel / equal options / footer */
+#page-today .guess{grid-column:span 2;background:linear-gradient(165deg,#fff8f3,#ffe9dd 78%);
+ border-color:#ffcdb9;padding:11px 12px 10px;border-radius:21px;min-height:187px;
+ box-shadow:0 16px 34px -24px rgba(255,90,60,.65),inset 0 1px 0 rgba(255,255,255,.85);
+ transition:background .45s,border-color .45s,box-shadow .45s}
+#page-today .guess.solved{background:linear-gradient(165deg,#f2fbf6,#dff5e9 80%);border-color:#a9dfc6;
+ box-shadow:0 16px 34px -24px rgba(13,157,108,.6),inset 0 1px 0 rgba(255,255,255,.85)}
+body.night #page-today .guess{background:linear-gradient(160deg,#331c12,#2a1710);border-color:#5a3222}
+body.night #page-today .guess.solved{background:linear-gradient(165deg,#10281e,#0d2118 80%);border-color:#1f5c40}
+#page-today .guesshead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#page-today .guesshead .tag{color:var(--coral);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#page-today .qheadr{display:flex;align-items:center;gap:8px;flex:none}
+#page-today .qscore{font-size:10px;font-weight:900;color:#c23a1e;background:#ffe1d4;padding:2px 7px;border-radius:99px;white-space:nowrap}
+body.night #page-today .qscore{background:#3d2115;color:#ffb59f}
+#page-today .qdots{display:flex;gap:5px;align-items:center;flex:none}
+#page-today .qdots i{width:6px;height:6px;border-radius:99px;background:#f3c4b2;
+ transition:all .3s cubic-bezier(.32,.72,0,1);animation:qBreathe 2.4s ease-in-out infinite}
+@keyframes qBreathe{0%,100%{box-shadow:0 0 0 0 rgba(255,122,92,0)}50%{box-shadow:0 0 0 4px rgba(255,122,92,.16)}}
+body.night #page-today .qdots i{background:#5a3a2a}
+#page-today .qdots i.on{width:18px;background:var(--coral)}
+#page-today .qdots i.done{background:var(--green)}
+#page-today .qpanel{margin-top:7px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.66));
+ border:1px solid #ffe0d1;border-radius:15px;padding:9px 12px;min-height:49px;display:flex;align-items:center;
+ box-shadow:inset 0 1px 0 #fff,0 8px 18px -16px rgba(194,58,30,.55);transition:background .4s,border-color .4s}
+#page-today .guess.solved .qpanel{border-color:#b7e4cd}
+body.night #page-today .qpanel{background:rgba(29,19,14,.6);border-color:#4a2c1e}
+#page-today .qpanel.swap{animation:qSwap .38s cubic-bezier(.32,.72,0,1)}
+@keyframes qSwap{from{opacity:0;transform:translateY(7px) scale(.992)}to{opacity:1;transform:none}}
+#page-today .guess h2{font-size:17.5px;line-height:1.42;margin:0;font-weight:800;letter-spacing:-.015em}
+#page-today .guess .blank{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:24px;
+ padding:0 7px;margin:0 2px;border-radius:8px;background:#ffe9e0;border:1.5px dashed #ff9d80;color:transparent;
+ vertical-align:-5px;font-size:15px;font-weight:900;transition:all .3s cubic-bezier(.32,.72,0,1)}
+body.night #page-today .guess .blank{background:#3d2115;border-color:#a35a3e}
+#page-today .guess .blank.filled{border-style:solid;color:#fff;animation:qPop .38s cubic-bezier(.34,1.56,.64,1)}
+@keyframes qPop{0%{transform:scale(.82)}55%{transform:scale(1.09)}100%{transform:scale(1)}}
+#page-today .guess .blank.filled.good{background:var(--green);border-color:var(--green)}
+#page-today .guess .blank.filled.bad{background:#e5484d;border-color:#e5484d}
+#page-today .guess .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:7px}
+#page-today .guess .opts button{height:38px;min-height:38px;max-height:38px;border-radius:13px;
+ background:linear-gradient(180deg,#fff,#fff7f2);border:1px solid #f0c9bb;font-weight:800;font-size:13.5px;
+ color:var(--ink);padding:0 5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative;
+ box-shadow:0 5px 14px -9px rgba(194,58,30,.5),inset 0 1px 0 #fff;opacity:1;
+ transition:transform .16s,background .25s,color .25s,opacity .25s,border-color .25s,box-shadow .25s;
+ animation:qOptIn .42s cubic-bezier(.32,.72,0,1) both}
+#page-today .guess .opts button:nth-child(2){animation-delay:.06s}
+#page-today .guess .opts button:nth-child(3){animation-delay:.12s}
+@keyframes qOptIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+body.night #page-today .guess .opts button{background:#1d1712;border-color:#453126;color:#f2f6ff}
+#page-today .guess .opts button .mark{position:absolute;top:4px;inset-inline-end:6px;width:16px;height:16px;
+ border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center;opacity:0;
+ transform:scale(.4);transition:.3s cubic-bezier(.34,1.56,.64,1)}
+#page-today .guess .opts button .mark svg{width:10px;height:10px;fill:none;stroke:currentColor;
+ stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#page-today .guess .opts button.right{background:var(--green);border-color:var(--green);color:#fff;
+ box-shadow:0 8px 18px -10px rgba(13,157,108,.8);opacity:1}
+#page-today .guess .opts button.right .mark{opacity:1;transform:scale(1)}
+#page-today .guess .opts button.wrong{background:#e5484d;border-color:#e5484d;color:#fff;opacity:1}
+#page-today .guess .opts button.shake{animation:qShake .35s ease}
+@keyframes qShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}60%{transform:translateX(4px)}}
+#page-today .guess .opts button.dim{opacity:.42}
+#page-today .guess .opts button:disabled{cursor:default}
+#page-today .guessfoot{margin-top:auto;padding-top:7px;min-height:43px;display:flex;align-items:center;gap:6px}
+#page-today .guessmsg{flex:1;min-width:0;font-size:12px;font-weight:800;line-height:1.35;color:#98a2b3;
+ margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page-today .guessmsg.good{color:#067a55}body.night #page-today .guessmsg.good{color:#5fd6a4}
+#page-today .guessmsg.bad{color:#d92d20}body.night #page-today .guessmsg.bad{color:#ff9a94}
+#page-today .guessmsg.hintmsg{color:#c23a1e}body.night #page-today .guessmsg.hintmsg{color:#ffb59f}
+#page-today .guessfoot .pill{flex:0 0 auto;padding:0 11px;height:34px;min-height:34px;max-height:34px;font-size:12px;gap:5px}
+#page-today .guessfoot .iconpill{flex:0 0 34px;width:34px;height:34px;padding:0;border-radius:50%}
+#page-today .guessfoot .iconpill.on{background:var(--coral);border-color:var(--coral);color:#fff}
+#page-today .guessfoot .iconpill svg{width:15px;height:15px;fill:none;stroke:currentColor;
+ stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#page-today .guess.solved #newqBtn{background:var(--green);border-color:var(--green);color:#fff;
+ animation:qNudge 1.8s ease-in-out .5s 2}
+@keyframes qNudge{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+#page-today .guess .spark{position:absolute;width:6px;height:6px;border-radius:2px;pointer-events:none;
+ z-index:3;animation:qSpark .75s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes qSpark{to{transform:translate(var(--dx),var(--dy)) rotate(220deg) scale(.3);opacity:0}}
+/* mine + tomorrow, preview spacing */
+#page-today section.mine{margin-top:12px;border-radius:24px;padding:15px}
+#page-today .mine .bar{height:7px;margin:11px 0 0;background:#e6ecf5}
+body.night #page-today .mine .bar{background:#22304d}
+#page-today .mine .bar i{background:linear-gradient(90deg,var(--green),#25c48d)}
+#page-today .mine p{margin-top:9px}
+#page-today .chips{margin-top:10px;gap:6px}
+#page-today .chips span{padding:6px 10px;background:#eaf8f1;color:#067a55;font-size:12px}
+body.night #page-today .chips span{background:#0f2c22;color:#5fd6a4}
+#page-today .tomorrow{margin-top:12px;gap:13px;border-radius:24px;padding:15px}
+#page-today .tomorrow .lock{width:42px;height:42px;border-radius:50%;background:#fff;
+ border:2px dashed #c9d6f2;color:#9db0d4}
+body.night #page-today .tomorrow .lock{background:#111a2e;border-color:#2c3d63}
+#page-today .minirow>div{padding:10px 0;gap:8px}
+#page-today .minirow .pill{height:34px;min-height:34px;max-height:34px}
+@media(max-width:380px){
+ #page-today h1{font-size:24px}
+ #page-today .hero h2{font-size:37px}
+ #page-today .tile{padding:13px}
+ #page-today .hero{padding:17px 15px 15px}
+ #page-today .guess{padding:10px 11px 9px;min-height:181px}
+ #page-today .guess h2{font-size:16.5px}
+ #page-today .qpanel{padding:8px 11px;min-height:47px}
+ #page-today .guess .blank{min-width:56px;font-size:14px}
+ #page-today .guess .opts button{font-size:12.5px;height:36px;min-height:36px;max-height:36px}
+ #page-today .guessfoot .pill{padding:0 10px;font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){
+ #page-today .loop:after,#page-today .loop .pt.now .node,#page-today .loop .pt:nth-child(2).now .node svg,
+ #page-today .qdots i,#page-today .qpanel.swap,#page-today .guess .opts button,
+ #page-today .guess .blank.filled,#page-today .guess.solved #newqBtn{animation:none}
+ #page-today .loop:after{transition:none}
+}
+body.reduce-motion #page-today .loop:after,body.reduce-motion #page-today .loop .pt.now .node,
+body.reduce-motion #page-today .loop .pt:nth-child(2).now .node svg,
+body.reduce-motion #page-today .qdots i,body.reduce-motion #page-today .qpanel.swap,
+body.reduce-motion #page-today .guess .opts button{animation:none}
 </style></head><body>
 <div class="wrap">
 <header><div class="logo"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4M9.5 7v10M14 4.5v15M18.5 9v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M14 4.5v15" stroke="#ff5a3c" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></i><div class="brand"><b>Say It</b><div class="stats"><span class="stat" id="stDay"><i class="ic ic-fire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1-4 2 1.5 3 3.5 3 6a8 8 0 1 1-16 0c0-5 5-6 8-9z"/></svg></i><b>Day 1</b></span><span class="stat" id="stMin"><i class="ic ic-mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><b>0 min</b></span></div></div></div>
@@ -1692,35 +1883,40 @@ body.reduce-motion nav#nav .lbl{transition:none!important}
     <p id="heroDef">Find the answer yourself. <b>“I’ll figure it out.”</b></p>
     <div class="wave" aria-hidden="true"><i style="height:8px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:19px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:21px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:8px"></i></div>
     <div class="acts"><button class="pill go" onclick="go('talk')"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>Use it now</button>
-    <button class="pill listen" id="heroListen" onclick="heroSpeak()"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>Listen</button>
+    <button class="pill listen" id="heroListen" onclick="heroListenToggle()" aria-label="Listen"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span><span class="alab">Listen</span></button>
     <button class="pill add" id="heroMine" data-word="figure out" onclick="toggleMine(this)"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine</button></div>
   </article>
 
-  <article class="tile guess">
-    <span class="tag" style="color:#ff5a3c" id="guessTag">Finish it · +1 word</span>
-    <h2>“I was so <span class="blank" id="blank">?</span> after the gym.”</h2>
+  <article class="tile guess" id="guessCard">
+    <div class="guesshead"><span class="tag" id="guessTag">Finish it · +1 word</span>
+    <span class="qheadr"><span class="qscore" id="guessScore">0 / 3</span><span class="qdots" id="guessDots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></span></div>
+    <div class="qpanel" id="guessPanel"><h2 id="guessSentence">“I was so <span class="blank" id="blank">&nbsp;</span> after the gym.”</h2></div>
     <div class="opts" id="guessOpts"></div>
-    <p id="guessMsg" style="display:none"></p><div class="acts" style="margin-top:10px"><button class="pill" onclick="newFinishQ()">↻ New question</button></div>
+    <div class="guessfoot">
+    <p class="guessmsg" id="guessMsg" aria-live="polite">Pick one.</p>
+    <button class="pill iconpill" id="guessHint" onclick="finishHint()" aria-label="Hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1-1 2.1h-5c0-1.1-.3-1.6-1-2.1A6 6 0 0 1 12 3Z"/></svg></button>
+    <button class="pill iconpill" id="guessListen" onclick="finishListen()" aria-label="Listen to the sentence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></button>
+    <button class="pill" id="newqBtn" onclick="newFinishQ()"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg>New</button></div>
   </article>
 
   <article class="tile pick blue">
     <span class="tag" style="color:#2456e6">Expression</span>
     <h2>by the way</h2><p>Add something new. <span class="ar">بالمناسبة</span></p>
-    <div class="acts"><button class="pill" onclick="speak('by the way, I am on my way')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></button>
+    <div class="acts"><button class="pill icononly" aria-label="Listen" onclick="speak('by the way, I am on my way')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></button>
     <button class="pill add" data-word="by the way" onclick="toggleMine(this)"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine</button></div>
   </article>
 
   <article class="tile pick yellow">
     <span class="tag" style="color:#a67c00">Say it instead</span>
     <h2>actually</h2><p>Not “in fact” every time. <span class="ar">في الحقيقة</span></p>
-    <div class="acts"><button class="pill" onclick="speak('actually, I figured it out')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></button>
+    <div class="acts"><button class="pill icononly" aria-label="Listen" onclick="speak('actually, I figured it out')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></button>
     <button class="pill add" data-word="actually" onclick="toggleMine(this)"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine</button></div>
   </article>
 
   <article class="tile pick mint">
     <span class="tag" style="color:#0d7a55">With friends</span>
     <h2>catch up</h2><p>Talk after a long time. <span class="ar">نلحق الكلام</span></p>
-    <div class="acts"><button class="pill" onclick="speak('let us catch up tonight')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></button>
+    <div class="acts"><button class="pill icononly" aria-label="Listen" onclick="speak('let us catch up tonight')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></button>
     <button class="pill add" data-word="catch up" onclick="toggleMine(this)"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine</button></div>
   </article>
 
@@ -1728,6 +1924,7 @@ body.reduce-motion nav#nav .lbl{transition:none!important}
     <span class="tag" style="color:#2456e6">Your station</span>
     <h2 style="font-size:17px" id="todayStationTitle">Station 1 · Tell your day</h2>
     <p id="todayStationMsg">5 words · 1 grammar · shadow · talk</p>
+    <div class="segs" id="todayStationSegs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="acts"><button class="pill add" onclick="go('progress');setTimeout(()=>openStation(currentStation().n),90)">Open station</button></div>
   </article>
 
@@ -1756,9 +1953,9 @@ body.reduce-motion nav#nav .lbl{transition:none!important}
   <article class="tile wide">
     <span class="tag" style="color:#ff5a3c">More for today · from your bank</span>
     <div class="minirow">
-      <div><b>overwhelmed</b><span>too much at once <span class="ar">مضغوط</span></span><button class="pill" onclick="speak('overwhelmed. I feel overwhelmed today.')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></button><button class="pill add" data-word="overwhelmed" onclick="toggleMine(this)"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine</button></div>
-      <div><b>make sense</b><span>be logical <span class="ar">يبقى منطقي</span></span><button class="pill" onclick="speak('make sense. That makes sense.')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></button><button class="pill add" data-word="make sense" onclick="toggleMine(this)"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine</button></div>
-      <div><b>on purpose</b><span>deliberately <span class="ar">قصدًا</span></span><button class="pill" onclick="speak('on purpose. I did it on purpose.')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></button><button class="pill add" data-word="on purpose" onclick="toggleMine(this)"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine</button></div>
+      <div><b>overwhelmed</b><span>too much at once <span class="ar">مضغوط</span></span><button class="pill icononly" aria-label="Listen" onclick="speak('overwhelmed. I feel overwhelmed today.')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></button><button class="pill add" data-word="overwhelmed" onclick="toggleMine(this)"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine</button></div>
+      <div><b>make sense</b><span>be logical <span class="ar">يبقى منطقي</span></span><button class="pill icononly" aria-label="Listen" onclick="speak('make sense. That makes sense.')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></button><button class="pill add" data-word="make sense" onclick="toggleMine(this)"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine</button></div>
+      <div><b>on purpose</b><span>deliberately <span class="ar">قصدًا</span></span><button class="pill icononly" aria-label="Listen" onclick="speak('on purpose. I did it on purpose.')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></button><button class="pill add" data-word="on purpose" onclick="toggleMine(this)"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine</button></div>
     </div>
   </article>
 </section>
@@ -2488,7 +2685,10 @@ function renderMine(){
     $('dueTonightMsg').textContent=due?due+(due===1?' word comes':' words come')+' back tonight before you forget.':'Nothing due yet — take words from the bank below.'}
   const stEl=$('todayStationTitle');if(stEl&&typeof currentStation==='function'){const cs=currentStation();
     stEl.textContent='Station '+cs.n+' · '+cs.title;
-    const t=stationTasks(cs);$('todayStationMsg').textContent=t.words+'/5 words · '+(t.grammar?'grammar ✓':'grammar')+' · '+(t.shadow?'shadow ✓':'shadow')+' · '+(t.speak?'talk ✓':'talk')}
+    const t=stationTasks(cs);$('todayStationMsg').textContent=t.words+'/5 words · '+(t.grammar?'grammar ✓':'grammar')+' · '+(t.shadow?'shadow ✓':'shadow')+' · '+(t.speak?'talk ✓':'talk');
+    const segs=$('todayStationSegs');
+    if(segs){const doneN=(t.words>=5?1:0)+(t.grammar?1:0)+(t.shadow?1:0)+(t.speak?1:0);
+      [...segs.children].forEach((el,i)=>el.classList.toggle('on',i<doneN))}}
   $('mineCount').textContent=n+(n===1?' word':' words');const jm=$('jumpMineCount');if(jm)jm.textContent=n;aliveGreeting();
 }
 function dailyFinishQ(){
@@ -2530,6 +2730,27 @@ function renderHero(){
   m.innerHTML=(S.mine[x.w]?ICN.check:ICN.plus)+'<span class="alab">Mine</span>';m.classList.toggle('mine',!!S.mine[x.w]);
 }
 function heroSpeak(){const x=bankFind((S.hero&&S.hero.word)||'figure out');if(x)speak(x.w+'. '+x.ex)}
+let heroSpeech=null;
+function paintHeroListen(){const b=$('heroListen');if(!b)return;
+  const on=!!heroSpeech,paused=on&&heroSpeech.paused;
+  b.classList.toggle('on',on&&!paused);
+  b.innerHTML=(on&&!paused?'<span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none"/></svg></span>'
+    :'<span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>')
+    +'<span class="alab">'+(on&&!paused?'Pause':'Listen')+'</span>';
+  b.setAttribute('aria-label',on?(paused?'Resume':'Pause'):'Listen')}
+function heroListenToggle(){
+  if(heroSpeech){try{heroSpeech.paused?speechSynthesis.resume():speechSynthesis.pause()}catch(e){}
+    heroSpeech.paused=!heroSpeech.paused;paintHeroListen();return}
+  const x=bankFind((S.hero&&S.hero.word)||'figure out');if(!x)return;
+  const sp={paused:false};heroSpeech=sp;
+  try{const u=new SpeechSynthesisUtterance(x.w+'. '+x.ex),v=pickVoice();
+    if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';
+    u.rate=(S.set&&S.set.rate)||.94;u.pitch=1.02;
+    u.onend=u.onerror=()=>{if(heroSpeech===sp){heroSpeech=null;paintHeroListen()}};
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  }catch(e){heroSpeech=null}
+  paintHeroListen();
+}
 function heroTick(){
   const now=Date.now();
   if(!S.hero||S.hero.date!==today){heroSet(heroPick([]),false);return}
@@ -2590,32 +2811,103 @@ function newFinishQ(auto){
   if(g.qid&&typeof qMarkSeen==='function')qMarkSeen(g.qid,'finish-skip');
   const st=currentStation();
   const ids=qPick({surface:'finish',count:1,types:['blank'],lv:st.lv,pack:st.pack,seed:today+':finish:'+Date.now()});
-  g.qid=ids[0];g.solved=false;g.wrong=[];g.count=(g.count||0)+1;save();
+  g.qid=ids[0];g.solved=false;g.wrong=[];g.hint=false;g.lastWrong=null;g.count=(g.count||0)+1;save();
   renderGuess();
   if(!auto)toast('New question — the skipped one will not repeat today');
 }
-let heroStarted=false;
+let heroStarted=false,finishShakeAt=0,finishSpeech=null;
+function finishHintText(q){
+  if(!q||!q.x)return 'Think of the meaning that fits.';
+  let d=String(q.x.def||'').replace(new RegExp(q.x.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'it');
+  d=d.split(/[;—]/)[0].trim().replace(/\.$/,'');
+  if(d.length>44)d=d.slice(0,44).replace(/\s+\S*$/,'')+'…';
+  return d?d.charAt(0).toUpperCase()+d.slice(1)+'.':'Think of the meaning that fits.';
+}
+function finishShortWhy(q){
+  if(!q||!q.x)return '';
+  let d=String(q.x.def||'').split(/[;—]/)[0].trim().replace(/\.$/,'');
+  if(d.length>34)d=d.slice(0,34).replace(/\s+\S*$/,'')+'…';
+  return q.x.w+' = '+d+'.';
+}
+function paintFinishListen(){const b=$('guessListen');if(!b)return;
+  const on=!!finishSpeech,paused=on&&finishSpeech.paused;
+  b.classList.toggle('on',on&&!paused);
+  b.innerHTML=on&&!paused
+    ?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none"/></svg>'
+    :'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg>';
+  b.setAttribute('aria-label',on?(paused?'Resume':'Pause'):'Listen to the sentence')}
+function finishListen(){
+  if(finishSpeech){try{finishSpeech.paused?speechSynthesis.resume():speechSynthesis.pause()}catch(e){}
+    finishSpeech.paused=!finishSpeech.paused;paintFinishListen();return}
+  const g=S.daily[today]&&S.daily[today].finishIt,q=dailyFinishQ();if(!q)return;
+  const text=(g&&g.solved?q.x.ex:q.prompt.replace('_____','...'));
+  const sp={paused:false};finishSpeech=sp;
+  try{const u=new SpeechSynthesisUtterance(text),v=pickVoice();
+    if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';
+    u.rate=.92;u.pitch=1.02;
+    u.onend=u.onerror=()=>{if(finishSpeech===sp){finishSpeech=null;paintFinishListen()}};
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  }catch(e){finishSpeech=null}
+  paintFinishListen();
+}
+function finishHint(){
+  S.daily[today]=S.daily[today]||{};
+  const g=S.daily[today].finishIt=S.daily[today].finishIt||{wrong:[]};
+  if(g.solved)return;
+  g.hint=true;save();renderGuess();
+}
+document.addEventListener('keydown',e=>{
+  if(curPage!=='today'||document.querySelector('dialog[open]'))return;
+  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement&&document.activeElement.tagName||''))return;
+  if(!['1','2','3'].includes(e.key))return;
+  const b=document.querySelectorAll('#guessOpts button')[+e.key-1];
+  if(b&&!b.disabled)b.click();
+});
 function renderGuess(){if(!heroStarted){heroStarted=true;try{heroInit()}catch(e){}}
   S.daily[today]=S.daily[today]||{};
   if(!S.daily[today].finishIt&&S.mine['exhausted']
      &&S.mine['exhausted'].ex==='I was so exhausted after the gym.'){
-    S.daily[today].finishIt={solved:true,wrong:[],migrated:true};save()}
-  S.daily[today].finishIt=S.daily[today].finishIt||{wrong:[]};const g=S.daily[today].finishIt,box=$('guessOpts');if(!box)return;
-  const msg=$('guessMsg'),tag=$('guessTag'),h=box.previousElementSibling;
-  if(g&&g.solved&&!g.qid){
-    if(h)h.innerHTML='“I was so <span class="blank">exhausted</span> after the gym.”';
+    S.daily[today].finishIt={solved:true,wrong:[],migrated:true,solvedToday:1};save()}
+  S.daily[today].finishIt=S.daily[today].finishIt||{wrong:[]};
+  const g=S.daily[today].finishIt,box=$('guessOpts');if(!box)return;
+  const msg=$('guessMsg'),tag=$('guessTag'),sent=$('guessSentence'),card=$('guessCard');
+  const solvedToday=Math.min(3,g.solvedToday||(g.solved?1:0));
+  const score=$('guessScore');if(score)score.textContent=solvedToday+' / 3';
+  const dots=$('guessDots');
+  if(dots)[...dots.children].forEach((d,i)=>{
+    d.className=i<solvedToday?'done':(!g.solved&&i===solvedToday?'on':'')});
+  if(card)card.classList.toggle('solved',!!g.solved);
+  const hintBtn=$('guessHint');if(hintBtn)hintBtn.classList.toggle('on',!!g.hint&&!g.solved);
+  if(g.solved&&!g.qid){
+    if(sent)sent.innerHTML='“I was so <span class="blank filled good">exhausted</span> after the gym.”';
     box.innerHTML='';if(tag)tag.textContent='Finish it · done ✓';
-    if(msg){msg.style.display='';msg.innerHTML='✓ Solved today — <b>exhausted</b> is yours and returns tonight 9:40. Tap New question for another now.'}
+    if(msg){msg.className='guessmsg good';msg.textContent='✓ exhausted = very tired.'}
   }else{
     const q=dailyFinishQ();if(!q)return;
-    if(h)h.textContent='“'+q.prompt+'”';
+    const parts=q.prompt.split('_____');
+    const filled=g.solved?q.answer:(g.lastWrong||'');
+    const blankCls='blank'+(filled?' filled '+(g.solved?'good':'bad'):'');
+    const bw=Math.min(118,Math.max(64,q.answer.length*8.6+14));
+    const bfs=q.answer.length>12?12.5:15;
+    if(sent)sent.innerHTML='“'+esc(parts[0]||'')+'<span class="'+blankCls+'" style="width:'
+      +bw+'px;font-size:'+bfs+'px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'
+      +(filled?esc(filled):'&nbsp;')+'</span>'+esc(parts.slice(1).join('_____')||'')+'”';
     if(tag)tag.textContent=(g.solved?'Finish it · done ✓':'Finish it · +1 word · '+q.lv);
     box.innerHTML=q.options.map(o=>{
       const wrong=(g.wrong||[]).includes(o),right=g.solved&&o===q.answer;
-      return '<button '+(wrong||g.solved?'disabled ':'')+'class="'+(right?'right':wrong?'wrong':'')+'" onclick="guess(this,\''+escq(o)+'\')">'+esc(o)+'</button>'}).join('');
-    if(msg){msg.style.display=g.solved?'':'none';
-      msg.innerHTML=g.solved?'✓ Solved — <b>'+esc(q.x.w)+'</b> is yours and returns tonight 9:40. '+esc(q.why)+' Tap New question for another.':''}
+      const shake=wrong&&o===g.lastWrong&&Date.now()-finishShakeAt<900;
+      return '<button '+(wrong||g.solved?'disabled ':'')+'class="'+(right?'right':wrong?'wrong':'')
+        +(g.solved&&!right?' dim':'')+(shake?' shake':'')+'" onclick="guess(this,\''+escq(o)+'\')">'
+        +esc(o)+'<span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span></button>'}).join('');
+    if(msg){
+      if(g.solved){msg.className='guessmsg good';msg.textContent='✓ '+finishShortWhy(q)}
+      else if(g.hint){msg.className='guessmsg hintmsg';msg.textContent='💡 '+finishHintText(q)}
+      else if((g.wrong||[]).length>=2){msg.className='guessmsg bad';msg.textContent='Last try.'}
+      else if((g.wrong||[]).length===1){msg.className='guessmsg bad';msg.textContent='Not quite — again.'}
+      else{msg.className='guessmsg';msg.textContent='Pick one.'}
+    }
   }
+  paintFinishListen();
   const ch=$('challengeTitle');
   if(ch){const secs=(S.activity[today]||{}).spokenSec||0,done=secs>=60;
     ch.textContent=done?'Daily challenge done ✓':'Use 3 words out loud';
@@ -2630,11 +2922,26 @@ function guess(btn,val){
   const g=S.daily[today].finishIt;if(g.solved)return;
   const ok=val===q.answer;
   qRecord(q,ok,val,'finish');
-  if(ok){g.solved=true;g.at=Date.now();save();
+  if(ok){g.solved=true;g.at=Date.now();g.lastWrong=null;
+    g.solvedToday=Math.min(3,(g.solvedToday||0)+1);save();
     addMine(q.x.w);renderGuess();speak(q.x.ex);
+    const card=$('guessCard'),blank=card&&card.querySelector('.blank');
+    if(card&&blank&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+       &&!document.body.classList.contains('reduce-motion')){
+      const r=blank.getBoundingClientRect(),cr=card.getBoundingClientRect();
+      ['#0d9d6c','#ff5a3c','#2456e6','#f5b301','#25c48d','#ff8a66'].forEach((c,i)=>{
+        const sp=document.createElement('span');sp.className='spark';sp.style.background=c;
+        sp.style.left=(r.left-cr.left+r.width/2)+'px';sp.style.top=(r.top-cr.top+r.height/2)+'px';
+        sp.style.setProperty('--dx',((i-2.5)*26)+'px');
+        sp.style.setProperty('--dy',(-34-((i*13)%22))+'px');
+        card.appendChild(sp);setTimeout(()=>sp.remove(),820)})}
+    try{navigator.vibrate&&navigator.vibrate(18)}catch(e){}
     toast('✓ '+q.x.w+' is yours — back tonight 9:40')}
   else{g.wrong=g.wrong||[];if(!g.wrong.includes(val))g.wrong.push(val);
-    save();renderGuess();toast('Try again — one more')}
+    g.lastWrong=val;finishShakeAt=Date.now();
+    save();renderGuess();
+    try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}
+    toast((g.wrong.length>=2?'Last try':'Try again — one more'))}
 }
 
 /* add your word: translate + preview BEFORE saving */
@@ -3354,16 +3661,23 @@ function drill(){
 
 function paintLoop(){
   const loop=document.querySelector('.loop');if(!loop)return;
-  const done=[Object.keys(S.mine||{}).length>0,(S.spokenSec||0)>=180,(S.reviews||0)>0];
+  const act=S.activity[today]||{};
+  const heroWord=S.hero&&S.hero.word;
+  const nowFrac=(heroWord&&S.mine[heroWord])||(act.words||0)>0?1:0;
+  const talkFrac=Math.min(1,(act.spokenSec||0)/180);
+  const due=dueWords().length,revToday=act.reviews||0;
+  const reviewFrac=due===0?(revToday>0?1:0):Math.min(1,revToday/(revToday+due));
+  const frac=[nowFrac,talkFrac,reviewFrac];
   const pts=[...loop.querySelectorAll('.pt')];
   let nowSet=false;
   pts.forEach((pt,i)=>{
     pt.classList.remove('done','now');
-    if(i<3&&done[i])pt.classList.add('done');
+    if(i<3&&frac[i]>=1)pt.classList.add('done');
     else if(!nowSet&&i<3){pt.classList.add('now');nowSet=true}
   });
-  const n=done.filter(Boolean).length;
-  loop.style.setProperty('--loop-pct',(n/3*75)+'%');
+  const total=frac.reduce((a,b)=>a+b,0);
+  loop.style.setProperty('--loop-pct',(total/3*75)+'%');
+  loop.dataset.progress=frac.map(f=>Math.round(f*100)).join(',');
 }
 function renderStats(){paintLoop();
   const min=Math.floor(S.spokenSec/60);
@@ -4883,8 +5197,13 @@ function mergeState(remote){
   const daily={};
   for(const d of new Set([...Object.keys(remote.daily||{}),...Object.keys(S.daily||{})])){
     const a=(S.daily||{})[d]||{},b=(remote.daily||{})[d]||{};
-    daily[d]=Object.assign({},b,a,
-      {finishIt:(a.finishIt&&a.finishIt.solved)?a.finishIt:(b.finishIt||a.finishIt)})}
+    const fa=a.finishIt||{},fb=b.finishIt||{};
+    const fbase=(fa.solved?fa:(fb.solved?fb:(fa.qid?fa:fb)));
+    const sameQ=fa.qid&&fa.qid===fb.qid;
+    daily[d]=Object.assign({},b,a,{finishIt:Object.assign({},fb,fa,fbase,{
+      wrong:sameQ?[...new Set([...(fb.wrong||[]),...(fa.wrong||[])])]:(fbase.wrong||[]),
+      hint:!!(fa.hint||fb.hint),
+      solvedToday:Math.max(fa.solvedToday||0,fb.solvedToday||0)})})}
   const q={};
   for(const d of new Set([...Object.keys(remote.q||{}),...Object.keys(S.q||{})])){
     q[d]={};for(const id of new Set([...Object.keys((remote.q||{})[d]||{}),...Object.keys((S.q||{})[d]||{})])){
@@ -4966,7 +5285,7 @@ function saveCloudFields(){
 addEventListener('online',()=>{checkContent(false);syncNow(true)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkContent(false);syncNow(true)}});
 /* ---- update popup: new app version or new words, never mid-exercise ---- */
-const APP_VERSION='2026.12.31.10';
+const APP_VERSION='2026.12.31.11';
 let pendingUpdate=null,updateTimer=null,swReg=null;
 function updateBusy(){
   if(document.querySelector('dialog[open]:not(#updateDlg)'))return true;
