@@ -1,8 +1,7 @@
 {
-  "version": "2026.12.31.4",
+  "version": "2026.12.31.5",
   "notes": [
-    "Word cards flip: tap a card, Arabic and where it is said are on the back.",
-    "Compact bar gathered tighter with a selected icon disc.",
-    "Settings text no longer cut; added words get a clear category you can change before saving."
+    "Word cards: no cut text on the front or the back — every definition, example and meaning shows in full.",
+    "Cards size themselves to their words and stay even in each row."
   ]
 }

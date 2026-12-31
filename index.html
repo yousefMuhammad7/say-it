@@ -1024,12 +1024,16 @@ body.night nav#nav.compact button[data-page].on .nic{background:linear-gradient(
 #navAdd{box-sizing:border-box}
 
 /* --- flip word card: smaller front, Arabic + use on the back --- */
-.bank .tile.wordcard.flipcard{padding:0;height:258px;background:none;box-shadow:none;overflow:visible;perspective:900px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.flipcard .flipinner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .58s cubic-bezier(.32,.72,0,1)}
+.bank .tile.wordcard.flipcard{padding:0;height:auto;min-height:258px;background:none;box-shadow:none;overflow:visible;perspective:900px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flipcard .flipinner{position:relative;display:grid;width:100%;height:100%;transform-style:preserve-3d;transition:transform .58s cubic-bezier(.32,.72,0,1)}
 .flipcard.flipped .flipinner{transform:rotateY(180deg)}
-.flipcard .face{position:absolute;inset:0;border-radius:24px;padding:14px;color:#fff;overflow:hidden;isolation:isolate;
+.flipcard .face{position:relative;grid-area:1/1;min-width:0;border-radius:24px;padding:14px;color:#fff;overflow:hidden;isolation:isolate;
  display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden;
  box-shadow:0 16px 30px -20px rgba(12,20,37,.55)}
+.flipcard .face>*{flex:0 0 auto;min-width:0}
+.flipcard .tiletop{min-width:0}
+.flipcard .tag{white-space:normal;overflow:visible;overflow-wrap:break-word}
+.flipcard .lvl{flex:0 0 auto}
 .flipcard .face:before{content:"";position:absolute;inset:0;z-index:-1;
  background:linear-gradient(165deg,rgba(255,255,255,.16),transparent 42%,rgba(0,0,0,.3))}
 .flipcard .face.back{transform:rotateY(180deg)}
@@ -1050,26 +1054,33 @@ body.night .flipcard .face{filter:saturate(.94) brightness(.94)}
 .flipcard .wm{font-size:72px;top:-12px}
 .flipcard .topicic{width:32px;height:32px}.flipcard .topicic svg{width:17px;height:17px}
 .flipcard .tag{font-size:10px;letter-spacing:.07em}
-.bank .tile.wordcard.flipcard h2{font-size:22px;margin-top:9px;line-height:1.12}
-.flipcard .def{font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.flipcard .ex{font-size:13px;line-height:1.42;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.flipcard .fliphint{align-self:flex-start;margin-top:8px;padding:3px 9px;border-radius:99px;font-size:10.5px;font-weight:900;
+.bank .tile.wordcard.flipcard h2{font-size:22px;margin-top:9px;line-height:1.24;padding-bottom:.07em;overflow-wrap:break-word}
+.bank .tile.wordcard.flipcard .def{font-size:12.5px;line-height:1.45;display:block;-webkit-line-clamp:unset;overflow:visible;overflow-wrap:break-word}
+.bank .tile.wordcard.flipcard .ex{font-size:13px;line-height:1.45;display:block;-webkit-line-clamp:unset;overflow:visible;overflow-wrap:break-word}
+.flipcard .fliphint{align-self:flex-start;margin-top:auto;padding:3px 9px;border-radius:99px;font-size:10.5px;font-weight:900;line-height:1.35;
  color:rgba(255,255,255,.92);background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28)}
-.flipcard .acts{padding-top:9px;margin-top:auto}
-.flipcard .acts .pill{height:34px;font-size:12px}
-.flipcard .backtop{display:flex;align-items:center;gap:8px;position:relative}
-.flipcard .backtop b{font-size:17px;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flipcard .front .fliphint{margin-top:auto}
+.flipcard .front .ex{margin-bottom:9px}
+.flipcard .acts{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-top:8px;margin-top:0}
+.flipcard .acts .pill{height:34px;font-size:12px;min-width:0;white-space:nowrap}
+.flipcard .backtop{display:flex;align-items:flex-start;gap:8px;position:relative}
+.flipcard .backtop b{font-size:17px;line-height:1.25;letter-spacing:-.01em;min-width:0;overflow:visible;overflow-wrap:break-word}
 .flipcard .backtop .lvl{margin-left:auto}
-.flipcard .bigar{font-size:16px;font-weight:900;line-height:1.5;margin-top:10px;padding:7px 12px;border-radius:16px;direction:rtl;text-align:right;width:auto}
-.flipcard .arhidden{display:none;margin-top:12px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.88);
- background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:9px 11px}
+.flipcard .bigar{font-size:16px;font-weight:900;line-height:1.55;margin-top:10px;padding:7px 12px;border-radius:16px;direction:rtl;text-align:right;width:auto;overflow-wrap:break-word}
+.flipcard .arhidden{display:none;margin-top:10px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.88);
+ background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:9px 11px;overflow-wrap:break-word}
 body:not(.showar) .flipcard .arhidden{display:block}
-.flipcard .back .def{margin-top:8px;-webkit-line-clamp:2}
-.flipcard .back .use{margin-top:8px;font-size:12px;line-height:1.5;padding:8px 10px}
-.flipcard .back .ex{margin-top:8px}
+.flipcard .back .def{margin-top:8px}
+.flipcard .back .use{margin-top:8px;font-size:12px;line-height:1.55;padding:8px 10px;overflow-wrap:break-word}
+.flipcard .back .ex{margin-top:8px;margin-bottom:9px}
 .flipcard .back .fliphint{margin-top:auto}
-@media(max-width:380px){.bank .tile.wordcard.flipcard{height:246px}.flipcard .face{padding:12px;border-radius:22px}
- .bank .tile.wordcard.flipcard h2{font-size:20px}.flipcard .bigar{font-size:17px}}
+@media(max-width:380px){.bank .tile.wordcard.flipcard{min-height:246px}.flipcard .face{padding:12px;border-radius:22px}
+ .bank .tile.wordcard.flipcard h2{font-size:20px}.flipcard .bigar{font-size:16px}
+ .flipcard .acts .pill{font-size:11px;gap:3px;padding:0 1px}
+ .flipcard .acts .pill .icn,.flipcard .acts .pill .icn svg{width:13px;height:13px}
+ .flipcard .tag{font-size:8px;letter-spacing:.02em;white-space:normal;overflow-wrap:normal;word-break:normal;line-height:1.3}
+ .flipcard .topicic{width:26px;height:26px}.flipcard .topicic svg{width:14px;height:14px}
+ .flipcard .tiletop{gap:5px}.flipcard .lvl{padding:2px 6px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.flipcard .flipinner{transition:none}}
 
 
@@ -2260,7 +2271,6 @@ function tileHTML(x){
     +'<section class="face back v-'+pack+'"><span class="wm" aria-hidden="true">'+esc(x.w.charAt(0).toUpperCase())+'</span>'
     +'<div class="backtop"><b>'+esc(x.w)+'</b>'+(x.lv?'<span class="lvl '+x.lv.toLowerCase()+'">'+x.lv+'</span>':'')+'</div>'
     +'<span class="ar bigar">'+esc(x.ar)+'</span><span class="arhidden">Arabic is hidden — turn on Show Arabic in filters.</span>'
-    +(x.def?'<p class="def">'+esc(x.def)+'</p>':'')
     +(x.use?'<div class="use"><b>يتقال فين؟</b> '+esc(x.use)+'</div>':'')
     +(x.ex?'<p class="ex">“'+esc(x.ex)+'”</p>':'')
     +'<span class="fliphint" aria-hidden="true">↻ Back</span></section>'
@@ -4000,7 +4010,7 @@ function saveCloudFields(){
 addEventListener('online',()=>{checkContent(false);syncNow(true)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkContent(false);syncNow(true)}});
 /* ---- update popup: new app version or new words, never mid-exercise ---- */
-const APP_VERSION='2026.12.31.4';
+const APP_VERSION='2026.12.31.5';
 let pendingUpdate=null,updateTimer=null,swReg=null;
 function updateBusy(){
   if(document.querySelector('dialog[open]:not(#updateDlg)'))return true;

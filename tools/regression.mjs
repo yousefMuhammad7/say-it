@@ -23,7 +23,9 @@ const page=await browser.newPage({viewport:{width:412,height:915}});
 const errors=[];page.on('pageerror',e=>errors.push(String(e)));
 const assert=(c,m)=>{if(!c)throw new Error('ASSERT: '+m)};
 const ev=(f,a)=>page.evaluate(f,a);
-await page.goto(url);await page.waitForTimeout(700);
+const dismiss=async()=>{await page.waitForTimeout(400);
+  await ev(()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close()))};
+await page.goto(url);await page.waitForTimeout(700);await dismiss();
 const out={};
 // 1) bank counts
 out.counts=await ev(()=>qCounts());
@@ -57,11 +59,11 @@ out.review=await ev(()=>{
 assert(!out.review.sameShapeWrong,'wrong question never repeats same shape');
 assert(!out.review.correctTooSoon,'correct word waits for spaced review');
 // fresh state for persistence
-await ev(()=>{localStorage.clear()});await page.reload();await page.waitForTimeout(700);
+await ev(()=>{localStorage.clear()});await page.reload();await page.waitForTimeout(700);await dismiss();
 // 4) Finish it: solve -> refresh -> still solved
 const fin=await ev(()=>{const q=dailyFinishQ();return{id:q.id,answer:q.answer}});
 await page.locator('#guessOpts button',{hasText:fin.answer}).first().click();
-await page.waitForTimeout(200);await page.reload();await page.waitForTimeout(700);
+await page.waitForTimeout(200);await page.reload();await page.waitForTimeout(700);await dismiss();
 out.finish=await ev(()=>({solved:S.daily[today].finishIt.solved,
   tag:document.getElementById('guessTag').textContent}));
 assert(out.finish.solved,'finish stays solved after refresh');
@@ -104,7 +106,7 @@ out.surfaces=await ev(()=>{
     check:qSurface('check').ids.length,story:qSurface('story1').ids.length,
     read:qSurface('read0').ids.length}});
 assert(Object.values(out.surfaces).join()=== '5,10,10,3,3','surface sizes');
-await page.reload();await page.waitForTimeout(700);
+await page.reload();await page.waitForTimeout(700);await dismiss();
 out.surfacesAfterReload=await ev(()=>({challenge:qSurface('challenge').ids.length,
   station:qSurface('station1').ids.length,check:qSurface('check').ids.length}));
 assert(out.surfacesAfterReload.challenge===5,'surfaces persist');
@@ -119,7 +121,7 @@ out.other=await ev(()=>{
   return{trap,grammar:S.path[1].grammar,storyWrite:!!S.storyWrite[1],
     say:!!S.path[1].sayText,shadow:!!S.shadowItem};
 });
-await page.reload();await page.waitForTimeout(700);
+await page.reload();await page.waitForTimeout(700);await dismiss();
 out.otherAfterReload=await ev(()=>{openStation(1);return{trap:S.trapIdx,grammar:S.path[1].grammar,
   storyWrite:document.getElementById('storyWrite').value,say:S.path[1].sayText,
   shadow:!!S.shadowItem,arabic:S.ar}});
