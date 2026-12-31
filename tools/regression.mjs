@@ -206,6 +206,45 @@ out.homeAfterReload=await ev(()=>({solved:S.daily[today].finishIt.solved,
   hint:S.daily[today].finishIt.hint,score:document.getElementById('guessScore').textContent}));
 assert(out.homeAfterReload.solved&&out.homeAfterReload.hint,'home finish state survives refresh');
 
+// concept: home hub, Talk accordion, reading choices/article/long read persist
+out.concept=await ev(()=>({
+ home:!!document.getElementById('cxHome'),
+ chips:document.querySelectorAll('#cxWordChips button').length,
+ article:document.querySelector('.articleRow h3').textContent,
+ reads:CXREADS.length,
+ types:[...new Set(CXREADS.map(r=>r.type))].sort().join(','),
+ longWords:CXREADS.find(r=>r.id==='walking').sections.reduce((n,x)=>n+x[1].split(/\s+/).length,0)}));
+assert(out.concept.home&&out.concept.chips===6,'home hub with 6 fresh words');
+assert(out.concept.reads===13&&out.concept.types==='article,news,story','reading choices 13');
+assert(out.concept.longWords>1000,'long read over 1000 words '+out.concept.longWords);
+await ev(()=>{go('talk')});await page.waitForTimeout(300);
+out.talk=await ev(()=>({headers:document.querySelectorAll('#page-talk .secin').length,
+ open:[...document.querySelectorAll('#page-talk .secin.open')].map(e=>e.id)}));
+assert(out.talk.headers===6&&out.talk.open.length===1,'talk one section open');
+await ev(()=>{document.getElementById('secShadow').click()});await page.waitForTimeout(300);
+out.talk2=await ev(()=>[...document.querySelectorAll('#page-talk .secin.open')].map(e=>e.id));
+assert(out.talk2.join()==='secShadow','talk accordion switches section');
+await ev(()=>{cxOpenReads('news');cxToggleFilters();cxSetFilter('topic','Tech')});await page.waitForTimeout(250);
+out.readFilter=await ev(()=>({cards:document.querySelectorAll('.readCard').length,
+ count:document.getElementById('readsCount').textContent}));
+assert(out.readFilter.cards===1,'news Tech filter gives 1 read');
+await ev(()=>{cxOpenRead('sleep','cxreads')});await page.waitForTimeout(300);
+await ev(()=>{const b=document.querySelector('#artWordsList .wrow .wacts button:last-child');b.click();
+ cxQAns(document.querySelectorAll('#artQopts button')[cxCur.quiz[0].a],cxCur.quiz[0].a)});
+await page.waitForTimeout(250);
+out.articleState=await ev(()=>({saved:S.cxReads.sleep.saved,mine:!!S.mine.recall}));
+assert(out.articleState.saved.includes('recall')&&out.articleState.mine,'article word saved to Mine');
+await ev(()=>{cxOpenRead('walking','today');cxLongDonePart(0);cxLongDonePart(1)});
+await page.waitForTimeout(400);await page.reload();await page.waitForTimeout(700);await dismiss();
+await ev(()=>{cxOpenRead('walking','today')});await page.waitForTimeout(300);
+out.longResume=await ev(()=>({parts:document.querySelectorAll('.longPart').length,
+ resume:document.getElementById('resumeBar').textContent,
+ done:S.cxReads.walking.doneParts,part:S.cxReads.walking.part}));
+assert(out.longResume.parts===6&&out.longResume.done.length===2&&out.longResume.part===2
+ &&out.longResume.resume.includes('Part 3'),'long read place survives refresh');
+await ev(()=>{go('today')});await page.waitForTimeout(250);
+
+
 out.errors=errors;assert(!errors.length,'no page errors: '+errors.join('; '));
 console.log(JSON.stringify(out,null,2));
 await browser.close();server.close();

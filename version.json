@@ -1,10 +1,10 @@
 {
-  "version": "2026.12.31.12",
+  "version": "2026.12.31.13",
   "notes": [
-    "Settings organised: six colour sections with a live summary each, tap to open one at a time; less text, small icon buttons, quick jump chips.",
-    "Finish it fixed: answer centred in its box, all options centred, no clipped text, and no voice unless you tap Listen.",
-    "Tomorrow card fixed: the plus icon shows properly instead of raw code.",
-    "Mine label is white and clear on the blue button; coloured-button contrast checked app-wide.",
-    "Shadowing buttons are equal small rows with full text, no clipping or overlap."
+    "Home is now a hub: word, quick question, Talk, shadowing, tonight review, article of the day, long read, challenge, Fix it, 6 new words and your nearest goal — each a different shape, one tap each.",
+    "Talk is specialised: six colour sections, one open at a time, no long scroll.",
+    "Reading choices: article, news or story, each with its own branches, plus topic, level and reading-time filters.",
+    "Article page developed: goal, 4 steps, sections with Key line, shadow line, words with Mine, quick check and your progress.",
+    "Long read over 1,000 words in 6 small parts with contents, progress, time left, and your place saved to continue later."
   ]
 }

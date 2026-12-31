@@ -1948,6 +1948,642 @@ body.night .seticon{background:color-mix(in srgb,var(--sc,#2563eb) 24%,#0d1628)}
 #shadowTile .acts .pill .icn{flex:0 0 auto}
 #shadowTile .scorechip{grid-column:1/-1;height:34px}
 @media(max-width:380px){#shadowTile .acts{gap:6px}#shadowTile .acts .pill{font-size:11.5px;padding:0 4px}}
+.mosaic{display:grid;grid-template-columns:1.02fr .98fr;gap:10px;margin-top:16px;align-items:stretch}
+.talkTall{border:0;border-radius:28px 28px 28px 8px;padding:15px;text-align:left;color:#fff;cursor:pointer;
+ background:linear-gradient(160deg,#2f63f2,#1d43b8);display:flex;flex-direction:column;min-height:224px}
+.talkTall .mic{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:23px}
+.talkTall .tag{color:#c9d9ff;margin-top:12px}.talkTall .val{font-size:42px;font-weight:900;letter-spacing:-.04em;line-height:1;margin-top:4px}
+.talkTall .val small{font-size:14px;color:#c9d9ff}.talkTall p{font-size:12px;color:#dbe7ff;font-weight:700;margin-top:5px;line-height:1.4}
+.talkTall .go{margin-top:auto;align-self:flex-start;background:#fff;color:#1d43b8;border-radius:99px;padding:8px 14px;font-size:12.5px;font-weight:900}
+.stack{display:grid;grid-template-rows:1fr auto;gap:10px;min-width:0}
+.shadowBox{--c:#7c4dff;border:1px solid color-mix(in srgb,var(--c) 32%,var(--line));border-radius:8px 24px 24px 24px;
+ background:color-mix(in srgb,var(--c) 7%,#fff);padding:12px;text-align:left;color:var(--ink);cursor:pointer;width:100%}
+body.night .shadowBox{background:color-mix(in srgb,var(--c) 15%,#0d1628)}
+.shadowBox .tag{color:var(--c)}.shadowBox p{font-size:12.5px;font-weight:800;line-height:1.4;margin-top:6px}
+.shadowBox .act{font-size:12px;font-weight:900;color:var(--c)}
+.wave{display:flex;gap:3px;align-items:center;height:26px;margin:7px 0 5px}
+.wave i{width:4px;border-radius:99px;background:var(--c);opacity:.85}
+.reviewRow{display:flex;align-items:center;gap:11px;width:100%;border:1px solid var(--line);border-radius:99px;
+ padding:8px 14px 8px 8px;background:#fff;color:var(--ink);text-align:left;cursor:pointer}
+.ring{width:48px;height:48px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+ background:conic-gradient(var(--green) 0 72%,var(--line) 72% 100%)}
+.ring span{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:13px;font-weight:900}
+.reviewRow b{display:block;font-size:13.5px}.reviewRow small{white-space:nowrap}.reviewRow small{display:block;color:var(--mut);font-size:11.5px;font-weight:750;margin-top:2px}
+.reviewRow .chev2{margin-left:auto;color:var(--green);font-size:19px;font-weight:900}
+.articleRow{width:100%;text-align:left;background:none;border:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);
+ padding:13px 2px 12px;margin-top:18px;cursor:pointer;color:var(--ink)}
+.articleRow .tag{color:#0b7c86}body.night .articleRow .tag{color:#5fd3de}
+.articleRow h3{font-family:Georgia,'Times New Roman',serif;font-size:23px;line-height:1.16;letter-spacing:-.01em;margin:6px 0 5px}
+.articleRow p{font-size:12.5px;color:var(--mut);font-weight:650;line-height:1.45}
+.articleRow .meta2{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:11.5px;font-weight:900;color:var(--mut)}
+.articleRow .meta2 b{color:#0b7c86}body.night .articleRow .meta2 b{color:#5fd3de}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.challenge{border:1.5px dashed #e8a13a;border-radius:24px;background:color-mix(in srgb,#f0a832 8%,#fff);
+ padding:13px;text-align:left;color:var(--ink);cursor:pointer;min-height:116px;display:flex;flex-direction:column}
+body.night .challenge{background:color-mix(in srgb,#f0a832 14%,#0d1628)}
+.challenge .tag{color:#b97a12}body.night .challenge .tag{color:#f2bd5c}
+.stars{font-size:19px;letter-spacing:3px;color:#f0a832;margin:9px 0 4px;line-height:1}
+.challenge p,.fixBox p{font-size:11.5px;color:var(--mut);font-weight:700;line-height:1.4}
+.challenge .act,.fixBox .act{margin-top:auto;padding-top:8px;font-size:12px;font-weight:900}
+.challenge .act{color:#b97a12}body.night .challenge .act{color:#f2bd5c}
+.fixBox{border:1px solid var(--line);border-radius:8px;background:#fff;padding:13px;text-align:left;color:var(--ink);
+ cursor:pointer;min-height:116px;display:flex;flex-direction:column;box-shadow:4px 4px 0 color-mix(in srgb,#e5488d 22%,transparent)}
+.fixBox .tag{color:#e5488d}.fixBox .val{font-size:26px;font-weight:900;letter-spacing:-.03em;margin:7px 0 2px;line-height:1}
+.fixBox .val small{font-size:12px;color:var(--mut)}.fixBox .act{color:#e5488d}
+.wordsStrip{margin-top:16px}
+.wordsStrip .whead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wordsStrip .tag{color:var(--coral)}
+.wordsStrip .whead button{border:0;background:none;color:var(--coral);font-size:12.5px;font-weight:900;cursor:pointer;padding:4px 0}
+.wordChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.wordChips span{height:34px;display:inline-flex;align-items:center;padding:0 13px;border-radius:99px;border:1px solid var(--line);
+ background:#fff;font-size:13px;font-weight:850}
+.wordChips span:first-child{background:#101c36;color:#fff;border-color:#101c36}
+body.night .wordChips span:first-child{background:#e6edff;color:#101c36;border-color:#e6edff}
+.goalStrip{margin-top:16px;width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:16px;padding:13px 14px;
+ background:color-mix(in srgb,#f0a832 12%,#fff);color:var(--ink);text-align:left;cursor:pointer}
+body.night .goalStrip{background:color-mix(in srgb,#f0a832 16%,#0d1628)}
+.goalStrip .cup{font-size:24px;flex:0 0 auto}.goalStrip b{display:block;font-size:13.5px}
+.goalStrip small{display:block;color:var(--mut);font-size:11.5px;font-weight:750;margin-top:2px}
+.dots{display:flex;gap:4px;margin-top:8px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:#f0a832}.goalStrip .chev2{margin-left:auto;color:#b97a12;font-size:19px;font-weight:900}
+@media(max-width:380px){.talkTall{min-height:212px;padding:13px}.talkTall .val{font-size:37px}.articleRow h3{font-size:21px}.stars{letter-spacing:2px}}
+.sec{--c:var(--blue);border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));border-radius:20px;
+ background:color-mix(in srgb,var(--c) 5%,#fff);margin-bottom:9px;overflow:hidden}
+body.night .sec{background:color-mix(in srgb,var(--c) 13%,#0d1628)}
+.shead{width:100%;min-height:57px;border:0;background:none;color:var(--ink);display:flex;align-items:center;gap:11px;padding:10px 13px;text-align:left;cursor:pointer}
+.sic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:17px;flex:0 0 auto;
+ background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c)}
+body.night .sic{background:color-mix(in srgb,var(--c) 26%,#0d1628)}
+.shead .st{flex:1;min-width:0}.shead b{font-size:14.5px;display:block}
+.shead span.sum{display:block;font-size:11.5px;color:var(--mut);font-weight:750;margin-top:2px}
+.chev{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;color:var(--c);
+ background:color-mix(in srgb,var(--c) 12%,transparent);transition:transform .28s;flex:0 0 auto}
+.sec.open .chev{transform:rotate(180deg)}
+.sbody{display:none;padding:0 13px 12px}.sec.open .sbody{display:block;animation:in .28s ease}
+.sbody p{font-size:12.5px;color:var(--mut);line-height:1.5;font-weight:650}
+.topics{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.topics button{height:32px;padding:0 11px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:850;font-size:12px;cursor:pointer}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(398px,calc(100% - 24px));
+ display:flex;gap:9px;z-index:5}
+.mainpill{flex:1;display:flex;background:color-mix(in srgb,#fff 92%,transparent);backdrop-filter:blur(14px);
+ border:1px solid var(--line);border-radius:99px;padding:5px;box-shadow:0 14px 34px -16px rgba(12,20,37,.4)}
+.mainpill button{flex:1;white-space:nowrap;height:48px;border:0;border-radius:99px;background:none;color:var(--mut);font-weight:900;font-size:12px;cursor:pointer}
+.mainpill button.on{background:#e6edff;color:var(--blue)}
+body.night .mainpill button.on{background:#1d2f57;color:#9db8ff}
+.addpill{width:58px;height:58px;border-radius:50%;border:0;background:var(--coral);color:#fff;font-size:26px;cursor:pointer;
+ box-shadow:0 14px 30px -12px rgba(255,90,60,.7)}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:88px;background:#101c36;color:#fff;
+ padding:10px 16px;border-radius:99px;font-size:12.5px;font-weight:850;opacity:0;pointer-events:none;transition:.3s;z-index:9;max-width:92%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.art h1{font-size:25px;line-height:1.2}
+.art .meta{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.art .meta span{height:28px;display:inline-flex;align-items:center;padding:0 10px;border-radius:99px;
+ background:color-mix(in srgb,#0e9aa7 12%,#fff);color:#0b7c86;font-size:11.5px;font-weight:900}
+body.night .art .meta span{color:#5fd3de}
+.art p.body{font-size:15px;line-height:1.75;color:var(--ink);font-weight:550;margin-bottom:13px}
+.art p.body b{color:#0b7c86}body.night .art p.body b{color:#5fd3de}
+.art .words{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}
+.art .words button{height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--line);
+ background:#fff;color:var(--ink);font-weight:900;font-size:12.5px;cursor:pointer}
+.back{height:36px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:#fff;
+ color:var(--ink);font-weight:900;font-size:12.5px;cursor:pointer}
+@media(max-width:380px){.mainpill button{font-size:11px}h1{font-size:24px}.hero h2{font-size:35px}.tile{padding:11px}}
+
+/* ===== Home full tuning ===== */
+header{gap:10px}.logo{width:40px;height:40px;border-radius:12px}
+.logo svg,.hbtn svg,.loop svg,.mic svg,.pill svg,.mainpill svg{display:block}
+.hbtn{display:grid;place-items:center;padding:0}
+.hbtn+.hbtn{margin-left:8px}
+h1{font-size:26px;margin:14px 0 2px}.sub{margin-bottom:10px}
+.loop{padding:0 4px 11px}
+.loop:before{left:11%;right:11%;top:16px;border:0;height:2px;border-radius:2px;
+ background:linear-gradient(90deg,var(--green) 0 33%,var(--line) 33% 100%)}
+.loop>div{width:64px}
+.loop i{width:33px;height:33px;margin:0 auto}
+.loop .done{color:var(--green)}.loop .now{color:var(--coral)}
+.loop .rev{color:#7c4dff}.loop .tom{color:var(--mut)}
+.loop .rev i{border-color:#cdbcf7;color:#7c4dff;background:#f3efff}
+.loop .tom i{border-style:dashed;color:var(--mut)}
+body.night .loop .rev i{background:#211842;border-color:#4a357e;color:#b79cff}
+.loop small{font-weight:850}
+.hero{padding:15px 16px 14px;border-radius:22px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-34px;top:-44px;width:128px;height:128px;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,90,60,.28),transparent 68%);pointer-events:none}
+.hero .tag{position:relative;z-index:1}
+.hero h2{font-size:37px;margin:4px 0 3px;position:relative;z-index:1}
+.hero .phon{display:inline-flex;vertical-align:middle;margin-left:9px;padding:3px 9px;border-radius:99px;
+ background:#22304f;color:#bcd0ff;font-size:11.5px;font-weight:850;letter-spacing:0}
+.hero p{position:relative;z-index:1}
+.acts{margin-top:12px;position:relative;z-index:1}
+.pill{height:36px;padding:0 12px;white-space:nowrap}
+.pill:active,.tile:active,.talkTall:active,.shadowBox:active,.reviewRow:active,.articleRow:active,
+.challenge:active,.fixBox:active,.goalStrip:active{transform:scale(.985)}
+.band{margin-top:12px;padding:12px 12px 11px 14px;border-left:4px solid var(--coral);
+ border-radius:6px 18px 18px 6px;background:color-mix(in srgb,var(--coral) 5%,#fff)}
+body.night .band{background:color-mix(in srgb,var(--coral) 10%,#0d1628)}
+.band h3{font-size:17px;margin-top:4px}
+.band .opts{margin-top:9px}.opts button{height:36px}
+.qrow{display:flex;align-items:center;gap:8px;margin-top:8px;min-height:28px}
+#qmsg{margin-top:0;flex:1}
+.qhint{height:28px;padding:0 11px;border-radius:99px;border:1px solid color-mix(in srgb,var(--coral) 38%,var(--line));
+ background:#fff;color:var(--coral);font-size:11.5px;font-weight:900;cursor:pointer;flex:0 0 auto}
+.mosaic{margin-top:12px;gap:10px}
+.talkTall{min-height:198px;padding:14px}
+.talkTall .mic{width:46px;height:46px}
+.talkTall .tag{margin-top:10px}.talkTall .val{font-size:38px}
+.stack{gap:10px}
+.shadowBox{padding:12px;display:flex;flex-direction:column}
+.shadowBox .act{margin-top:auto;padding-top:7px}
+.reviewRow{padding:7px 13px 7px 7px}
+.ring{width:45px;height:45px}.ring span{width:35px;height:35px}
+/* Article of the day — same family as the mosaic/duo tiles, not a separate editorial block */
+.articleRow{--c:#0e9aa7;display:grid;grid-template-columns:40px 1fr;gap:11px;align-items:start;
+ margin-top:12px;padding:13px 14px;border:1px solid color-mix(in srgb,var(--c) 32%,var(--line));
+ border-radius:24px 24px 24px 8px;background:color-mix(in srgb,var(--c) 7%,#fff)}
+body.night .articleRow{background:color-mix(in srgb,var(--c) 15%,#0d1628)}
+.articleRow .aic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;
+ background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c)}
+body.night .articleRow .aic{background:color-mix(in srgb,var(--c) 28%,#0d1628)}
+.articleRow .aic svg{display:block}
+.articleRow .abody{min-width:0}
+.articleRow .tag{color:var(--c)}
+body.night .articleRow .tag{color:#5fd3de}
+.articleRow h3{font-family:inherit;font-size:17.5px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:4px 0 3px}
+.articleRow p{font-size:12px}
+.articleRow .meta2{margin-top:10px;gap:8px}
+.articleRow .ameta{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.articleRow .ameta span{height:26px;display:inline-flex;align-items:center;padding:0 9px;border-radius:99px;
+ background:color-mix(in srgb,var(--c) 12%,#fff);color:#0b7c86;font-size:11px;font-weight:900}
+body.night .articleRow .ameta span{background:color-mix(in srgb,var(--c) 20%,#0d1628);color:#5fd3de}
+.articleRow .meta2 b.aread{height:32px;display:inline-flex;align-items:center;gap:4px;padding:0 14px;border-radius:99px;
+ background:var(--c);color:#fff;font-size:12.5px;font-weight:900;flex:0 0 auto}
+body.night .articleRow .meta2 b.aread{color:#fff}
+.duo{margin-top:12px;gap:10px}
+.challenge,.fixBox{min-height:108px;padding:12px}
+.stars{margin:8px 0 4px}
+.wordsStrip{margin-top:14px}
+.wordChips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.wordChips span{justify-content:center;padding:0 6px;white-space:nowrap}
+.goalStrip{margin-top:12px;padding:12px 14px}
+.goalStrip .cup{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;
+ background:color-mix(in srgb,#f0a832 20%,#fff);color:#b97a12}
+body.night .goalStrip .cup{background:color-mix(in srgb,#f0a832 24%,#0d1628);color:#f2bd5c}
+nav{bottom:12px}
+.mainpill button{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+@media(max-width:380px){
+ body{padding:11px 14px 96px}h1{font-size:24px}
+ .loop>div{width:58px}.hero{padding:14px}.hero h2{font-size:34px}
+ .pill{padding:0 10px;font-size:12px}
+ .talkTall{min-height:190px;padding:13px}.talkTall .val{font-size:34px}
+ .articleRow{grid-template-columns:36px 1fr;gap:10px;padding:12px}
+ .articleRow .aic{width:36px;height:36px;border-radius:11px}
+ .articleRow h3{font-size:16.5px}.challenge,.fixBox{min-height:104px;padding:11px}
+ .wordChips span{font-size:12.5px}
+}
+/* New words — one integrated surface, same family as article/duo */
+.wordsStrip{--c:var(--coral);margin-top:12px;padding:12px 13px 13px;
+ border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));border-radius:24px 24px 8px 24px;
+ background:color-mix(in srgb,var(--c) 5%,#fff)}
+body.night .wordsStrip{background:color-mix(in srgb,var(--c) 11%,#0d1628)}
+.wordsStrip .whead{gap:10px}
+.wordsStrip .wic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+ background:color-mix(in srgb,var(--c) 15%,#fff);color:var(--c);font-size:14px;font-weight:900;letter-spacing:-.02em}
+body.night .wordsStrip .wic{background:color-mix(in srgb,var(--c) 26%,#0d1628)}
+.wordsStrip .wtitle{flex:1;min-width:0}
+.wordsStrip .wtitle small{display:block;color:var(--mut);font-size:11px;font-weight:750;margin-top:2px;white-space:nowrap}
+.wordsStrip .whead button.wsee{height:32px;padding:0 13px;border-radius:99px;background:var(--c);color:#fff;
+ font-size:12.5px;font-weight:900;flex:0 0 auto}
+.wordsStrip .whead button.wsee:active{transform:scale(.97)}
+.wordChips{grid-template-columns:repeat(3,1fr);gap:6px;margin-top:11px}
+.wordChips button{height:50px;border-radius:15px;border:1px solid var(--line);background:#fff;
+ color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 4px}
+.wordChips button:active{transform:scale(.97)}
+.wordChips button b{font-size:13.5px;font-weight:900;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.wordChips button b i{width:6px;height:6px;border-radius:50%;background:var(--d,var(--coral));flex:0 0 auto}
+.wordChips button small{font-size:10.5px;color:var(--mut);font-weight:750;white-space:nowrap}
+@media(max-width:380px){
+ .wordsStrip{padding:11px 12px 12px}
+ .wordsStrip .wic{width:34px;height:34px;border-radius:11px}
+ .wordChips button{height:48px;border-radius:14px}
+ .wordChips button b{font-size:12.5px}
+}
+/* Article page — organised, same Say It family */
+.art{--c:#0e9aa7}
+.artTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.artTop .back{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 14px}
+.artListen{height:36px;padding:0 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));
+ background:color-mix(in srgb,var(--c) 10%,#fff);color:#0b7c86;font-weight:900;font-size:12.5px;cursor:pointer;
+ display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+body.night .artListen{color:#5fd3de}
+.artListen:active,.artActs button:active{transform:scale(.97)}
+.artHero{margin-top:12px;padding:15px 16px 14px;border:1px solid color-mix(in srgb,var(--c) 32%,var(--line));
+ border-radius:24px 24px 24px 8px;background:color-mix(in srgb,var(--c) 7%,#fff);position:relative;overflow:hidden}
+body.night .artHero{background:color-mix(in srgb,var(--c) 15%,#0d1628)}
+.artHero:after{content:"";position:absolute;right:-36px;top:-48px;width:132px;height:132px;border-radius:50%;
+ background:radial-gradient(circle,color-mix(in srgb,var(--c) 26%,transparent),transparent 68%);pointer-events:none}
+.artHero .aic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;position:relative;z-index:1;
+ background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c)}
+body.night .artHero .aic{background:color-mix(in srgb,var(--c) 28%,#0d1628)}
+.artHero .tag{color:var(--c);display:block;margin-top:11px;position:relative;z-index:1}
+body.night .artHero .tag{color:#5fd3de}
+.artHero h1{font-size:24px;line-height:1.18;margin:5px 0 4px;position:relative;z-index:1}
+.artHero .lede{font-size:12.5px;color:var(--mut);font-weight:700;line-height:1.5;position:relative;z-index:1}
+.art .meta{margin:11px 0 0;position:relative;z-index:1}
+.art .meta span{height:26px;padding:0 10px;font-size:11px}
+.readBar{height:5px;border-radius:99px;background:color-mix(in srgb,var(--c) 18%,var(--line));margin-top:12px;overflow:hidden;position:relative;z-index:1}
+.readBar i{display:block;height:100%;width:0;border-radius:99px;background:var(--c);transition:width .15s linear}
+.artSec{margin-top:16px}
+.artSec .slabel{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.artSec .slabel i{width:22px;height:22px;border-radius:8px;display:grid;place-items:center;font-style:normal;
+ background:color-mix(in srgb,var(--c) 15%,#fff);color:#0b7c86;font-size:11.5px;font-weight:900;flex:0 0 auto}
+body.night .artSec .slabel i{background:color-mix(in srgb,var(--c) 26%,#0d1628);color:#5fd3de}
+.artSec .slabel .tag{color:#0b7c86}body.night .artSec .slabel .tag{color:#5fd3de}
+.art p.body{font-size:15px;line-height:1.72;margin-bottom:0}
+.kw{border:0;background:none;padding:0;font:inherit;font-weight:900;color:#0b7c86;cursor:pointer;
+ border-bottom:2px dotted color-mix(in srgb,var(--c) 55%,transparent)}
+body.night .kw{color:#5fd3de}
+.tonightStrip{margin-top:14px;display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:18px;
+ border:1px solid color-mix(in srgb,#7c4dff 30%,var(--line));background:color-mix(in srgb,#7c4dff 7%,#fff)}
+body.night .tonightStrip{background:color-mix(in srgb,#7c4dff 15%,#0d1628)}
+.tonightStrip .tic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+ background:color-mix(in srgb,#7c4dff 16%,#fff);color:#7c4dff}
+body.night .tonightStrip .tic{background:color-mix(in srgb,#7c4dff 28%,#0d1628);color:#b79cff}
+.tonightStrip b{display:block;font-size:13.5px}.tonightStrip small{display:block;color:var(--mut);font-size:11.5px;font-weight:750;margin-top:2px;line-height:1.4}
+.artWords{display:grid;gap:7px}
+.artWords .wrow{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 9px 8px 13px;border-radius:16px;
+ border:1px solid var(--line);background:#fff}
+.artWords .wrow .wt{flex:1;min-width:0}
+.artWords .wrow b{display:block;font-size:14.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.artWords .wrow small{display:block;color:var(--mut);font-size:11.5px;font-weight:750;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.artWords .wmine{height:32px;padding:0 12px;border-radius:99px;border:0;background:var(--blue);color:#fff;
+ font-weight:900;font-size:12px;cursor:pointer;flex:0 0 auto;white-space:nowrap}
+.artWords .wmine.on{background:var(--green)}
+.artQ{margin-top:16px;padding:13px 14px 12px;border-radius:20px;border:1px solid color-mix(in srgb,var(--coral) 32%,var(--line));
+ background:color-mix(in srgb,var(--coral) 5%,#fff)}
+body.night .artQ{background:color-mix(in srgb,var(--coral) 11%,#0d1628)}
+.artQ .qhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.artQ .tag{color:var(--coral)}
+.artQ .qprog{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:var(--mut)}
+.artQ .qprog i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.artQ .qprog i.on{background:var(--coral)}.artQ .qprog i.done{background:var(--green)}
+.artQ h3{font-size:16.5px;letter-spacing:-.02em;line-height:1.35;margin-top:8px;min-height:44px}
+.artQ .qopts{display:grid;gap:6px;margin-top:9px}
+.artQ .qopts button{min-height:40px;border-radius:13px;border:1px solid color-mix(in srgb,var(--coral) 32%,var(--line));
+ background:#fff;color:var(--ink);font-weight:850;font-size:13px;cursor:pointer;padding:7px 12px;text-align:left;
+ display:flex;align-items:center}
+.artQ .qopts button.right{background:var(--green);border-color:var(--green);color:#fff}
+.artQ .qopts button.wrong{background:#e5484d;border-color:#e5484d;color:#fff}
+.artQ .qfoot{display:flex;align-items:center;gap:8px;margin-top:10px;min-height:32px}
+#artQmsg{flex:1;font-size:12px;color:var(--mut);font-weight:800;line-height:1.4}
+#artQnext{height:32px;padding:0 14px;border-radius:99px;border:0;background:var(--coral);color:#fff;
+ font-weight:900;font-size:12.5px;cursor:pointer;flex:0 0 auto;visibility:hidden}
+.artActs{display:flex;gap:7px;margin-top:14px}
+.artActs button{height:38px;border-radius:99px;font-weight:900;font-size:12.5px;cursor:pointer;white-space:nowrap;
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px}
+.artActs .doneBtn{flex:1;border:0;background:var(--c);color:#fff}
+.artActs .backBtn{border:1px solid var(--line);background:#fff;color:var(--ink)}
+@media(max-width:380px){.artHero{padding:13px 14px 12px}.artHero h1{font-size:22px}
+ .art p.body{font-size:14.5px}.artQ h3{font-size:15.5px;min-height:42px}}
+.art .meta span{background:color-mix(in srgb,var(--c) 12%,#fff);color:color-mix(in srgb,var(--c) 78%,var(--ink))}
+body.night .art .meta span{background:color-mix(in srgb,var(--c) 22%,#0d1628);color:color-mix(in srgb,var(--c) 55%,#fff)}
+.artListen{color:color-mix(in srgb,var(--c) 78%,var(--ink))}
+body.night .artListen{color:color-mix(in srgb,var(--c) 55%,#fff)}
+.artHero .tag{color:var(--c)}body.night .artHero .tag{color:color-mix(in srgb,var(--c) 55%,#fff)}
+.artSec .slabel i{background:color-mix(in srgb,var(--c) 15%,#fff);color:color-mix(in srgb,var(--c) 78%,var(--ink))}
+body.night .artSec .slabel i{background:color-mix(in srgb,var(--c) 26%,#0d1628);color:color-mix(in srgb,var(--c) 55%,#fff)}
+.artSec .slabel .tag{color:color-mix(in srgb,var(--c) 78%,var(--ink))}
+body.night .artSec .slabel .tag{color:color-mix(in srgb,var(--c) 55%,#fff)}
+.kw{color:color-mix(in srgb,var(--c) 78%,var(--ink))}
+body.night .kw{color:color-mix(in srgb,var(--c) 55%,#fff)}
+/* Reading choices — article / news / story, with branches inside */
+.readChoices{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:7px;margin-top:8px}
+.readChoices button{--c:#0e9aa7;height:38px;border-radius:99px;cursor:pointer;white-space:nowrap;
+ border:1px solid color-mix(in srgb,var(--c) 38%,var(--line));
+ background:color-mix(in srgb,var(--c) 8%,#fff);color:var(--ink);
+ font-weight:900;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 8px}
+body.night .readChoices button{background:color-mix(in srgb,var(--c) 16%,#0d1628)}
+.readChoices button:active{transform:scale(.97)}
+.readChoices button i{font-style:normal;color:var(--c);display:grid;place-items:center}
+.readChoices .rcNews{--c:#2456e6}.readChoices .rcStory{--c:#7c4dff}
+.art .readChoices{margin-top:14px}
+.readsTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.readsTop .back{display:inline-flex;align-items:center;gap:5px}
+.readsCount{font-size:11.5px;font-weight:900;color:var(--mut);white-space:nowrap}
+.typeTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.typeTabs button{--c:#0e9aa7;border:1px solid color-mix(in srgb,var(--c) 34%,var(--line));cursor:pointer;
+ border-radius:20px 20px 20px 8px;padding:11px 8px 10px;text-align:center;color:var(--ink);
+ background:color-mix(in srgb,var(--c) 6%,#fff);display:flex;flex-direction:column;align-items:center;gap:3px}
+body.night .typeTabs button{background:color-mix(in srgb,var(--c) 14%,#0d1628)}
+.typeTabs button:active{transform:scale(.97)}
+.typeTabs button .tic2{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+ background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c)}
+body.night .typeTabs button .tic2{background:color-mix(in srgb,var(--c) 28%,#0d1628)}
+.typeTabs button b{font-size:14px;letter-spacing:-.01em}
+.typeTabs button small{font-size:10.5px;color:var(--mut);font-weight:800;white-space:nowrap}
+.typeTabs button.on{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 12px 24px -14px var(--c)}
+.typeTabs button.on .tic2{background:rgba(255,255,255,.2);color:#fff}
+.typeTabs button.on small{color:rgba(255,255,255,.85)}
+.typeTabs .ttNews{--c:#2456e6;border-radius:20px}.typeTabs .ttStory{--c:#7c4dff;border-radius:20px 20px 8px 20px}
+.fblock{margin-top:14px}
+.fblock .flabel{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.fblock .flabel i{width:8px;height:8px;border-radius:50%;background:var(--fc,#0e9aa7);flex:0 0 auto}
+.fblock .flabel .tag{color:var(--mut)}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fchips button{height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:#fff;
+ color:var(--ink);font-weight:850;font-size:12px;cursor:pointer;white-space:nowrap}
+.fchips button:active{transform:scale(.97)}
+.fchips button.on{background:#101c36;border-color:#101c36;color:#fff}
+body.night .fchips button.on{background:#e6edff;border-color:#e6edff;color:#101c36}
+.fchips.spec button.on{background:var(--fc,#0e9aa7);border-color:var(--fc,#0e9aa7);color:#fff}
+body.night .fchips.spec button.on{background:var(--fc,#0e9aa7);border-color:var(--fc,#0e9aa7);color:#fff}
+.fduo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.readsHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 9px}
+.readsHead b{font-size:15px;letter-spacing:-.01em}
+.readsHead button{border:0;background:none;color:var(--coral);font-size:12px;font-weight:900;cursor:pointer;padding:4px 0;white-space:nowrap}
+.readList{display:grid;gap:9px}
+.readCard{--c:#0e9aa7;display:grid;grid-template-columns:40px 1fr;gap:11px;align-items:start;width:100%;
+ text-align:left;cursor:pointer;color:var(--ink);padding:13px 14px;
+ border:1px solid color-mix(in srgb,var(--c) 32%,var(--line));border-radius:24px 24px 24px 8px;
+ background:color-mix(in srgb,var(--c) 6%,#fff)}
+body.night .readCard{background:color-mix(in srgb,var(--c) 14%,#0d1628)}
+.readCard:active{transform:scale(.99)}
+.readCard.tNews{--c:#2456e6;border-radius:24px}.readCard.tStory{--c:#7c4dff;border-radius:24px 24px 8px 24px}
+.readCard .aic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;
+ background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c)}
+body.night .readCard .aic{background:color-mix(in srgb,var(--c) 28%,#0d1628)}
+.readCard .abody{min-width:0}
+.readCard .tag{color:var(--c)}body.night .readCard .tag{color:color-mix(in srgb,var(--c) 55%,#fff)}
+.readCard h3{font-size:16.5px;font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:4px 0 3px}
+.readCard p{font-size:12px;color:var(--mut);font-weight:650;line-height:1.45}
+.readCard .meta2{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.readCard .ameta{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.readCard .ameta span{height:26px;display:inline-flex;align-items:center;padding:0 9px;border-radius:99px;
+ background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);font-size:11px;font-weight:900;white-space:nowrap}
+body.night .readCard .ameta span{background:color-mix(in srgb,var(--c) 22%,#0d1628);color:color-mix(in srgb,var(--c) 55%,#fff)}
+.readCard .meta2 b.aread{height:32px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;
+ background:var(--c);color:#fff;font-size:12.5px;font-weight:900;flex:0 0 auto}
+.readsEmpty{border:1.5px dashed var(--line);border-radius:20px;padding:20px 16px;text-align:center}
+.readsEmpty b{display:block;font-size:15px;margin-bottom:4px}
+.readsEmpty p{font-size:12.5px;color:var(--mut);font-weight:700;line-height:1.5}
+.readsEmpty button{margin-top:11px;height:36px;padding:0 16px;border-radius:99px;border:0;background:var(--coral);
+ color:#fff;font-weight:900;font-size:12.5px;cursor:pointer}
+.readsNote{margin-top:12px;font-size:11.5px;color:var(--mut);font-weight:700;line-height:1.5;text-align:center}
+@media(max-width:380px){
+ .readChoices button{font-size:12px;padding:0 5px}
+ .typeTabs button{padding:10px 5px 9px}.typeTabs button b{font-size:13px}
+ .readCard{grid-template-columns:36px 1fr;gap:10px;padding:12px}
+ .readCard .aic{width:36px;height:36px;border-radius:11px}
+ .readCard h3{font-size:15.5px}
+}
+
+/* Reading choices v2 — compact, reads first */
+#p-reads h1{font-size:24px;margin:10px 0 2px}
+#p-reads .sub{margin-bottom:10px}
+.readsTop{margin-top:10px}
+.typeTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:0;padding:4px;
+ border:1px solid var(--line);border-radius:99px;background:#fff}
+.typeTabs button{border:0;border-radius:99px;padding:0 6px;height:40px;flex-direction:row;justify-content:center;gap:6px;background:transparent}
+body.night .typeTabs button{background:transparent}
+.typeTabs button .tic2{width:24px;height:24px;border-radius:50%}
+.typeTabs button .tic2 svg{width:14px;height:14px}
+.typeTabs button b{font-size:13px}
+.typeTabs button small{font-size:10px;opacity:.75}
+.typeTabs .ttNews,.typeTabs .ttStory{border-radius:99px}
+.branchRow{display:flex;align-items:center;gap:8px;margin-top:10px}
+.branchRow .blabel{font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.fchips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px;margin:-2px 0;flex:1;min-width:0}
+.fchips.scroll::-webkit-scrollbar{display:none}
+.fchips.scroll button{flex:0 0 auto;height:30px;padding:0 11px;font-size:11.5px}
+.filterBar{display:flex;align-items:center;gap:8px;margin-top:10px}
+#readsFilterBtn{height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:#fff;
+ color:var(--ink);font-weight:900;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}
+#readsFilterBtn .fbadge{min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--coral);color:#fff;
+ display:inline-grid;place-items:center;font-size:10.5px}
+.filterSummary{font-size:11.5px;color:var(--mut);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filterPanel{display:none;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.filterPanel.open{display:block}
+.filterPanel .fblock{margin-top:12px}
+.filterPanel .fblock:first-child{margin-top:0}
+.filterPanel .flabel{margin-bottom:6px}
+.filterPanel .fchips button{height:30px;padding:0 11px;font-size:11.5px}
+.readsHead{margin:14px 0 8px}
+.readList{gap:8px}
+.readCard{grid-template-columns:36px 1fr;gap:10px;padding:12px 13px;border-radius:20px}
+.readCard.tNews,.readCard.tStory{border-radius:20px}
+.readCard .aic{width:36px;height:36px;border-radius:12px}
+.readCard h3{font-size:15.5px;margin:3px 0 2px}
+.readCard .meta2{margin-top:8px}
+.readCard .ameta span{height:24px;padding:0 8px;font-size:10.5px}
+.readCard .meta2 b.aread{height:30px;padding:0 13px;font-size:12px}
+@media(max-width:380px){.typeTabs button{gap:4px;padding:0 3px}.typeTabs button b{font-size:12.5px}
+ .branchRow .blabel{display:none}.readCard{padding:11px 12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Article page v3 — big comprehensive development */
+.art{--artFs:15.5px}
+.artTop{position:sticky;top:8px;z-index:20;padding:6px;border:1px solid var(--line);border-radius:99px;
+ background:color-mix(in srgb,#fff 88%,transparent);backdrop-filter:blur(14px);box-shadow:0 14px 30px -22px rgba(16,28,54,.45)}
+.artTop .back{height:36px}
+.artTools{display:inline-flex;align-items:center;gap:6px}
+.fontBtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);
+ font-weight:900;font-size:12px;cursor:pointer;display:grid;place-items:center}
+.fontBtn:active{transform:scale(.95)}
+.artHero{padding:16px;border-radius:26px 26px 26px 10px}
+.artHeroTop{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.artHeroTop .aic{margin:0}
+.artGoal{height:30px;padding:0 11px;border-radius:99px;display:inline-flex;align-items:center;gap:6px;
+ background:var(--c);color:#fff;font-size:11.5px;font-weight:900;white-space:nowrap}
+.artHero .tag{margin-top:12px}
+.artHero h1{font-size:26px}
+.progressRow{display:flex;align-items:center;gap:9px;margin-top:12px;position:relative;z-index:1}
+.progressRow .readBar{flex:1;margin:0}
+.progressRow b{font-size:11.5px;font-weight:900;color:color-mix(in srgb,var(--c) 78%,var(--ink));white-space:nowrap}
+body.night .progressRow b{color:color-mix(in srgb,var(--c) 55%,#fff)}
+.artSteps{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.artSteps button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:16px;
+ padding:9px 4px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.artSteps button i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;
+ background:color-mix(in srgb,var(--sc) 15%,#fff);color:var(--sc);font-size:12px;font-weight:900}
+body.night .artSteps button i{background:color-mix(in srgb,var(--sc) 26%,#0d1628)}
+.artSteps button b{font-size:11.5px;white-space:nowrap}
+.artSteps button small{font-size:9.5px;color:var(--mut);font-weight:800;white-space:nowrap}
+.artSteps button.done{border-color:color-mix(in srgb,var(--green) 55%,var(--line))}
+.artSteps button.done i{background:var(--green);color:#fff}
+.artSec{margin-top:12px;padding:13px 14px;border:1px solid var(--line);border-radius:20px;background:#fff;
+ border-left:4px solid var(--c)}
+.artSec .slabel{margin-bottom:8px}
+.artSec .slabel .tag{flex:1}
+.secListen{width:32px;height:32px;border-radius:50%;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));
+ background:color-mix(in srgb,var(--c) 9%,#fff);color:color-mix(in srgb,var(--c) 80%,var(--ink));
+ cursor:pointer;display:grid;place-items:center;flex:0 0 auto}
+body.night .secListen{color:color-mix(in srgb,var(--c) 55%,#fff)}
+.art p.body{font-size:var(--artFs);line-height:1.75}
+.keyLine{margin-top:10px;padding:9px 11px;border-radius:13px;font-size:12.5px;font-weight:800;line-height:1.45;
+ background:color-mix(in srgb,var(--c) 8%,#fff);color:color-mix(in srgb,var(--c) 72%,var(--ink))}
+body.night .keyLine{background:color-mix(in srgb,var(--c) 16%,#0d1628);color:color-mix(in srgb,var(--c) 50%,#fff)}
+.speakStrip{margin-top:12px;padding:13px 14px;border-radius:20px;border:1px solid color-mix(in srgb,#2456e6 32%,var(--line));
+ background:color-mix(in srgb,#2456e6 6%,#fff)}
+body.night .speakStrip{background:color-mix(in srgb,#2456e6 14%,#0d1628)}
+.speakStrip .tag{color:#2456e6}body.night .speakStrip .tag{color:#8fb0ff}
+.speakStrip .sent{font-size:16px;font-weight:900;line-height:1.45;margin-top:6px;letter-spacing:-.01em}
+.speakActs{display:flex;gap:6px;margin-top:11px}
+.speakActs button{height:36px;border-radius:99px;cursor:pointer;font-weight:900;font-size:12px;padding:0 12px;
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.speakActs .slow,.speakActs .fast{border:1px solid color-mix(in srgb,#2456e6 38%,var(--line));background:#fff;color:var(--ink)}
+.speakActs .rec{flex:1;border:0;background:#2456e6;color:#fff}
+.speakActs .rec.done{background:var(--green)}
+.artWords .wrow{min-height:58px}
+.wacts{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}
+.wicon{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);
+ cursor:pointer;display:grid;place-items:center}
+.wicon:active,.secListen:active{transform:scale(.94)}
+.wordsHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wordsHead .slabel{margin:0}
+.wordsCount{font-size:11.5px;font-weight:900;color:var(--mut);white-space:nowrap}
+.checkStrip{margin-top:12px;padding:13px 14px;border-radius:20px;border:1px solid color-mix(in srgb,var(--green) 34%,var(--line));
+ background:color-mix(in srgb,var(--green) 6%,#fff)}
+body.night .checkStrip{background:color-mix(in srgb,var(--green) 13%,#0d1628)}
+.checkStrip .tag{color:var(--green)}
+.checkGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.checkGrid span{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:850;color:var(--mut);
+ padding:8px 10px;border-radius:12px;background:#fff;border:1px solid var(--line);min-width:0;white-space:nowrap;overflow:hidden}
+.checkGrid span i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;flex:0 0 auto;
+ border:1.5px solid var(--line);font-size:11px;font-weight:900;color:transparent}
+.checkGrid span.done{color:var(--ink);border-color:color-mix(in srgb,var(--green) 50%,var(--line))}
+.checkGrid span.done i{background:var(--green);border-color:var(--green);color:#fff}
+.nextRead{margin-top:12px;width:100%;text-align:left;cursor:pointer;color:var(--ink);display:grid;
+ grid-template-columns:40px 1fr auto;gap:11px;align-items:center;padding:13px 14px;border-radius:20px;
+ border:1.5px dashed color-mix(in srgb,var(--nc) 50%,var(--line));background:color-mix(in srgb,var(--nc) 5%,#fff)}
+body.night .nextRead{background:color-mix(in srgb,var(--nc) 12%,#0d1628)}
+.nextRead .aic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;
+ background:color-mix(in srgb,var(--nc) 16%,#fff);color:var(--nc)}
+body.night .nextRead .aic{background:color-mix(in srgb,var(--nc) 28%,#0d1628)}
+.nextRead .tag{color:var(--nc)}
+.nextRead b{display:block;font-size:14.5px;line-height:1.3;margin-top:3px}
+.nextRead small{display:block;color:var(--mut);font-size:11.5px;font-weight:750;margin-top:2px}
+.nextRead .go{height:32px;padding:0 13px;border-radius:99px;background:var(--nc);color:#fff;
+ display:inline-flex;align-items:center;font-size:12.5px;font-weight:900;white-space:nowrap}
+.tonightStrip .wchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.tonightStrip .wchips span{height:24px;padding:0 9px;border-radius:99px;display:inline-flex;align-items:center;
+ background:color-mix(in srgb,#7c4dff 14%,#fff);color:#5b34c9;font-size:11px;font-weight:900}
+body.night .tonightStrip .wchips span{background:color-mix(in srgb,#7c4dff 28%,#0d1628);color:#c4aaff}
+@media(max-width:380px){
+ .artHero h1{font-size:23px}.artSteps{gap:5px}.artSteps button b{font-size:10.5px}
+ .speakActs button{padding:0 9px;font-size:11.5px}.nextRead{grid-template-columns:36px 1fr auto;padding:12px}
+ .nextRead .aic{width:36px;height:36px}.checkGrid span{font-size:11px;padding:7px 8px}
+ .artListen{padding:0 11px}
+}
+
+/* Long read — comfortable reading for 1000+ word articles */
+.longStrip{margin-top:8px;width:100%;display:grid;grid-template-columns:40px 1fr auto;gap:11px;align-items:center;
+ text-align:left;cursor:pointer;color:var(--ink);padding:12px 13px;border-radius:20px;
+ border:1.5px dashed color-mix(in srgb,#0e9aa7 55%,var(--line));background:color-mix(in srgb,#0e9aa7 6%,#fff)}
+body.night .longStrip{background:color-mix(in srgb,#0e9aa7 14%,#0d1628)}
+.longStrip .aic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;
+ background:color-mix(in srgb,#0e9aa7 16%,#fff);color:#0b7c86}
+body.night .longStrip .aic{background:color-mix(in srgb,#0e9aa7 28%,#0d1628);color:#5fd3de}
+.longStrip .tag{color:#0b7c86}body.night .longStrip .tag{color:#5fd3de}
+.longStrip b{display:block;font-size:15px;line-height:1.25;margin-top:3px;letter-spacing:-.01em}
+.longStrip small{display:block;color:var(--mut);font-size:11.5px;font-weight:750;margin-top:2px;line-height:1.4}
+.longStrip .go{height:32px;padding:0 13px;border-radius:99px;background:#0e9aa7;color:#fff;
+ display:inline-flex;align-items:center;font-size:12.5px;font-weight:900;white-space:nowrap}
+.art.long{--artFs:17px}
+.art.long .progressRow{flex-wrap:wrap;row-gap:6px}
+.art.long .progressRow .readBar{flex:1 1 100%}
+.art.long .progressRow b{margin-left:auto}
+.longMeta{display:flex;align-items:center;gap:8px;margin-top:11px;position:relative;z-index:1;flex-wrap:wrap}
+.longMeta span{height:27px;padding:0 10px;border-radius:99px;display:inline-flex;align-items:center;
+ background:color-mix(in srgb,var(--c) 12%,#fff);color:color-mix(in srgb,var(--c) 78%,var(--ink));
+ font-size:11px;font-weight:900;white-space:nowrap}
+body.night .longMeta span{background:color-mix(in srgb,var(--c) 22%,#0d1628);color:color-mix(in srgb,var(--c) 55%,#fff)}
+.resumeBar{display:none;margin-top:10px;padding:11px 12px;border-radius:18px;align-items:center;gap:10px;
+ border:1px solid color-mix(in srgb,var(--green) 40%,var(--line));background:color-mix(in srgb,var(--green) 7%,#fff)}
+body.night .resumeBar{background:color-mix(in srgb,var(--green) 14%,#0d1628)}
+.resumeBar.on{display:flex}
+.resumeBar .rt{flex:1;min-width:0}.resumeBar b{display:block;font-size:13.5px}
+.resumeBar small{display:block;color:var(--mut);font-size:11.5px;font-weight:750;margin-top:2px;line-height:1.4}
+.resumeBar button{height:34px;padding:0 14px;border-radius:99px;border:0;background:var(--green);color:#fff;
+ font-weight:900;font-size:12.5px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.toc{margin-top:10px;display:flex;gap:6px;overflow-x:auto;padding:2px 1px 6px;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc button{flex:0 0 auto;height:34px;padding:0 12px;border-radius:99px;cursor:pointer;
+ border:1px solid var(--line);background:#fff;color:var(--mut);font-weight:900;font-size:11.5px;
+ display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.toc button i{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-style:normal;
+ background:color-mix(in srgb,var(--c) 14%,#fff);color:color-mix(in srgb,var(--c) 78%,var(--ink));font-size:10.5px}
+body.night .toc button i{background:color-mix(in srgb,var(--c) 26%,#0d1628);color:color-mix(in srgb,var(--c) 55%,#fff)}
+.toc button.now{border-color:var(--c);color:var(--ink);background:color-mix(in srgb,var(--c) 9%,#fff)}
+body.night .toc button.now{background:color-mix(in srgb,var(--c) 18%,#0d1628)}
+.toc button.done i{background:var(--green);color:#fff}
+.longPart{margin-top:18px;scroll-margin-top:76px}
+.longPart .phead{display:flex;align-items:center;gap:10px}
+.longPart .pnum{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+ background:var(--c);color:#fff;font-weight:900;font-size:14px}
+.longPart.done .pnum{background:var(--green)}
+.longPart .pt{flex:1;min-width:0}
+.longPart .pt .tag{color:color-mix(in srgb,var(--c) 78%,var(--ink));display:block}
+body.night .longPart .pt .tag{color:color-mix(in srgb,var(--c) 55%,#fff)}
+.longPart h2{font-size:20px;line-height:1.25;letter-spacing:-.02em;margin-top:2px}
+.longPart .pbody{margin-top:12px;padding:16px 17px 6px;border:1px solid var(--line);border-radius:22px;background:#fff}
+.longPart p.para{font-size:var(--artFs);line-height:1.88;margin-bottom:14px;letter-spacing:.002em}
+.longPart p.para:first-of-type{margin-top:0}
+.inShort{margin-top:10px;padding:12px 14px;border-radius:18px;
+ border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));background:color-mix(in srgb,var(--c) 7%,#fff)}
+body.night .inShort{background:color-mix(in srgb,var(--c) 15%,#0d1628)}
+.inShort .tag{color:color-mix(in srgb,var(--c) 78%,var(--ink))}
+body.night .inShort .tag{color:color-mix(in srgb,var(--c) 55%,#fff)}
+.inShort p{font-size:13.5px;font-weight:750;line-height:1.6;margin-top:5px}
+.partWords{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.partWords button{height:30px;padding:0 11px;border-radius:99px;cursor:pointer;font-weight:900;font-size:12px;
+ border:1px solid color-mix(in srgb,var(--c) 38%,var(--line));background:#fff;
+ color:color-mix(in srgb,var(--c) 78%,var(--ink));display:inline-flex;align-items:center;gap:5px}
+body.night .partWords button{color:color-mix(in srgb,var(--c) 55%,#fff)}
+.partDone{margin-top:10px;width:100%;height:42px;border-radius:99px;cursor:pointer;font-weight:900;font-size:13.5px;
+ border:1.5px dashed color-mix(in srgb,var(--c) 55%,var(--line));background:#fff;color:var(--ink);
+ display:flex;align-items:center;justify-content:center;gap:7px}
+.partDone.done{border-style:solid;border-color:var(--green);background:var(--green);color:#fff}
+.longFoot{margin-top:18px;padding:14px;border-radius:20px;text-align:center;
+ border:1px solid color-mix(in srgb,var(--green) 36%,var(--line));background:color-mix(in srgb,var(--green) 6%,#fff)}
+body.night .longFoot{background:color-mix(in srgb,var(--green) 13%,#0d1628)}
+.longFoot b{font-size:16px}.longFoot p{color:var(--mut);font-size:12.5px;font-weight:750;line-height:1.55;margin-top:5px}
+@media(max-width:380px){
+ .longStrip{grid-template-columns:36px 1fr auto;padding:11px 12px}.longStrip .aic{width:36px;height:36px}
+ .longStrip b{font-size:14px}.longStrip .go{padding:0 11px}
+ .art.long{--artFs:16.5px}.longPart h2{font-size:18.5px}
+ .longPart .pbody{padding:14px 15px 4px}.longPart p.para{line-height:1.82}
+ .resumeBar{padding:10px 11px}.resumeBar button{padding:0 12px}
+}
+
+body.night .articleRow,body.night .wordsStrip,body.night .goalStrip,body.night .readCard,body.night .artSec,body.night .artQ,body.night .checkStrip,body.night .nextRead,body.night .longPart,body.night .readsEmpty{background:#111a2e;color:#eef2ff}
+body.night .band{background:linear-gradient(120deg,#2a1a16,#171126)}
+.cxhome{grid-column:span 2;display:flex;flex-direction:column;gap:var(--gap)}
+.cxhome .mosaic,.cxhome .duo{display:grid;gap:var(--gap)}
+/* Talk accordion */
+#page-talk .wall>.secin{cursor:pointer;border-radius:18px;padding:12px 14px;min-height:56px;align-items:center}
+#page-talk .wall>.secin .chev{font-weight:900;transition:transform .25s}
+#page-talk .wall>.secin.open .chev{transform:rotate(180deg)}
+#page-talk .wall>.talkbody{display:none}
+#page-talk .wall>.talkbody.open{display:flex}
+#page-talk .wall>button.talkbody.open{display:flex}
+#page-talk .secin .sum{display:block;font-size:11.5px;color:var(--mut);font-weight:800;margin-top:2px;text-align:left}
+
+/* concept fixes */
+.cxhome .mosaic{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)}
+.cxhome .mosaic>*{min-width:0}.cxhome .shadowBox,.cxhome .reviewRow,.cxhome .talkTall{min-width:0;overflow:hidden}
+.cxhome .shadowBox p{overflow-wrap:break-word}
+#page-talk .jumpnav{display:none}
+#talkHero h2{padding-right:74px}
+#page-cxarticle{--artFs:17px}
+#page-cxarticle .phead .pt{flex:1;min-width:0;display:block;text-align:left;padding:0}
+#page-cxarticle .phead .pt h2{font-size:19px;letter-spacing:-.02em;margin-top:2px}
+#page-cxarticle .phead .pt .tag{display:block}
+#page-cxarticle .para{font-size:var(--artFs)}
+
+body.night .reviewRow,body.night .fixBox{background:#111a2e;color:#eef2ff}
+body.night .reviewRow small,body.night .fixBox p{color:#a7b4d4}
+.cxhome .reviewRow{padding:7px 10px 7px 7px;gap:8px}
+.cxhome .reviewRow .chev2{flex:0 0 auto}
+@media(max-width:380px){.cxhome .ring{width:40px;height:40px}.cxhome .ring span{width:31px;height:31px}.cxhome .reviewRow small{font-size:10.5px}}
 </style></head><body>
 <div class="wrap">
 <header><div class="logo"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4M9.5 7v10M14 4.5v15M18.5 9v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M14 4.5v15" stroke="#ff5a3c" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></i><div class="brand"><b>Say It</b><div class="stats"><span class="stat" id="stDay"><i class="ic ic-fire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1-4 2 1.5 3 3.5 3 6a8 8 0 1 1-16 0c0-5 5-6 8-9z"/></svg></i><b>Day 1</b></span><span class="stat" id="stMin"><i class="ic ic-mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><b>0 min</b></span></div></div></div>
@@ -1956,7 +2592,7 @@ body.night .seticon{background:color-mix(in srgb,var(--sc,#2563eb) 24%,#0d1628)}
 <!-- ===== TODAY : the word wall, developed ===== -->
 <main class="page on" id="page-today">
 <h1>Your words, <em>today.</em></h1>
-<p class="sub">Tap a word. Make it yours. Use it tonight.</p>
+<p class="sub">A bit of everything — one tap each.</p>
 
 <div class="loop" aria-label="Today">
   <button class="pt now" id="loopWord" onclick="document.querySelector('.hero').scrollIntoView({behavior:'smooth',block:'center'})"><span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span><small>Now</small><em>word</em></button>
@@ -1988,65 +2624,54 @@ body.night .seticon{background:color-mix(in srgb,var(--sc,#2563eb) 24%,#0d1628)}
     <button class="pill" id="newqBtn" onclick="newFinishQ()"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg>New</button></div>
   </article>
 
-  <article class="tile pick blue">
-    <span class="tag" style="color:#2456e6">Expression</span>
-    <h2>by the way</h2><p>Add something new. <span class="ar">بالمناسبة</span></p>
-    <div class="acts"><button class="pill icononly" aria-label="Listen" onclick="speak('by the way, I am on my way')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></button>
-    <button class="pill add" data-word="by the way" onclick="toggleMine(this)"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine</button></div>
-  </article>
+  
+<div class="cxhome" id="cxHome">
+<div class="mosaic">
+ <button class="talkTall" onclick="goTo('talk','secTalk')"><span class="mic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="tag">Talk</span>
+  <span class="val">60 <small>sec</small></span><p id="cxTalkMsg">Use 3 words out loud</p><span class="go">Start ›</span></button>
+ <div class="stack">
+  <button class="shadowBox" onclick="goTo('talk','shadowTile')"><span class="tag">Shadowing · 1 line</span>
+   <span class="wave" aria-hidden="true"><i style="height:9px"></i><i style="height:17px"></i><i style="height:24px"></i><i style="height:13px"></i><i style="height:21px"></i><i style="height:10px"></i><i style="height:18px"></i><i style="height:8px"></i></span>
+   <p id="cxShadowLine">“By the way, I figured it out.”</p><span class="act">Shadow it ›</span></button>
+  <button class="reviewRow" onclick="go('words');setTimeout(()=>document.getElementById('voiceReviewTile').scrollIntoView({behavior:'smooth',block:'center'}),90)">
+   <span class="ring"><span id="cxDueN">0</span></span><span><b>Tonight</b><small id="cxDueMsg">words · 9:40</small></span><span class="chev2">›</span></button>
+ </div>
+</div>
 
-  <article class="tile pick yellow">
-    <span class="tag" style="color:#a67c00">Say it instead</span>
-    <h2>actually</h2><p>Not “in fact” every time. <span class="ar">في الحقيقة</span></p>
-    <div class="acts"><button class="pill icononly" aria-label="Listen" onclick="speak('actually, I figured it out')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></button>
-    <button class="pill add" data-word="actually" onclick="toggleMine(this)"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine</button></div>
-  </article>
+<button class="articleRow" onclick="cxOpenArticle()" aria-label="Read the article of the day">
+ <span class="aic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+ <span class="abody"><span class="tag">Article of the day · Health</span>
+ <h3>Why sleep makes your English stronger</h3>
+ <p>Your brain saves new words while you sleep — before tonight’s 9:40 review.</p>
+ <span class="meta2"><span class="ameta"><span>B1</span><span>2 min read</span></span><b class="aread">Read ›</b></span></span></button>
+<div class="readChoices" aria-label="Choose another read">
+ <button onclick="cxOpenReads('article')"><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg></i>Another article</button>
+ <button class="rcNews" onclick="cxOpenReads('news')"><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7"/></svg></i>News</button>
+ <button class="rcStory" onclick="cxOpenReads('story')"><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-2-1.6-4.5-2-8-2v16c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2V3c-3.5 0-6 .4-8 2Z"/><path d="M12 5v16"/></svg></i>Story</button>
+</div>
 
-  <article class="tile pick mint">
-    <span class="tag" style="color:#0d7a55">With friends</span>
-    <h2>catch up</h2><p>Talk after a long time. <span class="ar">نلحق الكلام</span></p>
-    <div class="acts"><button class="pill icononly" aria-label="Listen" onclick="speak('let us catch up tonight')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></button>
-    <button class="pill add" data-word="catch up" onclick="toggleMine(this)"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine</button></div>
-  </article>
+<button class="longStrip" onclick="cxOpenRead('walking','today')" aria-label="Read the long article">
+ <span class="aic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+ <span><span class="tag">Long read · 6 parts</span><b>The quiet power of walking every day</b>
+ <small id="cxLongMsg">1,103 words · B1–B2 · stop and continue any time</small></span><span class="go">Read ›</span></button>
+<div class="duo">
+ <div class="challenge" id="cxChallenge"><span class="tag">★ Challenge</span>
+  <span class="stars">★★★☆☆</span><p id="challengeMsg">5 questions, mixed, your level</p>
+  <div class="acts" style="display:flex;gap:8px;flex-wrap:wrap"><button class="pill add" id="qChallengeBtn" onclick="startQChallenge()">5 questions</button><button class="pill" id="challengeBtn" onclick="go('talk')">Talk 60s</button></div><div id="qChallengeBox"></div></div>
+ <button class="fixBox" onclick="goTo('talk','mistakesTile')"><span class="tag">Fix it</span>
+  <span class="val"><span id="cxFixN">0</span> <small>mistakes</small></span><p id="cxFixMsg">Your repeated ones, in new shapes</p><span class="act">Fix them ›</span></button>
+</div>
 
-  <article class="tile pick">
-    <span class="tag" style="color:#2456e6">Your station</span>
-    <h2 style="font-size:17px" id="todayStationTitle">Station 1 · Tell your day</h2>
-    <p id="todayStationMsg">5 words · 1 grammar · shadow · talk</p>
-    <div class="segs" id="todayStationSegs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="acts"><button class="pill add" onclick="go('progress');setTimeout(()=>openStation(currentStation().n),90)">Open station</button></div>
-  </article>
+<section class="wordsStrip"><div class="whead"><span class="wic" aria-hidden="true">Aa</span>
+ <span class="wtitle"><span class="tag">New words · 6 fresh</span><small>Your level · rest 14 days</small></span>
+ <button class="wsee" onclick="go('words')">See them ›</button></div>
+ <div class="wordChips" id="cxWordChips"></div></section>
 
-  <article class="tile pick rose">
-    <span class="tag" style="color:#c2436b">Sentence of today</span>
-    <h2 style="font-size:16px">“I’m on my way.”</h2><p>Use it before the gym. <span class="ar">أنا في الطريق</span></p>
-    <div class="acts"><button class="pill" onclick="speak('I am on my way')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>Listen</button>
-    <button class="pill add" data-word="on my way" onclick="toggleMine(this)"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine</button></div>
-  </article>
-
-  <article class="tile pick" style="cursor:pointer" onclick="goTo('talk','readsTile')">
-    <span class="tag" style="color:#ff5a3c">Tonight · story</span>
-    <h2 style="font-size:16px">A late coffee ☕</h2><p>Listen, then tell it back.</p>
-    <div class="acts"><span class="pill"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>1 min</span></div>
-  </article>
-  <article class="tile pick blue">
-    <span class="tag" style="color:#2456e6">Daily challenge</span>
-    <h2 style="font-size:17px" id="challengeTitle">Use 3 words out loud</h2><p id="challengeMsg">figure out · exhausted · by the way — in one minute.</p>
-    <div class="acts"><button class="pill add" id="challengeBtn" onclick="go('talk')">Start</button><button class="pill" id="qChallengeBtn" onclick="startQChallenge()">5 questions</button></div><div id="qChallengeBox"></div>
-  </article>
-  <article class="tile pick mint">
-    <span class="tag" style="color:#0d7a55">Shadowing</span>
-    <h2 style="font-size:17px">Shadow one line</h2><p>“By the way, I figured it out.”</p>
-    <div class="acts"><button class="pill add" onclick="goTo('talk','shadowTile')">Shadow it</button></div>
-  </article>
-  <article class="tile wide">
-    <span class="tag" style="color:#ff5a3c">More for today · from your bank</span>
-    <div class="minirow">
-      <div><b>overwhelmed</b><span>too much at once <span class="ar">مضغوط</span></span><button class="pill icononly" aria-label="Listen" onclick="speak('overwhelmed. I feel overwhelmed today.')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></button><button class="pill add" data-word="overwhelmed" onclick="toggleMine(this)"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine</button></div>
-      <div><b>make sense</b><span>be logical <span class="ar">يبقى منطقي</span></span><button class="pill icononly" aria-label="Listen" onclick="speak('make sense. That makes sense.')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></button><button class="pill add" data-word="make sense" onclick="toggleMine(this)"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine</button></div>
-      <div><b>on purpose</b><span>deliberately <span class="ar">قصدًا</span></span><button class="pill icononly" aria-label="Listen" onclick="speak('on purpose. I did it on purpose.')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></button><button class="pill add" data-word="on purpose" onclick="toggleMine(this)"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine</button></div>
-    </div>
-  </article>
+<button class="goalStrip" onclick="go('achievements')"><span class="cup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v3M8.5 20h7M12 17v3"/></svg></span>
+ <span><b id="cxGoalTitle">Near goal</b><small id="cxGoalMsg"></small>
+ <span class="dots" id="cxGoalDots"></span></span>
+ <span class="chev2">›</span></button>
+</div>
 </section>
 
 <section class="mine">
@@ -2169,7 +2794,7 @@ body.night .seticon{background:color-mix(in srgb,var(--sc,#2563eb) 24%,#0d1628)}
 <!-- ===== TALK : same wall organisation ===== -->
 <main class="page" id="page-talk">
 <h1>Say it, <em>out loud.</em></h1>
-<p class="sub">One topic, your voice, instant correction.</p>
+<p class="sub">Pick a section — no long scroll.</p>
 <nav class="jumpnav" aria-label="Talk sections">
   <button onclick="jumpTo('secTalk')">Talk</button>
   <button onclick="jumpTo('shadowTile')">Shadow</button>
@@ -2303,6 +2928,63 @@ body.night .seticon{background:color-mix(in srgb,var(--sc,#2563eb) 24%,#0d1628)}
 </section>
 </main>
 
+<main class="page" id="page-cxreads">
+<div class="readsTop"><button class="back" onclick="go('today')">‹ Today</button>
+<span class="readsCount" id="readsCount"></span></div>
+<h1>Choose your <em>read.</em></h1><p class="sub">Pick a type, then a branch.</p>
+<div class="typeTabs" id="typeTabs"></div>
+<div id="readFilters"></div>
+<div class="readsHead"><b id="readsHead"></b><button id="readsClear" onclick="cxClearFilters()">Clear filters</button></div>
+<div class="readList" id="readList"></div>
+<p class="readsNote">News here is a level version for learning — not live headlines.</p>
+</main>
+<main class="page art" id="page-cxarticle">
+<div class="artTop"><button class="back" id="artBack" onclick="cxGoBack()">‹ Today</button>
+<span class="artTools"><button class="fontBtn" onclick="cxFont(-1)" aria-label="Smaller text">A−</button><button class="fontBtn" onclick="cxFont(1)" aria-label="Bigger text">A+</button><button class="artListen" id="artListen" onclick="cxListenToggle(this)"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5Z"/></svg> Listen</button></span></div>
+
+<section class="artHero">
+ <div class="artHeroTop"><span class="aic" id="artIcon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="artGoal" id="artGoal">Goal · read + catch words</span></div>
+ <span class="tag" id="artTag">Article of the day · Health</span>
+ <h1 id="artTitle">Why sleep makes your English stronger</h1>
+ <p class="lede" id="artLede">Your brain saves new words while you sleep — before tonight’s 9:40 review.</p>
+ <div class="meta" id="artMeta"><span>B1</span><span>2 min read</span><span>3 words</span><span>3 questions</span></div>
+ <div class="progressRow"><div class="readBar" aria-hidden="true"><i id="readFill"></i></div><b id="readPct">0%</b></div>
+</section>
+<div class="resumeBar" id="resumeBar"></div><div class="toc" id="artToc"></div><div class="artSteps" id="artSteps"></div>
+
+<div id="artBody"></div><div id="longFoot"></div>
+<section class="speakStrip"><span class="tag">Say it · shadow this line</span>
+<p class="sent" id="artSpeakSent"></p>
+<div class="speakActs"><button class="slow" onclick="cxSpeakLine(.72)">▶ Slow</button>
+<button class="fast" onclick="cxSpeakLine(1)">▶ Fast</button>
+<button class="rec" id="artRec" onclick="cxRecord(this)">● Record me</button></div></section>
+
+<div class="tonightStrip"><span class="tic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg></span>
+<span><b>Tonight · 9:40 review</b><small>These words come back tonight — review, then sleep.</small><span class="wchips" id="artTonightWords"></span></span></div>
+
+<section class="artSec"><div class="wordsHead"><div class="slabel"><i>Aa</i><span class="tag" id="artWordsLabel">Words in this article</span></div><span class="wordsCount" id="artWordsCount"></span></div>
+<div class="artWords" id="artWordsList"></div></section>
+
+<section class="artQ" id="artQ">
+ <div class="qhead"><span class="tag">Quick check</span>
+  <span class="qprog"><span id="artQprog">1 / 3</span><i class="on"></i><i></i><i></i></span></div>
+ <h3 id="artQtext"></h3>
+ <div class="qopts" id="artQopts"></div>
+ <div class="qfoot"><p id="artQmsg">Pick one.</p>
+  <button id="artQnext" onclick="cxQNext()">Next ›</button></div>
+</section>
+
+<section class="checkStrip"><span class="tag">Your progress in this read</span>
+<div class="checkGrid" id="artCheck"></div></section>
+<button class="nextRead" id="artNext"></button>
+<div class="readChoices" aria-label="Choose another read">
+ <button onclick="cxOpenReads('article')"><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg></i>Another article</button>
+ <button class="rcNews" onclick="cxOpenReads('news')"><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7"/></svg></i>News</button>
+ <button class="rcStory" onclick="cxOpenReads('story')"><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-2-1.6-4.5-2-8-2v16c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2V3c-3.5 0-6 .4-8 2Z"/><path d="M12 5v16"/></svg></i>Story</button>
+</div>
+<div class="artActs"><button class="backBtn" id="artBack2" onclick="cxGoBack()">‹ Today</button>
+<button class="doneBtn" id="artDone" onclick="cxDoneReading(this)">✓ Done reading</button></div>
+</main>
 <!-- ===== PROGRESS : same wall organisation ===== -->
 <main class="page" id="page-progress">
 <h1>Progress, <em>real only.</em></h1>
@@ -2722,7 +3404,7 @@ const BANK_MAP=new Map(BANK.map(x=>[x.w.toLowerCase(),x]));
 const bankFind=w=>BANK_MAP.get(String(w).toLowerCase())||BANK.find(x=>x.w.toLowerCase()===String(w).toLowerCase());
 
 /* navigation — one sliding indicator, single movement */
-const ORDER=['today','words','talk','progress'];let curPage='today';
+const ORDER=['today','cxreads','cxarticle','words','talk','progress'];let curPage='today';
 let navMoveT;
 const scrollPos={};
 /* Back map: one history trap + internal stack (max 4, move-to-top, no dummy entries).
@@ -2740,11 +3422,11 @@ function go(p,fromHistory){
   try{if(navigator.userActivation&&navigator.userActivation.hasBeenActive)navigator.vibrate&&navigator.vibrate(8)}catch(e){}
   document.querySelectorAll('.page').forEach(x=>{const on=x.id==='page-'+p;x.classList.toggle('on',on);
     x.classList.remove('enter-r','enter-l');if(on){void x.offsetWidth;x.classList.add(dir)}});
-  document.querySelectorAll('#nav button[data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===p));
+  document.querySelectorAll('#nav button[data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===(p==='cxreads'||p==='cxarticle'?'today':p)));
   $('gearBtn').classList.toggle('on',p==='settings');
   moveInd();window.scrollTo(0,scrollPos[p]||0);
   if(p==='progress'){renderProgress();renderPath();paintProgressSections()} if(p==='words'){renderBank();renderMineWords();renderReview()}
-  if(p==='talk')renderShadow(); if(p==='settings')renderSettings(); if(p==='achievements')renderAchievements(false);
+  if(p==='talk'){renderShadow();paintTalkAccordion()} if(p==='settings')renderSettings(); if(p==='achievements')renderAchievements(false);
 }
 function moveInd(){/* rebuilt nav: selection is the button state itself, no indicator */}
 let navMotionUntil=0;
@@ -5045,9 +5727,9 @@ function toggleSetting(id){const el=$(id);if(!el)return;
     el.querySelector('.sethead')?.setAttribute('aria-expanded','false');
     document.querySelectorAll('[data-setjump]').forEach(b=>b.classList.remove('on'))}
   else openSetting(id,false)}
-function jumpTo(id){if(document.querySelector('#page-settings #'+id+'.setsec')){openSetting(id,true);return}
+function jumpTo(id){openTalkSection(id);if(document.querySelector('#page-settings #'+id+'.setsec')){openSetting(id,true);return}
   const el=$(id);if(el)el.scrollIntoView({behavior:document.body.classList.contains('reduce-motion')?'auto':'smooth',block:'start'})}
-function goTo(p,id){go(p);setTimeout(()=>{const el=$(id);if(el)el.scrollIntoView({behavior:'auto',block:'start'})},130)}
+function goTo(p,id){if(p==='talk')openTalkSection(id);go(p);setTimeout(()=>{openTalkSection(id);const el=$(id);if(el)el.scrollIntoView({behavior:'auto',block:'start'})},130)}
 function setThemeMode(m){S.set.themeMode=m;save();
   if(!document.body.classList.contains('reduce-motion')){document.body.classList.add('theming');
     setTimeout(()=>document.body.classList.remove('theming'),600)}
@@ -5130,7 +5812,360 @@ function toggleTopics(btn){
   btn.querySelector('.tag').textContent=open?'Topics · all 8':'4 more topics';
   btn.querySelector('h2').textContent=open?'Show fewer topics ‹':'Work · Travel · Money · Feelings ›';
 }
-function renderAll(){renderGuess();renderMine();renderStats();renderQuick();renderFilters();renderPacks();renderBank();renderMineWords();renderReview();renderPath();renderShadow();renderMistakes();renderTrap();renderDiary();renderReads();renderSettings();renderAchievements(false)}
+
+/* ===== Concept: home hub + reading choices + article/long read (real state) ===== */
+S.cxReads=S.cxReads||{};let cxCur=null,cxLongDone=new Set(),cxLongPart=0;
+function cxLoadState(){const s=(S.cxReads||{})[cxCur.id]||{};
+ return{saved:new Set(s.saved||[]),spoken:!!s.spoken,quiz:!!s.quiz,score:s.score||0,read:!!s.read,done:!!s.done}}
+function cxPersist(){if(!cxCur)return;S.cxReads=S.cxReads||{};
+ const prev=S.cxReads[cxCur.id]||{};
+ S.cxReads[cxCur.id]={saved:[...cxState.saved],spoken:cxState.spoken,quiz:cxState.quiz,score:cxState.score||prev.score||0,
+  read:cxState.read,done:cxState.done,part:cxLongPart||prev.part||0,
+  doneParts:cxLongDone?[...cxLongDone]:(prev.doneParts||[]),at:Date.now()};save()}
+function cxOpenArticle(){cxOpenRead('sleep','today')}
+function renderConceptHome(){
+ const due=dueWords();const dn=$('cxDueN');if(!dn)return;
+ dn.textContent=due.length;$('cxDueMsg').textContent=(due.length?due.length+' words':'no words yet')+' · 9:40';
+ const st=currentStation();$('cxShadowLine').textContent='“'+st.shadow+'”';
+ const hero=$('heroWord');$('cxTalkMsg').textContent='Use “'+(hero?hero.textContent:'today’s word')+'” out loud';
+ const fixes=Object.keys(S.mistakes||{}).length;$('cxFixN').textContent=fixes;
+ $('cxFixMsg').textContent=fixes?'Your repeated ones, in new shapes':'Speak — fixes collect here';
+ const cols=['#ff5a3c','#2456e6','#0d9d6c','#0e9aa7','#f0a832','#7c4dff'];
+ let list=[];try{list=sessionItems()}catch(e){}
+ $('cxWordChips').innerHTML=list.slice(0,6).map((x,i)=>
+  '<button style="--d:'+cols[i%6]+'" onclick="toast(\''+escq(x.w)+' = '+escq(x.def)+'\')"><b><i></i>'+esc(x.w)+'</b><small>'+esc(x.def.split(',')[0])+'</small></button>').join('');
+ const data=achData().filter(a=>a[2]<a[3]).sort((a,b)=>(b[2]/b[3])-(a[2]/a[3]))[0]||achData()[0];
+ if(data){$('cxGoalTitle').textContent='Near goal — '+data[0];
+  $('cxGoalMsg').textContent=Math.min(data[2],data[3])+' / '+data[3]+' · '+data[1];
+  const n=Math.min(10,data[3]),on=Math.round(Math.min(data[2],data[3])/data[3]*n);
+  $('cxGoalDots').innerHTML=Array.from({length:n},(_,i)=>'<i class="'+(i<on?'on':'')+'"></i>').join('')}
+ const lw=(S.cxReads||{}).walking;
+ $('cxLongMsg').textContent=lw&&(lw.doneParts||[]).length
+  ?'Part '+((lw.part||0)+1)+' of 6 · '+(lw.doneParts||[]).length+' done · continue where you stopped'
+  :'1,103 words · B1–B2 · stop and continue any time';
+}
+/* Talk: specialised accordion, one section open */
+let talkOpenSec='secTalk';
+function paintTalkAccordion(){
+ const wall=document.querySelector('#page-talk .wall');if(!wall)return;
+ let cur=null;
+ [...wall.children].forEach(el=>{
+  if(el.classList.contains('secin')){cur=el.id;
+   el.classList.toggle('open',cur===talkOpenSec);
+   el.setAttribute('role','button');el.setAttribute('aria-expanded',cur===talkOpenSec);
+   if(!el.querySelector('.chev')){const c=document.createElement('span');c.className='chev';c.textContent='⌄';el.appendChild(c)}
+   const secId=cur;el.onclick=()=>{talkOpenSec=(talkOpenSec===secId?null:secId);paintTalkAccordion();
+    if(talkOpenSec)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60)};
+  }else if(cur){el.classList.add('talkbody');el.classList.toggle('open',cur===talkOpenSec)}
+ });
+}
+function openTalkSection(id){
+ const map={secTalk:'secTalk',shadowTile:'secShadow',secShadow:'secShadow',secPron:'secPron',drillTile:'secPron',
+  readsTile:'secReads',secReads:'secReads',diaryTile:'secDiary',secDiary:'secDiary',
+  mistakesTile:'secFix',trapsTile:'secFix',secFix:'secFix'};
+ if(map[id])talkOpenSec=map[id];paintTalkAccordion();
+}
+let cxState={saved:new Set(),spoken:false,quiz:false,read:false,done:false};
+let cxFontStep=1;const CX_FS=['15.5px','17px','18.5px'];
+function cxFont(d){cxFontStep=Math.max(0,Math.min(2,cxFontStep+d));
+ document.getElementById('page-cxarticle').style.setProperty('--artFs',CX_FS[cxFontStep]);
+ toast('Text size '+(cxFontStep+1)+' / 3')}
+function cxSpeakText(text,rate){speak(text,rate||.95);return true}
+function cxListenToggle(b){const on=b.dataset.on==='1';b.dataset.on=on?'0':'1';
+ b.innerHTML=on?'<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5Z"/></svg> Listen'
+  :'<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg> Pause';
+ if(on){try{speechSynthesis.cancel()}catch(e){}toast('Paused')}
+ else cxSpeakText(cxCur.title+'. '+cxCur.sections.map(x=>x[1]).join(' '),.95)}
+function cxSecListen(i){cxSpeakText(cxCur.sections[i][1],.95);toast('▶ Part '+(i+1)+' — '+cxCur.sections[i][0])}
+function cxWordListen(w){cxSpeakText(w,.8)}
+function cxSpeakLine(rate){cxSpeakText(document.getElementById('artSpeakSent').textContent,rate)}
+function cxRecord(b){cxState.spoken=true;b.classList.add('done');b.textContent='✓ Said it';
+ logSkill('speak');cxPersist();toast('Nice — shadow it once more, faster');cxCheckRender()}
+function cxMine(b,w){const on=b.classList.toggle('on');b.textContent=on?'✓ Mine':'＋ Mine';
+ if(on){cxState.saved.add(w);const bk=bankFind(w);if(!S.mine[w])addMine(w,bk?bk.ar:'',bk?bk.ex:'')}
+ else{cxState.saved.delete(w);delete S.mine[w];save()}
+ cxPersist();toast(on?w+' is yours — back tonight 9:40':'Removed from Mine');cxCheckRender();renderConceptHome()}
+function cxDoneReading(b){cxState.done=true;cxState.read=true;b.textContent='✓ Done — tonight 9:40';
+ logSkill('read');cxPersist();toast('Done — words back tonight 9:40');cxCheckRender();renderConceptHome()}
+function cxCheckRender(){const r=cxCur;
+ const items=[['Read it',cxState.read||cxState.done],['Words '+cxState.saved.size+'/'+r.words.length,cxState.saved.size===r.words.length],
+  ['Said the line',cxState.spoken],['Quick check',cxState.quiz]];
+ const el=document.getElementById('artCheck');if(el)el.innerHTML=items.map(([t,d])=>
+  `<span class="${d?'done':''}"><i>✓</i>${t}</span>`).join('');
+ const steps=document.getElementById('artSteps');
+ if(steps)[...steps.children].forEach((b,i)=>b.classList.toggle('done',items[i][1]));
+ const wc=document.getElementById('artWordsCount');
+ if(wc)wc.textContent=cxState.saved.size+' / '+r.words.length+' saved'}
+function cxJump(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+/* Reading choices: article / news / story, branches inside each */
+const CXRTYPES={
+ article:{label:'Article',plural:'Articles',c:'#0e9aa7',icon:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>'},
+ news:{label:'News',plural:'News reads',c:'#2456e6',icon:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7"/></svg>'},
+ story:{label:'Story',plural:'Stories',c:'#7c4dff',icon:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-2-1.6-4.5-2-8-2v16c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2V3c-3.5 0-6 .4-8 2Z"/><path d="M12 5v16"/></svg>'}};
+const CXREADS=[
+{"id": "walking", "type": "article", "spec": "Mind & body", "topic": "Health", "level": "B1–B2", "time": 8, "long": true, "title": "The quiet power of walking every day", "lede": "A long, calm read in six small parts — stop anywhere and continue later.", "sections": [["A small walk, a clear head", "Most people think exercise must be hard to count. They picture a gym, heavy weights, and a shirt full of sweat. Walking looks too easy, so they ignore it. Yet a simple daily walk can change your body, your mood, and even the way you think. It asks for no special clothes, no money, and no perfect plan. You only need a door, a street, and a little time.\n\nThe first gift of walking is a clear head. When you sit for hours, your thoughts often go in circles. Problems feel bigger than they really are. After ten minutes outside, the same problem may look smaller. Your eyes see new things, your breathing slows down, and your brain gets a quiet break from screens. Many people find their best ideas while walking, not while staring at a desk.\n\nWalking also gives the day a shape. A morning walk says, “The day has started.” An evening walk says, “Work is finished.” This small routine can help you sleep better at night, because your body understands the difference between busy time and rest time. It is a simple signal, repeated every day, and simple signals are powerful."], ["What happens inside your body", "When you walk, your heart works a little harder and sends blood around your body more strongly. Your muscles use energy, your joints move, and your lungs take in more air. None of this feels dramatic, but the body notices. Over weeks, regular walking can improve fitness, help control weight, and support healthy blood pressure. It is gentle, so most people can do it often without long recovery.\n\nYour legs are not the only winners. Walking after a meal can help your body handle sugar from food more smoothly. It can also reduce stiffness in your back and neck after long hours of sitting. If you work at a computer, a short walk is like pressing a reset button for your posture. You stand taller, your shoulders drop, and your eyes rest from close work.\n\nThere is also a mental side. Movement can lift mood and lower stress. Sunlight during the day helps your body clock, which controls sleep and energy. Even on a cloudy day, outdoor light is stronger than most indoor light. So a walk is not only exercise. It is light, air, rhythm, and a change of place, all in one easy habit."], ["Why easy beats perfect", "Many health plans fail because they are too perfect. A person decides to run every morning, eat only clean food, and never miss a day. For three days, life is beautiful. On the fourth day, work is late, the weather is bad, or the body is tired. The plan breaks, and the person feels like a failure. Then they stop completely.\n\nWalking survives bad days because it can shrink. On a good day, you walk for forty minutes. On a busy day, you walk for ten. On a terrible day, you walk around the block once. The habit stays alive because the smallest version still counts. This is the secret of long-term change: protect the chain, even when the link is small.\n\nEasy also means you can repeat it for years. A hard workout is useful, and strength training has real value. But the best plan is not the one that looks impressive for a week. It is the one you still do next month and next year. Walking fits into real life: after dinner, before work, with a friend, or while listening to English."], ["Walking and learning English", "A walk can become a quiet English lesson. Listen to a short story while you walk, and your ears learn the music of the language. Repeat useful sentences out loud when the street is empty. Describe what you see: “The shop is closed.” “That man is carrying a heavy bag.” Simple sentences about real life are easy to remember because your eyes help your memory.\n\nYou can also review words while moving. Say a word, make a sentence, then say it again with a new ending. For example: “I am exhausted after work. I was exhausted yesterday. I do not want to feel exhausted tomorrow.” This kind of practice builds flexible English, not just a list of words. Your body is busy, so your mind stops being shy.\n\nWalking after studying may help memory too. Sleep is famous for saving new words, but a calm walk gives the brain time to organise what it learned. Do not fill every minute with noise. Sometimes listen, sometimes speak, and sometimes just think in English about your day. The goal is regular contact with the language, in a place that feels good."], ["How to start without pain", "Start smaller than you think. If you do almost no exercise now, begin with ten minutes a day for the first week. Walk at a pace where you can speak in full sentences, but breathing is a little faster than normal. Comfortable shoes matter more than expensive shoes. If your feet hurt, you will stop, and no plan can survive pain.\n\nAdd time slowly. When ten minutes feels easy, try fifteen. Later, add a hill, a faster minute, or a longer weekend walk. Keep most walks pleasant. One or two stronger walks each week are enough for many people. If you have a medical condition, chest pain, or serious joint problems, ask a doctor before increasing exercise.\n\nMake the walk easy to begin. Put your shoes near the door. Choose a route you like, with trees, shops, or a quiet street. Attach the walk to something you already do: after breakfast, after work, or after dinner. When the cue is clear, you do not waste energy deciding. You simply put on your shoes and go."], ["A habit for life", "Walking will not solve every problem. It will not replace sleep, good food, strength training, or medical care. But it is one of the few habits that helps almost everything a little: heart, mood, sleep, weight, thinking, and learning. Small help, repeated daily, becomes big change over a year.\n\nImagine walking twenty minutes a day. In a week, that is more than two hours of movement. In a year, it is over one hundred hours. You could listen to many English stories in that time, solve problems in your head, and arrive home calmer than you left. The walk becomes a daily meeting with yourself.\n\nSo do not wait for a perfect Monday. Start today, even if the walk is short. Leave the phone in your pocket for the first five minutes. Notice the street, the sky, and your breathing. Then let English join you, one sentence at a time. A small walk, repeated with care, can carry you a very long way."]], "summaries": ["Walking clears your head and gives your day a calm shape.", "Walking helps your heart, mood, sleep, and stiff back — gently.", "An easy habit you can shrink on bad days survives for years.", "Walk and practise English: listen, describe, and review words.", "Start with ten easy minutes, good shoes, and a clear cue.", "Twenty minutes a day becomes a hundred hours in a year."], "partWords": [["routine", "clear head"], ["fitness", "posture", "mood"], ["survive", "repeat", "chain"], ["describe", "flexible", "organise"], ["pace", "cue", "route"], ["habit", "calm", "carry"]], "words": [["routine", "something you do regularly"], ["fitness", "being strong and healthy"], ["posture", "the way you hold your body"], ["survive", "continue to live or exist"], ["flexible", "able to change easily"], ["pace", "the speed you move at"], ["cue", "a signal to start something"], ["calm", "quiet and relaxed"]], "quiz": [{"q": "What is the first gift of walking in the article?", "o": ["A clear head", "Heavy muscles", "A perfect plan"], "a": 0, "why": "✓ Walking gives you a clear head."}, {"q": "Why does walking survive bad days?", "o": ["It is always hard", "It can shrink to ten minutes", "It needs special clothes"], "a": 1, "why": "✓ It can shrink, so the habit stays alive."}, {"q": "How can a walk help your English?", "o": ["Only by reading fast", "By describing what you see", "By staying silent"], "a": 1, "why": "✓ Describe real life while you walk."}, {"q": "What is the best way to start?", "o": ["One hour on day one", "Ten easy minutes", "Wait for a perfect Monday"], "a": 1, "why": "✓ Start smaller than you think."}]},
+{id:'sleep',type:'article',spec:'Mind & body',topic:'Health',level:'B1',time:2,
+ title:'Why sleep makes your English stronger',
+ lede:'Your brain saves new words while you sleep — before tonight’s 9:40 review.',
+ sections:[['The idea','You learn a new word in the evening. The next morning, it feels easier to recall. That is not luck. While you sleep, your brain moves new words into long memory.'],
+ ['Why it works','Scientists call this consolidation. It works best with deep sleep. A short, light review before bed helps, because your brain keeps working on the last things you saw.'],
+ ['Your plan','Learn a few words, say them out loud, then sleep. In the morning, use one word in a real sentence. Small steps, every day, beat one long day of study.']],
+ words:[['recall','remember something'],['consolidation','making memory stronger'],['deep sleep','the strongest sleep stage']],
+ quiz:[{q:'Why does a new word feel easier the next morning?',o:['It was just luck','Sleep moved it into long memory','You read it twice'],a:1,why:'✓ Sleep moves new words into long memory.'},
+ {q:'What helps consolidation most?',o:['Deep sleep','One long study day','Reading very fast'],a:0,why:'✓ Consolidation works best with deep sleep.'},
+ {q:'What is tonight’s plan?',o:['Learn 20 new words','Skip the review','Review 5 words at 9:40, then sleep'],a:2,why:'✓ Review at 9:40, then let sleep do the rest.'}]},
+{id:'habits',type:'article',spec:'Life skills',topic:'Daily life',level:'B1',time:2,
+ title:'Why small habits beat big plans',
+ lede:'Ten steady minutes a day can change more than one huge day.',
+ sections:[['The idea','A big plan feels exciting on day one and heavy on day three. A small habit is easy to repeat, so it survives busy and tired days.'],
+ ['Why it works','Every repeat makes the action more automatic. You stop asking “Do I feel like it?” and simply start. Steady progress also shows you proof that you are moving.'],
+ ['Your plan','Pick one tiny step: five words, one minute of speaking, one short read. Do it at the same time each day, and only grow it when it feels easy.']],
+ words:[['habit','something you do often'],['steady','regular, not stopping'],['automatic','done without thinking']],
+ quiz:[{q:'Why does a small habit survive busy days?',o:['It is easy to repeat','It needs more energy','It is exciting'],a:0,why:'✓ A small habit is easy to repeat.'},
+ {q:'What does steady progress give you?',o:['More pressure','Proof you are moving','Less sleep'],a:1,why:'✓ It shows you proof that you are moving.'}]},
+{id:'names',type:'article',spec:'Work smart',topic:'Work',level:'B2',time:4,
+ title:'How to remember names at work',
+ lede:'A name is the fastest way to make a colleague feel seen.',
+ sections:[['The problem','You meet five new people in one morning. By lunch, every name is gone. The problem is rarely memory — it is attention. While they speak, you are planning your reply.'],
+ ['The method','Repeat the name at once: “Nice to meet you, Sara.” Then connect it to something you can picture — Sara with the red notebook, Omar near the window. One clear image beats silent repetition.'],
+ ['Make it stick','Use the name again before you leave, and write it down the same day with one detail. When you recall it next time, people notice, and conversations start warmer.']],
+ words:[['colleague','a person you work with'],['connect','join two things together'],['recall','remember something']],
+ quiz:[{q:'What is usually the real problem with names?',o:['Bad memory','Attention','Too many people'],a:1,why:'✓ It is attention, not memory.'},
+ {q:'What beats silent repetition?',o:['One clear image','Speaking louder','Writing it ten times'],a:0,why:'✓ One clear image beats silent repetition.'}]},
+{id:'protein',type:'article',spec:'Mind & body',topic:'Gym',level:'B2',time:2,
+ title:'What protein really does after the gym',
+ lede:'Training breaks muscle down a little. Food helps it rebuild.',
+ sections:[['The idea','When you train hard, tiny fibres in your muscles get small damage. That sounds bad, but it is the signal your body uses to rebuild them stronger.'],
+ ['Where protein fits','Protein gives your body the building blocks for that repair. You do not need a shake in five minutes; your total food across the day matters much more.'],
+ ['A simple target','Eat a clear protein source at each meal — eggs, chicken, fish, yoghurt, or beans. Sleep well too, because most repair happens while you rest.']],
+ words:[['muscle','the part that moves your body'],['repair','fix something damaged'],['source','where something comes from']],
+ quiz:[{q:'What matters most after training?',o:['A shake in five minutes','Your total food across the day','No food at all'],a:1,why:'✓ Your total food across the day matters most.'},
+ {q:'When does most repair happen?',o:['While you rest','During the last set','In the shower'],a:0,why:'✓ Most repair happens while you rest.'}]},
+{id:'buses',type:'news',spec:'City',topic:'Travel',level:'B1',time:1,
+ title:'Cities test quieter electric buses',
+ lede:'Streets get calmer when the loudest vehicles go electric.',
+ sections:[['The news','More cities are testing electric buses on busy routes. The buses are quieter, and they do not leave smoke at bus stops where people wait.'],
+ ['Why it matters','Passengers say the ride feels smoother, and people living near main roads hear less noise at night. The hard part is charging: buses need power and time between routes.']],
+ words:[['route','the way a bus travels'],['passenger','a person travelling in a vehicle'],['charging','putting power into a battery']],
+ quiz:[{q:'Why do passengers like the new buses?',o:['They are louder','The ride feels smoother','They are smaller'],a:1,why:'✓ The ride feels smoother.'},
+ {q:'What is the hard part?',o:['Charging the buses','Finding drivers','Painting them'],a:0,why:'✓ Charging needs power and time.'}]},
+{id:'battery',type:'news',spec:'Tech',topic:'Tech',level:'B2',time:2,
+ title:'A phone battery that lasts two days',
+ lede:'New battery designs promise fewer charges — with trade-offs.',
+ sections:[['The news','Engineers are testing phone batteries that can last two full days of normal use. The secret is a new material that stores more energy in the same space.'],
+ ['The trade-off','Early versions charge more slowly and cost more to make. Companies must also prove the batteries stay safe and strong after years of daily charging.'],
+ ['What to watch','If prices fall, two-day phones could become normal. Until then, screen brightness and background apps still decide how long your battery really lasts.']],
+ words:[['store','keep something for later'],['trade-off','a balance between two things'],['brightness','how much light a screen gives']],
+ quiz:[{q:'What is the trade-off of the new battery?',o:['It charges more slowly','It is heavier than a car','It needs no power'],a:0,why:'✓ Early versions charge more slowly.'},
+ {q:'What still decides battery life today?',o:['The phone colour','Brightness and background apps','The case'],a:1,why:'✓ Brightness and background apps decide it.'}]},
+{id:'runners',type:'news',spec:'Sport',topic:'Gym',level:'B1',time:1,
+ title:'Runners join a sunrise race by the sea',
+ lede:'Hundreds started before the heat, and finished with breakfast.',
+ sections:[['The news','Hundreds of runners joined a sunrise race by the sea this weekend. They started in the cool early light and finished as the city was waking up.'],
+ ['Why sunrise','Organisers say early races are safer in hot weather and easier for beginners. Many runners were joining their first race, with friends cheering at the finish.']],
+ words:[['sunrise','when the sun comes up'],['organiser','a person who plans an event'],['cheer','shout happily for someone']],
+ quiz:[{q:'Why did the race start at sunrise?',o:['The sea is louder then','It is cooler and safer','Buses are free'],a:1,why:'✓ Early races are safer in hot weather.'},
+ {q:'Who was at the finish?',o:['Friends cheering','Nobody','Only judges'],a:0,why:'✓ Friends were cheering at the finish.'}]},
+{id:'markets',type:'news',spec:'Money',topic:'Money',level:'B2',time:2,
+ title:'Markets rise after a calm week',
+ lede:'Steady news can move prices as much as big news.',
+ sections:[['The news','Stock markets rose slowly this week after several calm days of economic news. Investors who had been waiting started buying again.'],
+ ['Reading the move','A calm rise usually means people feel less worried, not that everything is perfect. One surprise report can still change the mood in a single afternoon.'],
+ ['For your money','Short moves are hard to predict. Most people do better with a clear plan and regular saving than with chasing every daily rise and fall.']],
+ words:[['investor','a person who puts money in to grow it'],['predict','say what will happen'],['regular','happening often, in a pattern']],
+ quiz:[{q:'What does a calm rise usually mean?',o:['Everything is perfect','People feel less worried','Prices will never fall'],a:1,why:'✓ People feel less worried.'},
+ {q:'What do most people do better with?',o:['Chasing daily moves','A clear plan and regular saving','Waiting for surprises'],a:1,why:'✓ A clear plan and regular saving.'}]},
+{id:'coffee',type:'story',spec:'Daily story',topic:'Daily life',level:'B1',time:2,
+ title:'The late coffee',
+ lede:'Omar was late, the coffee was hot, and the meeting moved.',
+ sections:[['Morning','Omar ran to the café with his bag half open. “One coffee, quickly, please,” he said. The barista smiled. “For the meeting again?”'],
+ ['The surprise','At the office, the meeting room was empty. His phone buzzed: “Meeting moved to eleven. Relax.” Omar sat down, drank his coffee slowly, and laughed.'],
+ ['The lesson','He arrived early the next day — with two coffees. One for him, and one for the barista who always knew.']],
+ words:[['barista','a person who makes coffee'],['buzz','make a short vibrating sound'],['relax','rest and feel calm']],
+ quiz:[{q:'Why was the meeting room empty?',o:['It was a holiday','The meeting moved to eleven','Omar was in the wrong building'],a:1,why:'✓ The meeting moved to eleven.'},
+ {q:'What did Omar do the next day?',o:['Skipped coffee','Arrived early with two coffees','Ran faster'],a:1,why:'✓ He arrived early with two coffees.'}]},
+{id:'shoes',type:'story',spec:'Work story',topic:'Work',level:'B1',time:2,
+ title:'The interview shoes',
+ lede:'New shoes, a long walk, and one honest answer.',
+ sections:[['The walk','Mona bought new shoes for her interview. They looked perfect — and hurt after ten minutes. She walked slowly, trying not to limp.'],
+ ['The interview','“Tell me about a hard day,” the manager asked. Mona smiled. “Today. I walked here in new shoes.” Everyone laughed, and the room felt friendly.'],
+ ['After','She got the job. On her first day, she wore her old comfortable shoes — and kept the new ones for photos.']],
+ words:[['limp','walk with difficulty'],['honest','saying the truth'],['comfortable','feeling good to wear or use']],
+ quiz:[{q:'Why did Mona walk slowly?',o:['Her new shoes hurt','She was lost','It was raining'],a:0,why:'✓ Her new shoes hurt.'},
+ {q:'What made the room feel friendly?',o:['A long answer','Her honest joke','The new shoes'],a:1,why:'✓ Her honest answer made everyone laugh.'}]},
+{id:'train',type:'story',spec:'Travel story',topic:'Travel',level:'B2',time:4,
+ title:'A bag on the night train',
+ lede:'One forgotten bag, three stations, and a kind stranger.',
+ sections:[['The platform','Karim stepped off the night train and watched it leave. Only then did he feel his shoulder: light. His bag — with his passport — was still on the train.'],
+ ['The chase','He ran to the station office. The worker called the next station, then the one after. “A passenger found a bag,” she said. “He is waiting with it at platform two.”'],
+ ['The stranger','The man refused money. “Someone once did this for me,” he said. Karim bought him tea, and they talked until the next train home.']],
+ words:[['platform','where you wait for a train'],['stranger','a person you do not know'],['refuse','say no to something']],
+ quiz:[{q:'What was inside Karim’s bag?',o:['His passport','Only clothes','A laptop'],a:0,why:'✓ His passport was in the bag.'},
+ {q:'Why did the stranger refuse money?',o:['He was rich','Someone once helped him too','He was in a hurry'],a:1,why:'✓ Someone once did this for him.'}]},
+{id:'lastset',type:'story',spec:'Gym story',topic:'Gym',level:'B1',time:1,
+ title:'The last set',
+ lede:'One more set, or go home? The gym was almost empty.',
+ sections:[['Almost done','The gym was quiet and Sam was tired. One last set stood between him and dinner. He almost picked up his bag.'],
+ ['One more','“Just five,” he told himself. He did eight. His coach nodded from across the room: “That is the set that counts.”']],
+ words:[['set','a group of repeated exercises'],['coach','a person who trains you'],['count','matter, be important']],
+ quiz:[{q:'How many did Sam do?',o:['Five','Eight','None'],a:1,why:'✓ He did eight.'},
+ {q:'Which set counts, says the coach?',o:['The first','The easy one','The last one'],a:2,why:'✓ The last set is the one that counts.'}]}];
+let cxFilter={type:'article',spec:'All',topic:'All',level:'All',time:'All'};let cxFiltersOpen=false;
+function cxToggleFilters(){cxFiltersOpen=!cxFiltersOpen;cxRenderReads()}
+let cxFrom='today';cxCur=CXREADS[0];
+function cxOpenReads(type){cxFilter={type:type||'article',spec:'All',topic:'All',level:'All',time:'All'};
+ cxRenderReads();go('cxreads')}
+function cxSetFilter(k,v){cxFilter[k]=v;if(k==='type')cxFilter.spec='All';cxRenderReads()}
+function cxClearFilters(){cxFiltersOpen=false;const t=cxFilter.type;
+ cxFilter={type:t,spec:'All',topic:'All',level:'All',time:'All'};cxRenderReads()}
+function cxChipRow(kind,vals,fc){return `<div class="fchips${kind==='spec'?' spec':''}" style="--fc:${fc}">`+
+ vals.map(v=>`<button class="${String(cxFilter[kind])===String(v)?'on':''}" onclick="cxSetFilter('${kind}',${typeof v==='number'?v:`'${v}'`})">${v==='All'?(kind==='time'?'Any time':'All'):kind==='time'?v+' min':kind==='level'&&v==='B1'?'B1 · mine':v}</button>`).join('')+'</div>'}
+function cxRenderReads(){const t=CXRTYPES[cxFilter.type];
+ document.getElementById('typeTabs').innerHTML=Object.keys(CXRTYPES).map(k=>{
+  const n=CXREADS.filter(r=>r.type===k).length;
+  return `<button class="${k==='news'?'ttNews':k==='story'?'ttStory':''} ${cxFilter.type===k?'on':''}" onclick="cxSetFilter('type','${k}')" aria-pressed="${cxFilter.type===k}"><span class="tic2">${CXRTYPES[k].icon}</span><b>${CXRTYPES[k].label}</b><small>${n}</small></button>`}).join('');
+ const specs=['All',...new Set(CXREADS.filter(r=>r.type===cxFilter.type).map(r=>r.spec))];
+ const topics=['All',...new Set(CXREADS.map(r=>r.topic))];
+ const activeN=(cxFilter.topic!=='All')+(cxFilter.level!=='All')+(cxFilter.time!=='All');
+ const summary=[cxFilter.topic,cxFilter.level==='All'?'':cxFilter.level,cxFilter.time==='All'?'':cxFilter.time+' min'].filter(x=>x&&x!=='All').join(' · ')||'Topic · level · time';
+ document.getElementById('readFilters').innerHTML=
+  `<div class="branchRow"><span class="blabel">${t.label}</span><div class="fchips spec scroll" style="--fc:${t.c}">`+
+   specs.map(v=>`<button class="${cxFilter.spec===v?'on':''}" onclick="cxSetFilter('spec','${v}')">${v}</button>`).join('')+'</div></div>'+
+  `<div class="filterBar"><button id="readsFilterBtn" onclick="cxToggleFilters()" aria-expanded="${cxFiltersOpen}">Filters${activeN?`<span class="fbadge">${activeN}</span>`:''} ${cxFiltersOpen?'⌃':'⌄'}</button><span class="filterSummary">${summary}</span></div>`+
+  `<div class="filterPanel${cxFiltersOpen?' open':''}">`+
+  `<div class="fblock"><div class="flabel"><i style="background:#f0a832"></i><span class="tag">Topic</span></div>${cxChipRow('topic',topics,'#f0a832')}</div>`+
+  `<div class="fduo"><div class="fblock"><div class="flabel"><i style="background:#0d9d6c"></i><span class="tag">Level</span></div>${cxChipRow('level',['All','B1','B2'],'#0d9d6c')}</div>`+
+  `<div class="fblock"><div class="flabel"><i style="background:#e5488d"></i><span class="tag">Reading time</span></div>${cxChipRow('time',['All',1,2,4],'#e5488d')}</div></div></div>`;
+ const list=CXREADS.filter(r=>r.type===cxFilter.type&&
+  (cxFilter.spec==='All'||r.spec===cxFilter.spec)&&
+  (cxFilter.topic==='All'||r.topic===cxFilter.topic)&&
+  (cxFilter.level==='All'||r.level===cxFilter.level)&&
+  (cxFilter.time==='All'||r.time===cxFilter.time));
+ document.getElementById('readsCount').textContent=list.length+' of '+CXREADS.length+' reads';
+ document.getElementById('readsHead').textContent=t.plural+' for you';
+ const active=cxFilter.spec!=='All'||cxFilter.topic!=='All'||cxFilter.level!=='All'||cxFilter.time!=='All';
+ document.getElementById('readsClear').style.visibility=active?'visible':'hidden';
+ document.getElementById('readList').innerHTML=list.length?list.map(r=>
+  `<button class="readCard ${r.type==='news'?'tNews':r.type==='story'?'tStory':''}" onclick="cxOpenRead('${r.id}')" aria-label="Read ${esc(r.title)}">
+   <span class="aic">${CXRTYPES[r.type].icon}</span>
+   <span class="abody"><span class="tag">${CXRTYPES[r.type].label} · ${r.spec} · ${r.topic}</span>
+   <h3>${esc(r.title)}</h3><p>${esc(r.lede)}</p>
+   <span class="meta2"><span class="ameta"><span>${r.level}</span><span>${r.long?r.sections.reduce((n,x)=>n+x[1].split(/\s+/).length,0).toLocaleString()+' words · '+r.sections.length+' parts':r.time+' min read'}</span><span>${r.words.length} words</span></span><b class="aread">Read ›</b></span></span></button>`).join('')
+  :`<div class="readsEmpty"><b>Nothing here yet</b><p>No ${t.label.toLowerCase()} matches this mix. Loosen one filter and reads will appear.</p><button onclick="cxClearFilters()">Show all ${t.plural.toLowerCase()}</button></div>`}
+function cxOpenRead(id,from){cxCur=CXREADS.find(r=>r.id===id)||CXREADS[0];
+ cxFrom=from||(document.getElementById('page-cxreads').classList.contains('on')?'cxreads':'today');
+ cxRenderArticle();go('cxarticle')}
+function cxGoBack(){if(cxFrom==='cxreads'){cxRenderReads();go('cxreads')}else go('today')}
+
+function cxLongKey(){return cxCur.id}
+function cxLongSave(){cxPersist()}
+function cxLongLoad(){const s=(S.cxReads||{})[cxCur.id];return s?{part:s.part||0,done:s.doneParts||[]}:null}
+function cxKwHtml(text,words){let html=esc(text);
+ words.forEach(([w,m])=>{const re=new RegExp('\\b('+w.split(' ').join('\\s+')+')\\b','i');
+  html=html.replace(re,`<button class="kw" onclick="toast('${w} = ${m}')">$1</button>`)});
+ return html}
+function cxRenderLongBody(r,wc){const saved=cxLongLoad();
+ cxLongDone=new Set(saved&&saved.done||[]);cxLongPart=saved&&saved.part||0;{const fu=r.sections.findIndex((_,i)=>!cxLongDone.has(i));if(fu>cxLongPart)cxLongPart=fu}
+ const rb=document.getElementById('resumeBar');
+ if(saved&&(cxLongPart>0||cxLongDone.size)){rb.className='resumeBar on';
+  rb.innerHTML=`<span class="rt"><b>Welcome back</b><small>You stopped at Part ${cxLongPart+1} of ${r.sections.length} · ${cxLongDone.size} done. Your place is saved.</small></span><button onclick="cxLongGo(${cxLongPart})">Continue ›</button>`}
+ else{rb.className='resumeBar';rb.innerHTML=''}
+ document.getElementById('artToc').innerHTML=r.sections.map(([label],i)=>
+  `<button id="toc${i}" class="${cxLongDone.has(i)?'done':''} ${i===cxLongPart?'now':''}" onclick="cxLongGo(${i})"><i>${cxLongDone.has(i)?'✓':i+1}</i>${label}</button>`).join('');
+ document.getElementById('artBody').innerHTML=r.sections.map(([label,text],i)=>{
+  const mins=Math.max(1,Math.max(1,Math.round(text.split(/\s+/).length/130)));
+  const paras=text.split(/\n\n+/).map(p=>`<p class="para">${cxKwHtml(p,r.words)}</p>`).join('');
+  const pw=(r.partWords[i]||[]).map(w=>{const extra={'clear head':'thinking clearly','describe':'say what something is like','organise':'put in order','chain':'connected things, one after another','route':'the way you travel','carry':'take something with you'};const f=r.words.find(x=>x[0]===w)||(extra[w]?[w,extra[w]]:null);
+   return `<button onclick="toast('${w}${f?' = '+f[1]:''}')">${w}</button>`}).join('');
+  const last=i===r.sections.length-1;
+  return `<section class="longPart ${cxLongDone.has(i)?'done':''}" id="part${i}">
+   <div class="phead"><span class="pnum">${cxLongDone.has(i)?'✓':i+1}</span>
+   <span class="pt"><span class="tag">Part ${i+1} of ${r.sections.length} · ≈ ${mins} min</span><h2>${label}</h2></span>
+   <button class="secListen" onclick="cxSecListen(${i})" aria-label="Listen to part ${i+1}"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5Z"/></svg></button></div>
+   <div class="pbody">${paras}</div>
+   <div class="inShort"><span class="tag">In short</span><p>${r.summaries[i]}</p>
+   <div class="partWords">${pw}</div></div>
+   <button class="partDone ${cxLongDone.has(i)?'done':''}" id="pd${i}" onclick="cxLongDonePart(${i})">${cxLongDone.has(i)?'✓ Part done':last?'✓ Finish the article':'Done — next part ›'}</button>
+  </section>`}).join('');
+ document.getElementById('longFoot').innerHTML=`<div class="longFoot"><b>${wc.toLocaleString()} words, part by part</b><p>Words and questions are below. Your place saves automatically — leave and continue any time.</p></div>`;
+ cxLongProgress()}
+function cxLongGo(i){cxLongPart=i;cxLongSave();cxLongProgress();
+ const el=document.getElementById('part'+i);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+function cxLongDonePart(i){cxLongDone.add(i);
+ const last=i===cxCur.sections.length-1;cxLongPart=last?i:i+1;cxLongSave();
+ const sec=document.getElementById('part'+i);if(sec){sec.classList.add('done');
+  sec.querySelector('.pnum').textContent='✓';
+  const b=document.getElementById('pd'+i);b.classList.add('done');b.textContent='✓ Part done'}
+ const toc=document.getElementById('toc'+i);if(toc){toc.classList.add('done');toc.querySelector('i').textContent='✓'}
+ if(last){cxState.read=true;cxCheckRender();toast('Article finished — words and questions below');
+  document.getElementById('artWordsList').scrollIntoView({behavior:'smooth',block:'start'})}
+ else{toast('Part '+(i+1)+' done — saved');cxLongGo(i+1)}
+ cxLongProgress()}
+function cxLongProgress(){if(!cxCur.long)return;const n=cxCur.sections.length;
+ const pct=Math.round(cxLongDone.size/n*100);
+ const left=Math.max(0,Math.round(cxCur.time*(1-cxLongDone.size/n)));
+ const pc=document.getElementById('readPct');
+ if(pc)pc.textContent='Part '+(cxLongPart+1)+'/'+n+' · '+pct+'% · ≈ '+left+' min left';
+ const f=document.getElementById('readFill');if(f)f.style.width=pct+'%';
+ document.querySelectorAll('.toc button').forEach((b,i)=>b.classList.toggle('now',i===cxLongPart))}
+function cxRenderArticle(){const r=cxCur,t=CXRTYPES[r.type];const isLong=!!r.long;document.getElementById('page-cxarticle').classList.toggle('long',isLong);cxState=cxLoadState();try{speechSynthesis.cancel()}catch(e){}
+ const page=document.getElementById('page-cxarticle');page.style.setProperty('--c',t.c);
+ document.getElementById('artIcon').innerHTML=t.icon;
+ document.getElementById('artWordsLabel').textContent='Words in this '+t.label.toLowerCase();
+ document.getElementById('artTag').textContent=(r.id==='sleep'?'Article of the day':t.label)+' · '+r.spec+' · '+r.topic;
+ document.getElementById('artTitle').textContent=r.title;
+ document.getElementById('artLede').textContent=r.lede;
+ const wc=r.sections.reduce((n,x)=>n+x[1].split(/\s+/).length,0);document.getElementById('artMeta').innerHTML=isLong?`<span>${r.level}</span><span>${wc.toLocaleString()} words</span><span>${r.sections.length} parts</span><span>≈ ${r.time} min</span>`:`<span>${r.level}</span><span>${r.long?r.sections.reduce((n,x)=>n+x[1].split(/\s+/).length,0).toLocaleString()+' words · '+r.sections.length+' parts':r.time+' min read'}</span><span>${r.words.length} words</span><span>${r.quiz.length} questions</span>`;
+ const back=cxFrom==='reads'?'‹ Reads':'‹ Today';
+ document.getElementById('artBack').textContent=back;
+ document.getElementById('artBack2').textContent=back;
+ document.getElementById('readFill').style.width='0';document.getElementById('readPct').textContent='0%';document.getElementById('artGoal').textContent=isLong?'Long read · part by part':'Goal · '+r.words.length+' words + '+r.quiz.length+' questions';document.getElementById('artSpeakSent').textContent='“'+r.sections[0][1].split('. ')[0]+'.”';const rec=document.getElementById('artRec');rec.classList.remove('done');rec.textContent='● Record me';const dn=document.getElementById('artDone');dn.textContent='✓ Done reading';document.getElementById('artTonightWords').innerHTML=r.words.map(([w])=>'<span>'+w+'</span>').join('');document.getElementById('artSteps').style.display=isLong?'none':'';document.querySelector('.speakStrip').style.display=isLong?'none':'';document.getElementById('artSteps').innerHTML=[['#0e9aa7','1','Read',r.time+' min','artBody'],['#2456e6','2','Words',r.words.length+' to catch','artWordsList'],['#7c4dff','3','Say it','1 line','artSpeakSent'],['#ff5a3c','4','Check',r.quiz.length+' questions','artQ']].map(([c,n,b,sm,id])=>`<button style="--sc:${c}" onclick="cxJump('${id}')"><i>${n}</i><b>${b}</b><small>${sm}</small></button>`).join('');const nx=CXREADS[(CXREADS.indexOf(r)+1)%CXREADS.length],nt=CXRTYPES[nx.type];const nb=document.getElementById('artNext');nb.style.setProperty('--nc',nt.c);nb.onclick=()=>cxOpenRead(nx.id,cxFrom);nb.innerHTML=`<span class="aic">${nt.icon}</span><span><span class="tag">Next read · ${nt.label}</span><b>${esc(nx.title)}</b><small>${nx.level} · ${nx.time} min · ${nx.words.length} words</small></span><span class="go">Read ›</span>`;
+ const listen=document.getElementById('artListen');listen.dataset.on='0';
+ listen.innerHTML='<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5Z"/></svg> Listen';
+ if(isLong){cxRenderLongBody(r,wc)}else{
+ document.getElementById('artToc').innerHTML='';document.getElementById('resumeBar').className='resumeBar';document.getElementById('longFoot').innerHTML='';
+ document.getElementById('artBody').innerHTML=r.sections.map(([label,text],i)=>{
+  let html=esc(text);
+  r.words.forEach(([w,m])=>{const re=new RegExp('\\b('+w.split(' ').join('\\s+')+')\\b','i');
+   html=html.replace(re,`<button class="kw" onclick="toast('${w} = ${m}')">$1</button>`)});
+  const key=text.split('. ')[0]+'.';
+  return `<section class="artSec"><div class="slabel"><i>${i+1}</i><span class="tag">${label}</span><button class="secListen" onclick="cxSecListen(${i})" aria-label="Listen to part ${i+1}"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5Z"/></svg></button></div><p class="body">${html}</p><p class="keyLine">Key line — ${esc(key)}</p></section>`}).join('')}
+ document.getElementById('artWordsList').innerHTML=r.words.map(([w,m])=>
+  `<div class="wrow"><span class="wt"><b>${w}</b><small>${m}</small></span><span class="wacts"><button class="wicon" onclick="cxWordListen('${w}')" aria-label="Listen to ${w}"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5Z"/></svg></button><button class="wmine" onclick="cxMine(this,'${w}')">＋ Mine</button></span></div>`).join('');
+ cxCheckRender();
+ cxQi=0;cxScore=0;cxQRender()}
+let cxQi=0,cxScore=0,cxAnswered=false;
+function cxQRender(){const quiz=cxCur.quiz,item=quiz[cxQi];
+ document.getElementById('artQtext').textContent=item.q;
+ document.querySelector('#artQ .qprog').innerHTML='<span id="artQprog">'+(cxQi+1)+' / '+quiz.length+'</span>'+
+  quiz.map((_,i)=>'<i class="'+(i<cxQi?'done':i===cxQi?'on':'')+'"></i>').join('');
+ document.getElementById('artQopts').innerHTML=item.o.map((x,i)=>
+  `<button onclick="cxQAns(this,${i})">${x}</button>`).join('');
+ document.getElementById('artQmsg').textContent='Pick one.';
+ const nx=document.getElementById('artQnext');nx.style.visibility='hidden';
+ nx.textContent=cxQi===quiz.length-1?'Finish ✓':'Next ›';cxAnswered=false}
+function cxQAns(b,i){if(cxAnswered)return;cxAnswered=true;const item=cxCur.quiz[cxQi];
+ const btns=[...document.querySelectorAll('#artQopts button')];
+ btns.forEach(x=>x.disabled=true);
+ if(i===item.a){b.classList.add('right');cxScore++}
+ else{b.classList.add('wrong');btns[item.a].classList.add('right')}
+ document.getElementById('artQmsg').textContent=i===item.a?item.why:'Not quite — '+item.why.slice(2);
+ document.getElementById('artQnext').style.visibility='visible'}
+function cxQNext(){const quiz=cxCur.quiz;
+ if(cxQi<quiz.length-1){cxQi++;cxQRender();return}
+ document.getElementById('artQtext').textContent='Done — '+cxScore+' / '+quiz.length+' right.';
+ document.getElementById('artQopts').innerHTML='';
+ document.querySelector('#artQ .qprog').innerHTML='<span id="artQprog">'+quiz.length+' / '+quiz.length+'</span>'+
+  quiz.map(()=>'<i class="done"></i>').join('');
+ document.getElementById('artQmsg').textContent='The words come back tonight at 9:40.';cxState.quiz=true;cxState.score=cxScore;logSkill('read');cxPersist();cxCheckRender();
+ const nx=document.getElementById('artQnext');nx.textContent='Again ↻';
+ nx.onclick=()=>{cxQi=0;cxScore=0;nx.onclick=artQNext;cxQRender()}}
+addEventListener('scroll',()=>{const f=document.getElementById('readFill');
+ if(!f||!cxCur||!document.getElementById('page-cxarticle').classList.contains('on'))return;
+ const max=document.documentElement.scrollHeight-innerHeight;
+ if(cxCur.long){let cur=0;cxCur.sections.forEach((_,i)=>{const el=document.getElementById('part'+i);if(el&&el.getBoundingClientRect().top<innerHeight*.45)cur=i});if(cur>cxLongPart){cxLongPart=cur;cxLongSave()}cxLongProgress();return}const pct=max>0?Math.min(100,Math.round(scrollY/max*100)):100;f.style.width=pct+'%';const pc=document.getElementById('readPct');if(pc)pc.textContent=pct+'%';if(pct>85&&!cxState.read){cxState.read=true;cxCheckRender()}},{passive:true});
+
+function renderAll(){renderConceptHome();paintTalkAccordion();renderGuess();renderMine();renderStats();renderQuick();renderFilters();renderPacks();renderBank();renderMineWords();renderReview();renderPath();renderShadow();renderMistakes();renderTrap();renderDiary();renderReads();renderSettings();renderAchievements(false)}
 document.body.classList.toggle('showar',!!S.ar);
 $('arBtn').textContent=S.ar?'Hide Arabic':'Show Arabic';
 applyTheme();save();paintTalkSections();paintProgressSections();renderAll();renderReminder();scheduleReminder();loadVoices();moveInd();requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
@@ -5371,6 +6406,8 @@ function mergeState(remote){
     trapIdx:S.trapIdx||remote.trapIdx||0,memSession:S.memSession||remote.memSession,
     vrSession:S.vrSession||remote.vrSession,vrDone:Math.max(S.vrDone||0,remote.vrDone||0),
     readsDone:Object.assign({},remote.readsDone,S.readsDone),
+    cxReads:(()=>{const o=Object.assign({},remote.cxReads);for(const k of Object.keys(S.cxReads||{}))
+      if(!o[k]||(S.cxReads[k].at||0)>=(o[k].at||0))o[k]=S.cxReads[k];return o})(),
     ex:{idx:Math.max((S.ex||{}).idx||0,(remote.ex||{}).idx||0),
         right:Math.max((S.ex||{}).right||0,(remote.ex||{}).right||0)},
     days:[...new Set([...(S.days||[]),...(remote.days||[])])],
@@ -5421,7 +6458,7 @@ function saveCloudFields(){
 addEventListener('online',()=>{checkContent(false);syncNow(true)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkContent(false);syncNow(true)}});
 /* ---- update popup: new app version or new words, never mid-exercise ---- */
-const APP_VERSION='2026.12.31.12';
+const APP_VERSION='2026.12.31.13';
 let pendingUpdate=null,updateTimer=null,swReg=null;
 function updateBusy(){
   if(document.querySelector('dialog[open]:not(#updateDlg)'))return true;
