@@ -1859,6 +1859,95 @@ body.reduce-motion #page-today .loop:after,body.reduce-motion #page-today .loop 
 body.reduce-motion #page-today .loop .pt:nth-child(2).now .node svg,
 body.reduce-motion #page-today .qdots i,body.reduce-motion #page-today .qpanel.swap,
 body.reduce-motion #page-today .guess .opts button{animation:none}
+
+/* --- Settings 2026-12-31: colour sections, summary first, one tap --- */
+#page-settings h1{margin-bottom:2px}
+#page-settings .sub{margin-bottom:12px}
+.setjump{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.setjump button{height:38px;border:1px solid var(--line);border-radius:13px;background:var(--card,#fff);
+ color:var(--ink);font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;line-height:1}
+.setjump button i{width:8px;height:8px;border-radius:50%;background:var(--sc);flex:0 0 auto}
+.setjump button.on{border-color:var(--sc);background:color-mix(in srgb,var(--sc) 12%,var(--card,#fff));color:var(--ink)}
+body.night .setjump button{background:#111a2e;border-color:#26324e;color:#eef2ff}
+body.night .setjump button.on{background:color-mix(in srgb,var(--sc) 24%,#111a2e)}
+.setsec{--sc:#2563eb;border:1px solid color-mix(in srgb,var(--sc) 28%,var(--line));border-radius:20px;
+ background:color-mix(in srgb,var(--sc) 5%,var(--card,#fff));margin:0 0 10px;overflow:hidden;scroll-margin-top:14px}
+body.night .setsec{background:color-mix(in srgb,var(--sc) 13%,#0d1628);border-color:color-mix(in srgb,var(--sc) 38%,#26324e)}
+.setsec[data-c=voice]{--sc:#f0512e}.setsec[data-c=day]{--sc:#15965c}.setsec[data-c=notif]{--sc:#7c4dff}
+.setsec[data-c=sync]{--sc:#0e9aa7}.setsec[data-c=data]{--sc:#d97706}
+.sethead{width:100%;min-height:58px;border:0;background:none;color:var(--ink);display:flex;align-items:center;gap:11px;
+ padding:10px 13px;text-align:left;cursor:pointer}
+.setic{width:36px;height:36px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;
+ background:color-mix(in srgb,var(--sc) 16%,#fff);color:var(--sc)}
+body.night .setic{background:color-mix(in srgb,var(--sc) 26%,#0d1628)}
+.setic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.sethead .st{flex:1;min-width:0}.sethead .st b{display:block;font-size:14.5px;line-height:1.15;letter-spacing:-.01em}
+.sethead .st span{display:block;font-size:11.5px;font-weight:750;color:var(--mut);margin-top:3px;line-height:1.25;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.setchev{width:28px;height:28px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;color:var(--sc);
+ background:color-mix(in srgb,var(--sc) 12%,transparent);transition:transform .28s cubic-bezier(.3,.75,.25,1)}
+.setchev svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.setsec.open .setchev{transform:rotate(180deg)}
+.setbody{display:none;padding:0 13px 8px;border-top:1px solid color-mix(in srgb,var(--sc) 18%,var(--line))}
+.setsec.open .setbody{display:block;animation:setIn .28s cubic-bezier(.3,.75,.25,1)}
+@keyframes setIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+#page-settings .setrow{padding:10px 0;gap:10px;flex-wrap:nowrap}
+#page-settings .setrow .st{flex:1 1 auto;min-width:0}
+#page-settings .setrow .st b{font-size:13.5px}
+#page-settings .setrow .st span{font-size:11.5px;margin-top:1px}
+#page-settings .seg{height:36px;align-items:center}
+#page-settings .seg button{height:30px;padding:0 11px;display:inline-flex;align-items:center;justify-content:center}
+#page-settings .seg button.on{background:var(--sc,#2563eb);color:#fff}
+#page-settings .setsel,#page-settings .settime{height:38px;padding:0 10px;border-radius:12px;flex:0 1 auto}
+#setStation,#setVoiceSel{flex:0 1 190px}
+#page-settings .timepair{flex:0 1 190px}
+#page-settings .switch{flex:0 0 auto}
+.seticon{width:38px;height:38px;min-width:38px;border-radius:13px;border:1px solid color-mix(in srgb,var(--sc,#2563eb) 35%,var(--line));
+ background:color-mix(in srgb,var(--sc,#2563eb) 13%,#fff);color:var(--sc,#2563eb);display:inline-grid;place-items:center;cursor:pointer;padding:0}
+body.night .seticon{background:color-mix(in srgb,var(--sc,#2563eb) 24%,#0d1628)}
+.seticon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;display:block}
+.seticon:active{transform:scale(.94)}
+.seticon.on{background:var(--sc,#2563eb);color:#fff}
+.seticon.danger{--sc:#d63d22;color:#d63d22}
+.seticon.danger.armed{background:#d63d22;color:#fff;border-color:#d63d22}
+.setacts{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:9px 0 4px}
+.setnote{font-size:11.5px;line-height:1.45;color:var(--mut);margin:8px 0 4px}
+#page-settings .memrow{display:flex;align-items:center;gap:8px}
+#page-settings .memrow input{height:38px;min-width:0;flex:1}
+@media(max-width:380px){.setjump{gap:6px}.setjump button{font-size:11px;padding:0 4px}.sethead{padding:9px 11px;gap:9px}
+ .setbody{padding:0 11px 7px}#page-settings .seg button{padding:0 8px}.setrange{width:104px}}
+@media(prefers-reduced-motion:reduce){.setsec.open .setbody{animation:none}.setchev{transition:none}}
+
+/* --- Settings + Finish it fixes 2026-12-31 --- */
+#page-settings .setjump{position:static;transform:none}
+#page-settings .setjump button{height:38px;min-height:38px;max-height:38px;flex-direction:row;padding:0 6px}
+.sethead .st span{white-space:normal;overflow:visible;text-overflow:clip}
+#page-today .qpanel h2{width:100%}
+#page-today .guess .blank{width:auto;max-width:100%;height:auto;min-height:24px;padding:1px 8px;
+ line-height:1.15;text-align:center;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#page-today .guess .opts button{white-space:nowrap;height:auto;min-height:38px;max-height:none;display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:7px 19px;line-height:1.2;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#page-today .guessmsg{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#page-today .guessfoot{min-height:0}
+@media(max-width:380px){#page-today .guess .opts button{min-height:36px;padding:6px 17px}}
+
+/* Mine label contrast: description span rule must not colour button labels */
+.minirow>div>span{font-size:12px;color:var(--mut);flex:1}
+.pill.add,.pill.add .alab,.pill.add .icn{color:#fff}
+.pill.add.mine,.pill.add.mine .alab,.pill.add.mine .icn{color:#fff}
+.wordcard .acts .pill.add,.wordcard .acts .pill.add .alab,.wordcard .acts .pill.add .icn{color:#0c1425}
+.wordcard .acts .pill.add.mine,.wordcard .acts .pill.add.mine .alab,.wordcard .acts .pill.add.mine .icn{color:#fff}
+#page-today .guess .tag{line-height:1.4;overflow:visible}
+
+/* Shadowing buttons: equal small rows, never clipped or overlapping */
+#shadowTile .tag{white-space:normal;overflow:visible;line-height:1.35}
+#shadowTile .shadowline,#shadowTile #shadowWhy{overflow:visible;overflow-wrap:anywhere}
+#shadowTile .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:stretch}
+#shadowTile .acts .pill{width:100%;height:38px;min-height:38px;max-height:38px;padding:0 6px;gap:5px;
+ font-size:12px;line-height:1.15;text-align:center;white-space:normal;overflow:visible}
+#shadowTile .acts .pill .icn{flex:0 0 auto}
+#shadowTile .scorechip{grid-column:1/-1;height:34px}
+@media(max-width:380px){#shadowTile .acts{gap:6px}#shadowTile .acts .pill{font-size:11.5px;padding:0 4px}}
 </style></head><body>
 <div class="wrap">
 <header><div class="logo"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4M9.5 7v10M14 4.5v15M18.5 9v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M14 4.5v15" stroke="#ff5a3c" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></i><div class="brand"><b>Say It</b><div class="stats"><span class="stat" id="stDay"><i class="ic ic-fire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1-4 2 1.5 3 3.5 3 6a8 8 0 1 1-16 0c0-5 5-6 8-9z"/></svg></i><b>Day 1</b></span><span class="stat" id="stMin"><i class="ic ic-mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><b>0 min</b></span></div></div></div>
@@ -2423,93 +2512,123 @@ body.reduce-motion #page-today .guess .opts button{animation:none}
 <!-- ===== SETTINGS ===== -->
 <main class="page" id="page-settings">
 <h1>Settings, <em>yours.</em></h1>
-<p class="sub">Everything here works and is saved on your device.</p>
-<nav class="jumpnav" aria-label="Settings sections">
-  <button onclick="jumpTo('setAppearance')">Appearance</button>
-  <button onclick="jumpTo('setVoice')">Voice</button>
-  <button onclick="jumpTo('setDay')">Your day</button>
-  <button onclick="jumpTo('setNotif')">Notifications</button>
-  <button onclick="jumpTo('setSync')">Sync</button>
-  <button onclick="jumpTo('setData')">Your data</button>
+<p class="sub">Saved on your device · synced when on.</p>
+<nav class="setjump" aria-label="Settings sections">
+  <button style="--sc:#2563eb" data-setjump="setAppearance" onclick="openSetting('setAppearance',true)"><i></i>Look</button>
+  <button style="--sc:#f0512e" data-setjump="setVoice" onclick="openSetting('setVoice',true)"><i></i>Voice</button>
+  <button style="--sc:#15965c" data-setjump="setDay" onclick="openSetting('setDay',true)"><i></i>Day</button>
+  <button style="--sc:#7c4dff" data-setjump="setNotif" onclick="openSetting('setNotif',true)"><i></i>Alerts</button>
+  <button style="--sc:#0e9aa7" data-setjump="setSync" onclick="openSetting('setSync',true)"><i></i>Sync</button>
+  <button style="--sc:#d97706" data-setjump="setData" onclick="openSetting('setData',true)"><i></i>Data</button>
 </nav>
 
-<div class="sec secanchor" id="setAppearance"><h3>Appearance</h3><span>light · dark · auto</span></div>
-<article class="tile wide">
-  <div class="setrow"><div class="st"><b>Theme</b><span>Auto follows your device.</span></div>
+<section class="setsec open" id="setAppearance" data-c="look">
+ <button class="sethead" onclick="toggleSetting('setAppearance')" aria-expanded="true">
+  <span class="setic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+  <span class="st"><b>Appearance</b><span id="sumAppearance">Auto · Arabic hidden</span></span>
+  <span class="setchev"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
+ <div class="setbody">
+  <div class="setrow"><div class="st"><b>Theme</b><span>Auto follows device.</span></div>
     <div class="seg" id="themeSeg">
       <button data-tm="light" onclick="setThemeMode('light')">Light</button>
       <button data-tm="dark" onclick="setThemeMode('dark')">Dark</button>
       <button data-tm="auto" onclick="setThemeMode('auto')">Auto</button>
     </div></div>
-  <div class="setrow"><div class="st"><b>Show Arabic meanings</b><span>Off = hidden until you tap Show Arabic.</span></div>
+  <div class="setrow"><div class="st"><b>Arabic meanings</b><span>Show without tapping.</span></div>
     <button class="switch" id="setArSwitch" onclick="toggleArabic();renderSettings()" aria-label="Show Arabic meanings"><i></i></button></div>
-  <div class="setrow"><div class="st"><b>Reduce motion</b><span>Calmer animations everywhere.</span></div>
+  <div class="setrow"><div class="st"><b>Reduce motion</b><span>Calmer animations.</span></div>
     <button class="switch" id="setMotionSwitch" onclick="toggleReduceMotion(this)" aria-label="Reduce motion"><i></i></button></div>
-</article>
+ </div>
+</section>
 
-<div class="sec secanchor" id="setVoice"><h3>Coach voice</h3><span>sound</span></div>
-<article class="tile wide">
-  <div class="setrow"><div class="st"><b>Voice</b><span id="setVoiceName">Most natural English voice on your device.</span></div>
-    <select class="setsel" id="setVoiceSel" onchange="setVoice(this.value)"><option value="">Device default</option></select></div>
-  <div class="setrow"><div class="st"><b>Speaking speed</b><span id="rateLbl">Normal</span></div>
-    <input class="setrange" type="range" id="rateRange" min="0.7" max="1.15" step="0.02" oninput="setRate(this.value)"></div>
-  <div class="acts"><button class="pill add" onclick="speak('By the way, I figured it out. How was your day?')">Hear it</button></div>
-</article>
+<section class="setsec" id="setVoice" data-c="voice">
+ <button class="sethead" onclick="toggleSetting('setVoice')" aria-expanded="false">
+  <span class="setic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+  <span class="st"><b>Coach voice</b><span id="sumVoice">Natural voice · Normal</span></span>
+  <span class="setchev"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
+ <div class="setbody">
+  <div class="setrow"><div class="st"><b>Voice</b><span id="setVoiceName">Most natural on device.</span></div>
+    <select class="setsel" id="setVoiceSel" onchange="setVoice(this.value)" aria-label="Voice"><option value="">Device default</option></select></div>
+  <div class="setrow"><div class="st"><b>Speed</b><span id="rateLbl">Normal</span></div>
+    <input class="setrange" type="range" id="rateRange" min="0.7" max="1.15" step="0.02" oninput="setRate(this.value)" aria-label="Speaking speed"></div>
+  <div class="setacts"><button class="seticon" onclick="speak('By the way, I figured it out. How was your day?')" aria-label="Hear voice" title="Hear it"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></button></div>
+ </div>
+</section>
 
-<div class="sec secanchor" id="setDay"><h3>Your day</h3><span>goal · station</span></div>
-<article class="tile wide">
-  <div class="setrow"><div class="st"><b>Daily minutes goal</b><span>Your 12-minute plan, your call.</span></div>
-    <select class="setsel" id="setDailyMin" onchange="setSetting('dailyMin',+this.value)">
+<section class="setsec" id="setDay" data-c="day">
+ <button class="sethead" onclick="toggleSetting('setDay')" aria-expanded="false">
+  <span class="setic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+  <span class="st"><b>Your day</b><span id="sumDay">12 min · 5 words</span></span>
+  <span class="setchev"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
+ <div class="setbody">
+  <div class="setrow"><div class="st"><b>Daily goal</b><span>Minutes a day.</span></div>
+    <select class="setsel" id="setDailyMin" onchange="setSetting('dailyMin',+this.value)" aria-label="Daily minutes goal">
       <option>5</option><option>10</option><option>12</option><option>15</option><option>20</option><option>30</option></select></div>
-  <div class="setrow"><div class="st"><b>Words per day</b><span>Size of today’s set.</span></div>
-    <select class="setsel" id="setDailyWords" onchange="setSetting('dailyWords',+this.value)">
+  <div class="setrow"><div class="st"><b>Words a day</b><span>Today’s set size.</span></div>
+    <select class="setsel" id="setDailyWords" onchange="setSetting('dailyWords',+this.value)" aria-label="Words per day">
       <option>3</option><option>5</option><option>8</option><option>10</option></select></div>
-  <div class="setrow"><div class="st"><b>Start station</b><span>B1 → B2 path entry point.</span></div>
-    <select class="setsel" id="setStation" onchange="setSetting('startStation',+this.value)"></select></div>
-</article>
+  <div class="setrow"><div class="st"><b>Start station</b><span>B1 → B2 entry.</span></div>
+    <select class="setsel" id="setStation" onchange="setSetting('startStation',+this.value)" aria-label="Start station"></select></div>
+ </div>
+</section>
 
-<div class="sec secanchor" id="setNotif"><h3>Notifications</h3><span>rich, never spammy</span></div>
-<article class="tile wide">
-  <div class="setrow"><div class="st"><b>Smart reminder</b><span>Only when words are actually due.</span></div>
+<section class="setsec" id="setNotif" data-c="notif">
+ <button class="sethead" onclick="toggleSetting('setNotif')" aria-expanded="false">
+  <span class="setic"><svg viewBox="0 0 24 24"><path d="M18 16H6c1.2-1.6 2-3 2-6a4 4 0 0 1 8 0c0 3 .8 4.4 2 6Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg></span>
+  <span class="st"><b>Notifications</b><span id="sumNotif">21:40 · max 3 a day</span></span>
+  <span class="setchev"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
+ <div class="setbody">
+  <div class="setrow"><div class="st"><b>Smart reminder</b><span>Only when due.</span></div>
     <button class="switch" id="setRemindSwitch" onclick="toggleReminder(this);renderSettings()" aria-label="Smart reminder"><i></i></button></div>
-  <div class="setrow"><div class="st"><b>Night review time</b><span>Before sleep, light review.</span></div>
-    <input class="settime" type="time" id="setRemindTime" onchange="setReminderTime(this.value)"></div>
+  <div class="setrow"><div class="st"><b>Night review</b><span>Light, before sleep.</span></div>
+    <input class="settime" type="time" id="setRemindTime" onchange="setReminderTime(this.value)" aria-label="Night review time"></div>
   <div id="setNotifTypes"></div>
-  <div class="setrow"><div class="st"><b>Daily cap</b><span>Maximum notifications per day.</span></div>
-    <select class="setsel" id="setNotifCap" onchange="setSetting('notifCap',+this.value)">
+  <div class="setrow"><div class="st"><b>Daily cap</b><span>Maximum a day.</span></div>
+    <select class="setsel" id="setNotifCap" onchange="setSetting('notifCap',+this.value)" aria-label="Daily notification cap">
       <option>1</option><option>2</option><option>3</option><option>5</option></select></div>
-  <div class="setrow"><div class="st"><b>Sleep silence</b><span>No notifications while you sleep.</span></div>
-    <span class="timepair"><input class="settime" type="time" id="setQuietFrom" onchange="setSetting('quietFrom',this.value)">
-    <input class="settime" type="time" id="setQuietTo" onchange="setSetting('quietTo',this.value)"></span></div>
-  <div class="setrow"><div class="st"><b>Push on this device</b><span id="pushStatus">New words, updates and tonight’s review — even when Say It is closed.</span></div>
-    <button class="pill add" id="pushBtn" onclick="enablePush()">Enable</button></div>
-  <div class="acts"><button class="pill add" onclick="testReminder()">Test with my word</button></div>
-  <p style="margin-top:10px">Rich notifications only: a real word or what is new, never “open the app”. Daily cap and sleep silence above always apply. The reminder word is sent to your Cloudflare server so the push can name it; your words and progress stay encrypted.</p>
-</article>
+  <div class="setrow"><div class="st"><b>Sleep silence</b><span>Quiet hours.</span></div>
+    <span class="timepair"><input class="settime" type="time" id="setQuietFrom" onchange="setSetting('quietFrom',this.value)" aria-label="Sleep silence from">
+    <input class="settime" type="time" id="setQuietTo" onchange="setSetting('quietTo',this.value)" aria-label="Sleep silence to"></span></div>
+  <div class="setrow"><div class="st"><b>Push here</b><span id="pushStatus">Even when closed.</span></div>
+    <button class="seticon" id="pushBtn" onclick="enablePush()" aria-label="Enable push" title="Enable push"><svg viewBox="0 0 24 24"><path d="M18 16H6c1.2-1.6 2-3 2-6a4 4 0 0 1 8 0c0 3 .8 4.4 2 6Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg></button></div>
+  <div class="setacts"><button class="seticon" onclick="testReminder()" aria-label="Test with my word" title="Test with my word"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></button></div>
+  <p class="setnote">Real word or what’s new — never spam. Cap + silence always apply.</p>
+ </div>
+</section>
 
-<div class="sec secanchor" id="setSync"><h3>Sync &amp; updates</h3><span>cloudflare · encrypted</span></div>
-<article class="tile wide">
-  <div class="setrow"><div class="st"><b>Content updates</b><span id="contentVer">New words arrive without updating the app.</span></div>
-    <button class="pill add" onclick="checkContent(true)">Check</button></div>
-  <div class="setrow"><div class="st"><b>Sync code</b><span id="cloudStatus">Your words, encrypted with this code before they leave the device.</span></div></div>
-  <div class="memrow" style="margin:4px 0 10px"><input id="syncCode" placeholder="your-sync-code" autocomplete="off" autocapitalize="none">
-    <button class="pill" onclick="createSyncCode()">Create</button></div>
-  <div class="memrow" style="margin:0 0 10px"><input id="cloudUrl" placeholder="https://say-it.…workers.dev" autocomplete="off" autocapitalize="none" inputmode="url">
-    <button class="pill" onclick="saveCloudFields()">Save</button></div>
-  <div class="acts"><button class="pill add" onclick="saveCloudFields();syncNow(false)">Sync now</button></div>
-  <p style="margin-top:10px">The server only ever sees encrypted data. Lose the code and the cloud copy cannot be read — export a backup too.</p>
-</article>
+<section class="setsec" id="setSync" data-c="sync">
+ <button class="sethead" onclick="toggleSetting('setSync')" aria-expanded="false">
+  <span class="setic"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v5h-5"/></svg></span>
+  <span class="st"><b>Sync &amp; updates</b><span id="sumSync">Encrypted · Cloudflare</span></span>
+  <span class="setchev"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
+ <div class="setbody">
+  <div class="setrow"><div class="st"><b>New words</b><span id="contentVer">Content updates.</span></div>
+    <button class="seticon" onclick="checkContent(true)" aria-label="Check content updates" title="Check"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v5h-5"/></svg></button></div>
+  <div class="setrow"><div class="st"><b>Sync code</b><span id="cloudStatus">Encrypted before leaving device.</span></div></div>
+  <div class="memrow" style="margin:2px 0 8px"><input id="syncCode" placeholder="your-sync-code" autocomplete="off" autocapitalize="none" aria-label="Sync code">
+    <button class="seticon" onclick="createSyncCode()" aria-label="Create sync code" title="Create"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  <div class="memrow" style="margin:0 0 8px"><input id="cloudUrl" placeholder="https://say-it.…workers.dev" autocomplete="off" autocapitalize="none" inputmode="url" aria-label="Cloudflare address">
+    <button class="seticon" onclick="saveCloudFields()" aria-label="Save sync settings" title="Save"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></button></div>
+  <div class="setacts"><button class="seticon" onclick="saveCloudFields();syncNow(false)" aria-label="Sync now" title="Sync now"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v5h-5"/></svg></button></div>
+  <p class="setnote">Server sees encrypted data only. Keep the code + a backup.</p>
+ </div>
+</section>
 
-<div class="sec secanchor" id="setData"><h3>Your data</h3><span>backup · delete</span></div>
-<article class="tile wide">
-  <div class="setrow"><div class="st"><b>Export backup</b><span>Your words and progress as one file.</span></div>
-    <button class="pill add" onclick="exportData()">Export</button></div>
-  <div class="setrow"><div class="st"><b>Import backup</b><span>Restore from an exported file.</span></div>
-    <button class="pill" onclick="document.getElementById('importFile').click()">Import</button>
+<section class="setsec" id="setData" data-c="data">
+ <button class="sethead" onclick="toggleSetting('setData')" aria-expanded="false">
+  <span class="setic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+  <span class="st"><b>Your data</b><span>Backup · import · delete</span></span>
+  <span class="setchev"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
+ <div class="setbody">
+  <div class="setrow"><div class="st"><b>Export</b><span>Words + progress, one file.</span></div>
+    <button class="seticon" onclick="exportData()" aria-label="Export backup" title="Export"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button></div>
+  <div class="setrow"><div class="st"><b>Import</b><span>Restore a backup.</span></div>
+    <button class="seticon" onclick="document.getElementById('importFile').click()" aria-label="Import backup" title="Import"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg></button>
     <input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(this)"></div>
-  <div class="setrow"><div class="st"><b>Delete my data</b><span>Words, progress, settings — back to Day 1.</span></div>
-    <button class="pill danger" id="deleteBtn" onclick="deleteData(this)">Delete</button></div>
-</article>
+  <div class="setrow"><div class="st"><b>Delete</b><span>Back to Day 1.</span></div>
+    <button class="seticon danger" id="deleteBtn" onclick="deleteData(this)" aria-label="Delete my data" title="Delete"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg></button></div>
+ </div>
+</section>
 </main>
 
 </div>
@@ -2676,7 +2795,7 @@ function renderMine(){
     'Nice — '+(goal-n)+' more and today’s set is complete.';
   $('tomWord').style.filter=n>=goal?'none':'blur(4px)';
   $('tomLock').innerHTML=n>=goal?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 5.8-1"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/></svg>';
-  $('tomMsg').textContent=n>=goal?'Unlocked early — make sense = يبقى منطقي. Tap <span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine in Words to take it.':'Finish today’s set to unlock it early.';
+  $('tomMsg').innerHTML=n>=goal?'Unlocked early — make sense = يبقى منطقي. Tap <span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine in Words to take it.':'Finish today’s set to unlock it early.';
   document.querySelectorAll('.pill.add[data-word]:not(.icnbtn)').forEach(b=>{
     const on=!!S.mine[b.dataset.word];b.innerHTML=(on?ICN.check:ICN.plus)+'<span class="alab">Mine</span>';b.classList.toggle('mine',on);
   });
@@ -2887,17 +3006,15 @@ function renderGuess(){if(!heroStarted){heroStarted=true;try{heroInit()}catch(e)
     const parts=q.prompt.split('_____');
     const filled=g.solved?q.answer:(g.lastWrong||'');
     const blankCls='blank'+(filled?' filled '+(g.solved?'good':'bad'):'');
-    const bw=Math.min(118,Math.max(64,q.answer.length*8.6+14));
-    const bfs=q.answer.length>12?12.5:15;
-    if(sent)sent.innerHTML='“'+esc(parts[0]||'')+'<span class="'+blankCls+'" style="width:'
-      +bw+'px;font-size:'+bfs+'px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'
+    const bfs=q.answer.length>16?12.5:q.answer.length>11?13.5:15;
+    if(sent)sent.innerHTML='“'+esc(parts[0]||'')+'<span class="'+blankCls+'" style="font-size:'+bfs+'px">'
       +(filled?esc(filled):'&nbsp;')+'</span>'+esc(parts.slice(1).join('_____')||'')+'”';
     if(tag)tag.textContent=(g.solved?'Finish it · done ✓':'Finish it · +1 word · '+q.lv);
     box.innerHTML=q.options.map(o=>{
       const wrong=(g.wrong||[]).includes(o),right=g.solved&&o===q.answer;
       const shake=wrong&&o===g.lastWrong&&Date.now()-finishShakeAt<900;
       return '<button '+(wrong||g.solved?'disabled ':'')+'class="'+(right?'right':wrong?'wrong':'')
-        +(g.solved&&!right?' dim':'')+(shake?' shake':'')+'" onclick="guess(this,\''+escq(o)+'\')">'
+        +(g.solved&&!right?' dim':'')+(shake?' shake':'')+'" style="font-size:'+(o.length>12?10.5:o.length>9?11.5:13.5)+'px" onclick="guess(this,\''+escq(o)+'\')">'
         +esc(o)+'<span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></span></button>'}).join('');
     if(msg){
       if(g.solved){msg.className='guessmsg good';msg.textContent='✓ '+finishShortWhy(q)}
@@ -2924,7 +3041,7 @@ function guess(btn,val){
   qRecord(q,ok,val,'finish');
   if(ok){g.solved=true;g.at=Date.now();g.lastWrong=null;
     g.solvedToday=Math.min(3,(g.solvedToday||0)+1);save();
-    addMine(q.x.w);renderGuess();speak(q.x.ex);
+    addMine(q.x.w);renderGuess();
     const card=$('guessCard'),blank=card&&card.querySelector('.blank');
     if(card&&blank&&!matchMedia('(prefers-reduced-motion: reduce)').matches
        &&!document.body.classList.contains('reduce-motion')){
@@ -4918,7 +5035,18 @@ function renderQuestionCounts(){
 
 
 /* ===== settings page: every control real, saved on device ===== */
-function jumpTo(id){const el=$(id);if(el)el.scrollIntoView({behavior:document.body.classList.contains('reduce-motion')?'auto':'smooth',block:'start'})}
+function openSetting(id,scroll){document.querySelectorAll('#page-settings .setsec').forEach(x=>{
+  const on=x.id===id;x.classList.toggle('open',on);
+  const h=x.querySelector('.sethead');if(h)h.setAttribute('aria-expanded',on?'true':'false')});
+  document.querySelectorAll('[data-setjump]').forEach(b=>b.classList.toggle('on',b.dataset.setjump===id));
+  if(scroll){const el=$(id);if(el)setTimeout(()=>el.scrollIntoView({behavior:document.body.classList.contains('reduce-motion')?'auto':'smooth',block:'start'}),30)}}
+function toggleSetting(id){const el=$(id);if(!el)return;
+  if(el.classList.contains('open')){el.classList.remove('open');
+    el.querySelector('.sethead')?.setAttribute('aria-expanded','false');
+    document.querySelectorAll('[data-setjump]').forEach(b=>b.classList.remove('on'))}
+  else openSetting(id,false)}
+function jumpTo(id){if(document.querySelector('#page-settings #'+id+'.setsec')){openSetting(id,true);return}
+  const el=$(id);if(el)el.scrollIntoView({behavior:document.body.classList.contains('reduce-motion')?'auto':'smooth',block:'start'})}
 function goTo(p,id){go(p);setTimeout(()=>{const el=$(id);if(el)el.scrollIntoView({behavior:'auto',block:'start'})},130)}
 function setThemeMode(m){S.set.themeMode=m;save();
   if(!document.body.classList.contains('reduce-motion')){document.body.classList.add('theming');
@@ -4944,6 +5072,12 @@ function renderSettings(){
   const st=$('setStation');
   if(st&&typeof STATIONS!=='undefined'){st.innerHTML=STATIONS.map(x=>'<option value="'+x.n+'">Station '+x.n+' · '+x.title+' ('+x.lv+')</option>').join('');
     st.value=String(S.set.startStation)}
+  const cap2=s=>s?s[0].toUpperCase()+s.slice(1):s;
+  const sa=$('sumAppearance');if(sa)sa.textContent=cap2(S.set.themeMode)+' · Arabic '+(S.ar?'shown':'hidden')+(S.set.reduceMotion?' · calm':'');
+  const sv=$('sumVoice');if(sv)sv.textContent=((S.voice||'Natural voice').split('(')[0].trim()||'Natural voice')+' · '+($('rateLbl')?$('rateLbl').textContent:'Normal');
+  const sd=$('sumDay');if(sd)sd.textContent=S.set.dailyMin+' min · '+S.set.dailyWords+' words · Station '+S.set.startStation;
+  const sn=$('sumNotif');if(sn)sn.textContent=(S.reminder?(S.reminderTime||'21:40'):'Off')+' · max '+S.set.notifCap+' · quiet '+S.set.quietFrom+'–'+S.set.quietTo;
+  const ss=$('sumSync');if(ss)ss.textContent=(typeof cloudCfg!=='undefined'&&cloudCfg.code?'Sync on':'Encrypted')+' · content v'+((typeof cloudCfg!=='undefined'&&cloudCfg.contentVersion)||1);
   renderNotifTypes();
 }
 function exportData(){
@@ -4960,8 +5094,10 @@ function importData(input){
   input.value=''}
 let deleteArmed=false;
 function deleteData(btn){
-  if(!deleteArmed){deleteArmed=true;btn.textContent='Tap again to delete all';
-    setTimeout(()=>{deleteArmed=false;btn.textContent='Delete'},4000);return}
+  if(!deleteArmed){deleteArmed=true;btn.classList.add('armed');btn.title='Tap again to delete all';
+    btn.setAttribute('aria-label','Tap again to delete all');toast('Tap again to delete all');
+    setTimeout(()=>{deleteArmed=false;btn.classList.remove('armed');btn.title='Delete';
+      btn.setAttribute('aria-label','Delete my data')},4000);return}
   localStorage.removeItem(KEY);location.reload()}
 
 
@@ -5285,7 +5421,7 @@ function saveCloudFields(){
 addEventListener('online',()=>{checkContent(false);syncNow(true)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkContent(false);syncNow(true)}});
 /* ---- update popup: new app version or new words, never mid-exercise ---- */
-const APP_VERSION='2026.12.31.11';
+const APP_VERSION='2026.12.31.12';
 let pendingUpdate=null,updateTimer=null,swReg=null;
 function updateBusy(){
   if(document.querySelector('dialog[open]:not(#updateDlg)'))return true;
@@ -5407,7 +5543,8 @@ function renderPushStatus(msg){
   else if(perm==='denied')
     el.textContent='Notifications are blocked in the browser — allow them for Say It, then tap Enable.';
   else el.textContent='New words, updates and tonight’s review — even when Say It is closed.';
-  if(btn)btn.textContent=localStorage.getItem('sayit.push.on')?'Refresh':'Enable';
+  if(btn){const on=!!localStorage.getItem('sayit.push.on');btn.classList.toggle('on',on);
+    btn.title=on?'Refresh push':'Enable push';btn.setAttribute('aria-label',btn.title)}
 }
 function nextPlan(){
   if(!S.reminder)return null;

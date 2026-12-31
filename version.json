@@ -1,8 +1,10 @@
 {
-  "version": "2026.12.31.11",
+  "version": "2026.12.31.12",
   "notes": [
-    "Home improved, not replaced: compact header, day loop without a card, colours and gentle motion, progress bar moves by real quarter/half review.",
-    "Finish it is smaller: word slot, equal options, light correction, hint is a short explanation, New question without repeats.",
-    "Word card and summaries stay in the same live home organisation, real numbers only."
+    "Settings organised: six colour sections with a live summary each, tap to open one at a time; less text, small icon buttons, quick jump chips.",
+    "Finish it fixed: answer centred in its box, all options centred, no clipped text, and no voice unless you tap Listen.",
+    "Tomorrow card fixed: the plus icon shows properly instead of raw code.",
+    "Mine label is white and clear on the blue button; coloured-button contrast checked app-wide.",
+    "Shadowing buttons are equal small rows with full text, no clipping or overlap."
   ]
 }
