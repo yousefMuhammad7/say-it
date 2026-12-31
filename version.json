@@ -1,8 +1,6 @@
 {
-  "version": "2026.12.31.7",
+  "version": "2026.12.31.8",
   "notes": [
-    "Word cards flip three ways: guess first, swipe right for the meaning, left for more.",
-    "Smaller cards with clean corners, and عرفتها / لسه sets your next review.",
-    "Progress sections each have their own colour, and the bottom bar sits fully above the edge."
+    "Bottom bar fixed: split pills stay balanced, full size and compact, with no clipped labels or badge."
   ]
 }

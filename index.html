@@ -1311,6 +1311,41 @@ body.night #updateDlg .upd-chips span{background:#eef2ff;color:#0c1425}
 @keyframes nodePulseSm{0%,100%{box-shadow:0 0 0 4px #ffe3dc,0 8px 16px -8px rgba(255,90,60,.8)}50%{box-shadow:0 0 0 6px #ffe9e2,0 10px 18px -8px rgba(255,90,60,.85)}}
 body.night .loop .pt.now .node{animation-name:nodePulseNightSm}
 @keyframes nodePulseNightSm{0%,100%{box-shadow:0 0 0 4px #3a2118,0 8px 16px -8px rgba(255,90,60,.8)}50%{box-shadow:0 0 0 6px #4a2a1c,0 10px 18px -8px rgba(255,90,60,.85)}}
+
+/* --- bottom bar root fix: split pills can never squeeze or overlap --- */
+nav#nav{left:0;right:0;width:min(430px,100%);box-sizing:border-box;margin-inline:auto;
+ padding:0 14px;gap:10px;align-items:center;bottom:calc(14px + env(safe-area-inset-bottom));
+ transition:transform .42s cubic-bezier(.32,.72,0,1),opacity .3s ease,padding .42s cubic-bezier(.32,.72,0,1),gap .42s cubic-bezier(.32,.72,0,1)}
+nav#nav .mainpill{flex:1 1 auto;min-width:0;width:auto;height:64px;min-height:64px;max-height:64px;
+ box-sizing:border-box;overflow:visible}
+nav#nav #navAdd{flex:0 0 64px;width:64px;height:64px;min-width:64px;min-height:64px;max-height:64px;box-sizing:border-box}
+nav#nav button[data-page]{flex:1 1 0;min-width:46px;overflow:visible;justify-content:center}
+nav#nav button[data-page].on{flex-grow:2.15;min-width:104px}
+nav#nav .nic{flex:0 0 26px;width:26px;height:26px}
+nav#nav .lbl{flex:0 1 auto;min-width:0}
+nav#nav button[data-page].on .lbl{max-width:76px}
+nav#nav .badge{top:2px;right:2px;z-index:3}
+nav#nav button[data-page].on .badge{top:2px;right:2px}
+nav#nav.compact{padding:0 34px;gap:8px;transform:none;align-items:center}
+nav#nav.compact .mainpill{flex:1 1 auto;min-width:0;height:52px;min-height:52px;max-height:52px;padding:4px}
+nav#nav.compact #navAdd{flex:0 0 52px;width:52px;height:52px;min-width:52px;min-height:52px;max-height:52px}
+nav#nav.compact button[data-page],nav#nav.compact button[data-page].on{flex:1 1 0;min-width:42px}
+nav#nav.compact .nic{flex:0 0 38px;width:38px;height:38px}
+nav#nav.compact .lbl{display:none}
+nav#nav.compact .badge{top:0;right:calc(50% - 24px)}
+@media(max-width:380px){
+ nav#nav{padding:0 12px;gap:8px}
+ nav#nav .mainpill{height:60px;min-height:60px;max-height:60px}
+ nav#nav #navAdd{flex-basis:60px;width:60px;height:60px;min-width:60px;min-height:60px;max-height:60px}
+ nav#nav button[data-page]{min-width:42px}
+ nav#nav button[data-page].on{min-width:96px}
+ nav#nav.compact{padding:0 24px;gap:8px}
+ nav#nav.compact .mainpill{height:50px;min-height:50px;max-height:50px}
+ nav#nav.compact #navAdd{flex-basis:50px;width:50px;height:50px;min-width:50px;min-height:50px;max-height:50px}
+ nav#nav.compact button[data-page],nav#nav.compact button[data-page].on{min-width:40px}
+ nav#nav.compact .nic{flex-basis:36px;width:36px;height:36px}
+ nav#nav.compact .badge{right:calc(50% - 23px)}
+}
 </style></head><body>
 <div class="wrap">
 <header><div class="logo"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4M9.5 7v10M14 4.5v15M18.5 9v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M14 4.5v15" stroke="#ff5a3c" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></i><div class="brand"><b>Say It</b><div class="stats"><span class="stat" id="stDay"><i class="ic ic-fire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1-4 2 1.5 3 3.5 3 6a8 8 0 1 1-16 0c0-5 5-6 8-9z"/></svg></i><b>Day 1</b></span><span class="stat" id="stMin"><i class="ic ic-mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><b>0 min</b></span></div></div></div>
@@ -4332,7 +4367,7 @@ function saveCloudFields(){
 addEventListener('online',()=>{checkContent(false);syncNow(true)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkContent(false);syncNow(true)}});
 /* ---- update popup: new app version or new words, never mid-exercise ---- */
-const APP_VERSION='2026.12.31.7';
+const APP_VERSION='2026.12.31.8';
 let pendingUpdate=null,updateTimer=null,swReg=null;
 function updateBusy(){
   if(document.querySelector('dialog[open]:not(#updateDlg)'))return true;
