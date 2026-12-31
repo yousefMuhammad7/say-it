@@ -1,6 +1,8 @@
 {
-  "version": "2026.12.31.9",
+  "version": "2026.12.31.10",
   "notes": [
-    "Talk page organised into coloured sections, calmer word cards, and a smaller animated day loop."
+    "Word cards: explanation and meaning, no guessing question; icon buttons listen/pause, say it, Mine, another example, my sentence, knew it/still learning.",
+    "Words opens with a fresh diverse group from the full bank; seen words rest, new-words button, bank stays for search and filters.",
+    "Bottom bar rebuilt with one motion at a time; every button row stays on one line in every state."
   ]
 }

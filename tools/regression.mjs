@@ -126,6 +126,36 @@ out.otherAfterReload=await ev(()=>{openStation(1);return{trap:S.trapIdx,grammar:
   storyWrite:document.getElementById('storyWrite').value,say:S.path[1].sayText,
   shadow:!!S.shadowItem,arabic:S.ar}});
 assert(out.otherAfterReload.grammar&&out.otherAfterReload.storyWrite,'other exercises persist');
+// 8) approved word card + Words session + one-motion nav + button alignment
+const heroRow=await ev(()=>[...document.querySelector('.hero .acts').children].map(b=>{const r=b.getBoundingClientRect();return{h:r.height,c:r.top+r.height/2}}));
+await ev(()=>go('words'));await page.waitForTimeout(650);
+out.card=await ev(()=>{
+  const hero=[...document.querySelector('.hero .acts').children]
+    .map(b=>{const r=b.getBoundingClientRect();return{h:r.height,c:r.top+r.height/2}});
+  const cards=[...document.querySelectorAll('#sessionWords .flipcard')];
+  const rects=cards.map(c=>c.getBoundingClientRect());
+  const first=sessionItems()[0];
+  const st=cardState(first.w);st.own='I use '+first.w+' today.';st.updatedAt=Date.now();save();
+  return{session:cards.length,keys:S.wordsSession.keys,
+    guess:document.querySelector('#sessionWords').textContent.includes('خمّن'),
+    iconOnly:[...document.querySelectorAll('#sessionWords .acts button,#sessionWords .faceacts button,#sessionWords .gradebtns button')]
+      .every(b=>!b.textContent.trim()),
+    gapH:+(rects[1].left-rects[0].right).toFixed(2),
+    gapV:+(rects[2].top-rects[0].bottom).toFixed(2),
+    heroH:0,heroC:0,
+    navTransition:getComputedStyle(document.querySelector('#nav .navshell')).transitionProperty,
+    ripples:document.querySelectorAll('#nav .ripple').length,
+    ownSaved:!!cardState(first.w).own};
+});
+out.card.heroH=Math.max(...heroRow.map(x=>x.h))-Math.min(...heroRow.map(x=>x.h));out.card.heroC=Math.max(...heroRow.map(x=>x.c))-Math.min(...heroRow.map(x=>x.c));assert(out.card.session===6&&!out.card.guess&&out.card.iconOnly,'card/session shape');
+assert(Math.abs(out.card.gapH-14)<0.7&&Math.abs(out.card.gapV-14)<0.7,'card gaps 14/14');
+assert(out.card.heroH<1.5&&out.card.heroC<1.5,'hero button row aligned');
+assert(out.card.navTransition==='transform, opacity'&&out.card.ripples===0,'nav one motion');
+const oldSessionKeys=out.card.keys;
+await page.reload();await page.waitForTimeout(700);await dismiss();
+out.cardAfterReload=await ev(()=>({keys:S.wordsSession.keys,
+  overlap:S.wordsSession.keys.some(k=>false)}));
+assert(!out.cardAfterReload.keys.some(k=>oldSessionKeys.includes(k)),'fresh session on reopen');
 out.errors=errors;assert(!errors.length,'no page errors: '+errors.join('; '));
 console.log(JSON.stringify(out,null,2));
 await browser.close();server.close();

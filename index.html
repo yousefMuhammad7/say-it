@@ -1436,6 +1436,238 @@ nav#nav.compact .badge{top:0;right:calc(50% - 24px)}
  nav#nav.compact .nic{flex-basis:36px;width:36px;height:36px}
  nav#nav.compact .badge{right:calc(50% - 23px)}
 }
+
+/* ===== approved live-card buttons + Words session + one-motion nav (2026-12-31) ===== */
+/* Every button row: one line, one height, one centre — in every state. */
+.acts,.faceacts,.gradebtns,.upd-acts,.sheetacts{align-items:center!important}
+/* State class .mine must never inherit the Mine section's margin. */
+button.mine,.pill.mine,.acts>button,.faceacts>button,.gradebtns>button{margin:0!important}
+.tile .acts{flex-wrap:nowrap}
+.tile .acts>.pill,.tile .acts>button,.rewardbox .acts>.pill{
+  height:40px;min-height:40px;max-height:40px;align-self:center;flex:1 1 0;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:none!important}
+.hero .acts>.pill{height:44px;min-height:44px;max-height:44px}
+.hero .acts{flex-wrap:nowrap!important}
+.pill:active,.grades button:active,.opts button:active,.flipcard button:active,
+nav#nav button:active,#navAdd:active{transform:none!important}
+button:disabled{opacity:.55;transform:none!important}
+.grades{align-items:stretch}.grades button{min-height:48px;align-self:stretch}
+.opts{align-items:stretch}.opts button{min-height:44px;align-self:stretch}
+.memrow{align-items:stretch}.memrow input,.memrow .pill{height:46px;min-height:46px;max-height:46px;align-self:center}
+.upd-acts{align-items:stretch}.upd-acts button{height:52px;min-height:52px;max-height:52px;align-self:center}
+.filterrow,.jumpnav{align-items:center}.filterrow button,.jumpnav button{height:37px;min-height:37px;max-height:37px;align-self:center}
+.seg3{align-items:stretch}.seg3 button{align-self:stretch}
+.methods,.sched{align-items:stretch}.methods span,.sched span{display:grid;place-items:center;min-height:32px}
+@media(max-width:380px){
+ .deckrow{gap:6px}.seg3 button{padding:0 6px;font-size:11.5px;gap:3px}
+ .seg3 button .cnt{font-size:9px}.deckbtn{flex-basis:34px;width:34px;height:34px;min-height:34px;max-height:34px}
+ .deckbtn svg{width:16px;height:16px}
+}
+@media(max-width:380px){.tile .acts{gap:6px}.tile .acts>.pill{padding:0 7px;font-size:11.5px}
+ .hero .acts>.pill{height:42px;min-height:42px;max-height:42px}.hero .pill.go{font-size:12.5px}}
+
+/* Words session: fresh group first, full bank only for browse/search/filters. */
+.sessionhead{display:flex;align-items:center;gap:10px;margin:16px 2px 0}
+.sessionhead h3{font-size:17px;letter-spacing:-.02em}
+.sessionhead span{color:var(--mut);font-size:12px;font-weight:800}
+.sessionhead .sp{flex:1}
+.sessionnew{width:38px;height:38px;min-height:38px;max-height:38px;flex:0 0 38px;border-radius:50%;
+ border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+body.night .sessionnew{background:#111a2e}
+.sessionnew svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sessionnew.spin svg{animation:sessionSpin .55s cubic-bezier(.32,.72,0,1)}
+@keyframes sessionSpin{to{transform:rotate(360deg)}}
+.bankbrowse{width:100%;height:44px;min-height:44px;max-height:44px;margin-top:14px;border:1px solid var(--line);
+ border-radius:99px;background:var(--soft);color:var(--ink);font:inherit;font-size:13px;font-weight:900;cursor:pointer}
+body.night .bankbrowse{background:#111a2e}
+.banklabel{display:flex;align-items:center;gap:8px;margin:18px 2px 0}
+.banklabel h3{font-size:15px}.banklabel span{color:var(--mut);font-size:12px;font-weight:800}
+
+/* Approved card: same live shape/colours, smaller, exact 14/12 gaps. */
+.bank{gap:14px;margin-top:14px}
+.bank .tile.wordcard.flipcard{--tz:51px;border-radius:22px;overflow:visible}
+.bank .tile.wordcard.flipcard:after{left:10px;right:10px;top:16px;bottom:0;border-radius:22px;
+ background:rgba(12,20,37,.18);filter:blur(8px)}
+body.night .bank .tile.wordcard.flipcard:after{background:rgba(0,0,0,.45)}
+.flipcard .flipinner{transform:translateZ(calc(var(--tz) * -1))}
+.flipcard[data-pos="1"] .flipinner{transform:translateZ(calc(var(--tz) * -1)) rotateY(120deg)}
+.flipcard[data-pos="-1"] .flipinner{transform:translateZ(calc(var(--tz) * -1)) rotateY(-120deg)}
+.flipcard .face{border-radius:20px;padding:11px 12px 9px;pointer-events:none}
+.flipcard[data-pos="0"] .face.front,.flipcard[data-pos="1"] .face.meaning,
+.flipcard[data-pos="-1"] .face.extras{pointer-events:auto}
+.flipcard .wm{top:-10px;right:4px;font-size:64px}
+.flipcard .tiletop{min-height:28px;gap:8px}
+.flipcard .topicic{width:28px;height:28px}.flipcard .topicic svg{width:15px;height:15px}
+.flipcard .tag{font-size:9.5px;letter-spacing:.05em}
+.flipcard .lvl{padding:3px 8px;font-size:10.5px}
+.bank .tile.wordcard.flipcard h2{font-size:22px;line-height:1.18;letter-spacing:-.03em;
+ margin-top:auto;padding-top:9px;padding-bottom:.07em}
+.bank .tile.wordcard.flipcard h2.long{font-size:18px}
+.bank .tile.wordcard.flipcard h2.xlong{font-size:15.5px;line-height:1.28}
+.flipcard .def{margin-top:5px;margin-bottom:auto;padding-bottom:9px;font-size:13px;
+ line-height:1.5;font-weight:700;color:rgba(255,255,255,.94)}
+.flipcard .acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;width:100%;padding-top:0}
+.flipcard .acts .pill{height:34px;min-height:34px;max-height:34px;padding:0 4px;gap:4px}
+.flipcard .facenav{margin-top:6px;padding-top:0}
+.flipcard .facenav button{width:32px;height:26px;min-height:26px;max-height:26px;padding:0;
+ display:grid;place-items:center;font-size:14px;line-height:1;align-self:center}
+.flipcard .backtop{min-height:24px;align-items:center}
+.flipcard .backtop b{font-size:15px}
+.flipcard .bigar{display:block!important;margin-top:8px;padding:4px 12px;line-height:1.4}
+.flipcard .meaning .use{margin-top:7px;font-size:10.5px;line-height:1.45;padding:6px 8px}
+.flipcard .meaning .ex{margin-top:7px;font-size:11px;line-height:1.4}
+.flipcard .extras .ex2{margin-top:8px;font-size:11px;line-height:1.4}
+.flipcard .relrow{grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;margin-top:8px}
+.flipcard .rel{padding:5px 8px}
+.faceacts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto;padding-top:7px}
+.faceacts .pill{height:30px;min-height:30px;max-height:30px;background:rgba(255,255,255,.10);
+ border:1px solid rgba(255,255,255,.22);color:#fff;padding:0;align-self:center}
+.faceacts .pill.done{background:#0d9d6c;border-color:#0d9d6c;color:#fff}
+.icnbtn{position:relative}
+.icnbtn>svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;
+ stroke-linecap:round;stroke-linejoin:round;display:block}
+.icnbtn .ring{position:absolute;inset:-1px;border-radius:99px;pointer-events:none;
+ background:conic-gradient(#fff calc(var(--p,0)*1%),transparent 0);
+ -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+ mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+ opacity:0;transition:opacity .2s ease}
+.icnbtn.playing .ring{opacity:.95}
+.icnbtn.rec{background:#fff!important;color:#c73e1d!important;border-color:#fff!important}
+.icnbtn.rec>svg{animation:cardMicPulse 1s ease-in-out infinite}
+@keyframes cardMicPulse{50%{transform:scale(1.22)}}
+.icnbtn.ok{background:#0d9d6c!important;border-color:#0d9d6c!important;color:#fff!important}
+.icnbtn.bad{background:rgba(0,0,0,.35)!important;color:#ffb59f!important}
+.ladder{display:flex;align-items:center;gap:4px;margin-top:8px}
+.ladder i{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.22)}
+.ladder i.on{background:#fff}
+.ladder span{font-size:9.5px;font-weight:900;color:rgba(255,255,255,.75);min-width:14px;text-align:center}
+.ladder span.on{color:#fff}
+.flipcard .gradebtns{margin-top:8px}
+.flipcard .gradebtns button{min-height:30px;height:30px;max-height:30px;display:grid;place-items:center;align-self:center}
+.flipcard .gradebtns button svg{width:16px;height:16px;fill:none;stroke:currentColor;
+ stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;display:block}
+.flipcard .gradebtns button.dim{opacity:.45}
+.flipcard .gradebtns button.picked{outline:none;box-shadow:inset 0 0 0 2px #fff}
+.gradestat{margin-top:5px;font-size:11px;font-weight:800;color:rgba(255,255,255,.85);
+ min-height:15px;text-align:center;direction:rtl}
+.flipcard .extras .facenav{margin-top:auto;padding-top:6px}
+@media(max-width:380px){
+ .bank{gap:12px;margin-top:12px}
+ .bank .tile.wordcard.flipcard{--tz:47px}
+ .flipcard .face{padding:11px 11px 9px;border-radius:19px}
+ .bank .tile.wordcard.flipcard h2{font-size:18.5px}
+ .bank .tile.wordcard.flipcard h2.long{font-size:16px}
+ .bank .tile.wordcard.flipcard h2.xlong{font-size:14px}
+ .flipcard .def{font-size:12.5px}
+ .flipcard .tag{font-size:8px;letter-spacing:.02em}
+ .flipcard .topicic{width:26px;height:26px}.flipcard .topicic svg{width:14px;height:14px}
+ .flipcard .tiletop{gap:5px}.flipcard .lvl{padding:2px 6px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.icnbtn.rec>svg,.sessionnew.spin svg{animation:none}}
+
+/* My-sentence sheet, same language as add/filter sheets. */
+dialog#sentenceDlg{border:0;border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));
+ width:min(430px,100vw);max-width:100vw;margin:auto auto 0;background:#fff;color:var(--ink);
+ box-shadow:0 -18px 50px -20px rgba(12,20,37,.45)}
+dialog#sentenceDlg[open]{animation:sheetUp .34s cubic-bezier(.3,.75,.25,1)}
+body.night dialog#sentenceDlg{background:#111a2e;color:var(--ink)}
+#sentenceDlg h3{font-size:17px;margin-bottom:4px}
+#sentenceDlg p{font-size:13px;color:var(--mut);margin-bottom:12px}
+#sentenceText{width:100%;min-height:76px;border:1px solid var(--line);border-radius:16px;padding:12px;
+ font:inherit;font-size:16px;background:var(--soft);color:var(--ink);resize:none;box-sizing:border-box}
+body.night #sentenceText{background:#0d1628}
+#sentenceFb{margin-top:10px;font-size:13px;font-weight:800;min-height:18px}
+.sheetacts{display:flex;gap:8px;margin-top:12px}
+.sheetacts button{flex:1;height:44px;min-height:44px;max-height:44px;border-radius:99px;
+ border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);font:inherit;font-weight:900;align-self:center}
+body.night .sheetacts button{background:#0d1628;color:var(--ink)}
+.sheetacts button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+@media(prefers-reduced-motion:reduce){dialog#sentenceDlg[open]{animation:none}}
+
+/* ===== Nav rebuilt from scratch: one state, one synchronised motion =====
+   Outer geometry never animates. Selection = flex-grow + label fade only.
+   Compact/hide = one transform on the shell only. No ripple, no press scale,
+   no height/padding/gap/icon-size transitions, no expand-on-stop. */
+nav#nav{left:0;right:0;width:min(430px,100%);height:64px;box-sizing:border-box;margin-inline:auto;
+ padding:0 14px;gap:0;background:none!important;border:0;box-shadow:none;backdrop-filter:none;
+ bottom:calc(16px + env(safe-area-inset-bottom));align-items:stretch;transform:none!important;
+ opacity:1!important;transition:none!important;pointer-events:none}
+nav#nav .navshell{display:flex;gap:10px;width:100%;height:64px;align-items:stretch;
+ transform:translateY(0) scale(1);transform-origin:50% 100%;opacity:1;pointer-events:auto;
+ transition:transform .34s cubic-bezier(.32,.72,0,1),opacity .34s cubic-bezier(.32,.72,0,1);
+ will-change:transform}
+nav#nav.compact .navshell{transform:translateY(0) scale(.8125)}
+nav#nav.compact{padding:0 14px;gap:0;align-items:stretch}
+nav#nav.compact .mainpill{height:64px;min-height:64px;max-height:64px;padding:5px}
+nav#nav.compact #navAdd{flex:0 0 64px;width:64px;height:64px;min-width:64px;min-height:64px;max-height:64px}
+nav#nav.compact button[data-page],nav#nav.compact button[data-page].on{min-width:0}
+nav#nav.compact .lbl{display:block}
+nav#nav.compact .badge{top:2px;right:2px}
+body.kb nav#nav .navshell,body:has(dialog[open]) nav#nav .navshell{
+ transform:translateY(104px) scale(.8125);opacity:0;pointer-events:none}
+nav#nav .mainpill{flex:1 1 auto;min-width:0;width:auto;height:64px;min-height:64px;max-height:64px;
+ box-sizing:border-box;padding:5px;gap:2px;border-radius:99px;display:flex;align-items:stretch;
+ background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(243,246,253,.90));
+ border:1px solid rgba(18,32,64,.07);backdrop-filter:blur(20px) saturate(1.6);
+ -webkit-backdrop-filter:blur(20px) saturate(1.6);
+ box-shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px -10px rgba(16,24,40,.22),inset 0 1px 0 rgba(255,255,255,.9);
+ transition:none!important}
+nav#nav #navAdd{flex:0 0 64px;width:64px;height:64px;min-width:64px;min-height:64px;max-height:64px;
+ box-sizing:border-box;border-radius:50%;transition:none!important}
+nav#nav button[data-page]{flex:1 1 0;min-width:0;min-height:0;height:auto;padding:0;gap:0;
+ flex-direction:row;align-items:center;justify-content:center;border-radius:99px;overflow:visible;
+ color:#7286ab;background:transparent;box-shadow:none;transform:none!important;
+ transition:flex-grow .34s cubic-bezier(.32,.72,0,1),background-color .34s cubic-bezier(.32,.72,0,1),color .34s cubic-bezier(.32,.72,0,1)}
+nav#nav button[data-page].on{flex-grow:2.15;min-width:0;color:#1a45c4;
+ background:linear-gradient(180deg,#e8efff,#dce8ff);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(37,86,230,.07)}
+nav#nav.compact button[data-page],nav#nav.compact button[data-page].on{flex-grow:1;background:transparent;box-shadow:none}
+nav#nav.compact button[data-page].on{color:#fff}
+nav#nav .nic{flex:0 0 38px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+ line-height:0;background:transparent;box-shadow:none;transition:none!important}
+nav#nav .nic svg{width:22px;height:22px;stroke-width:2;transition:none!important}
+nav#nav button[data-page].on .nic svg{stroke-width:2.25}
+nav#nav .nic.aa{font-size:16.5px;font-weight:900;letter-spacing:-.04em}
+nav#nav.compact button[data-page].on .nic{background:linear-gradient(155deg,#2f68f2,#1f4fd8);
+ box-shadow:0 6px 14px -6px rgba(36,86,230,.65),inset 0 1px 0 rgba(255,255,255,.35)}
+nav#nav .lbl{display:block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;
+ font-size:12.5px;font-weight:800;line-height:1;margin-left:0;transform:none;
+ transition:max-width .34s cubic-bezier(.32,.72,0,1),opacity .34s cubic-bezier(.32,.72,0,1),margin-left .34s cubic-bezier(.32,.72,0,1)}
+nav#nav button[data-page].on .lbl{max-width:76px;opacity:1;margin-left:2px}
+nav#nav.compact .lbl,nav#nav.compact button[data-page].on .lbl{max-width:0;opacity:0;margin-left:0}
+nav#nav .badge{top:2px;right:2px;z-index:3;min-width:17px;height:17px;font-size:10px;padding:0 4px;
+ box-shadow:0 0 0 2px #fff,0 4px 10px -3px rgba(255,90,60,.7);transition:none!important}
+nav#nav button[data-page].on .badge{top:2px;right:2px}
+nav#nav.compact .badge{top:2px;right:2px}
+nav#nav .ripple{display:none!important}
+body.night nav#nav .mainpill{background:linear-gradient(180deg,rgba(27,40,68,.94),rgba(16,26,48,.92));
+ border-color:rgba(255,255,255,.09);
+ box-shadow:0 1px 2px rgba(0,0,0,.35),0 10px 26px -12px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.1)}
+body.night nav#nav button[data-page]{color:#8ea2c6}
+body.night nav#nav button[data-page].on{color:#c2d4ff;background:linear-gradient(180deg,#2b4476,#243a68)}
+body.night nav#nav.compact button[data-page].on{background:transparent;color:#fff}
+body.night nav#nav.compact button[data-page].on .nic{background:linear-gradient(155deg,#3b74f5,#2658dc)}
+body.night nav#nav .badge{box-shadow:0 0 0 2px #16233f,0 4px 10px -3px rgba(255,90,60,.7)}
+@media(max-width:380px){
+ nav#nav{height:60px;padding:0 12px}
+ nav#nav .navshell{height:60px;gap:8px}
+ nav#nav.compact .navshell{transform:translateY(0) scale(.8333)}
+ nav#nav.compact{padding:0 12px}
+ nav#nav.compact .mainpill{height:60px;min-height:60px;max-height:60px}
+ nav#nav.compact #navAdd{flex:0 0 60px;width:60px;height:60px;min-width:60px;min-height:60px;max-height:60px}
+ body.kb nav#nav .navshell,body:has(dialog[open]) nav#nav .navshell{transform:translateY(100px) scale(.8333)}
+ nav#nav .mainpill{height:60px;min-height:60px;max-height:60px}
+ nav#nav #navAdd{flex-basis:60px;width:60px;height:60px;min-width:60px;min-height:60px;max-height:60px}
+ nav#nav .nic{flex-basis:36px;width:36px;height:36px}
+ nav#nav .nic svg{width:21px;height:21px}
+ nav#nav .lbl{font-size:12px}
+ nav#nav button[data-page].on .lbl{max-width:64px}
+}
+@media(prefers-reduced-motion:reduce){
+ nav#nav .navshell,nav#nav button[data-page],nav#nav .lbl{transition:none!important}
+}
+body.reduce-motion nav#nav .navshell,body.reduce-motion nav#nav button[data-page],
+body.reduce-motion nav#nav .lbl{transition:none!important}
 </style></head><body>
 <div class="wrap">
 <header><div class="logo"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4M9.5 7v10M14 4.5v15M18.5 9v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M14 4.5v15" stroke="#ff5a3c" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></i><div class="brand"><b>Say It</b><div class="stats"><span class="stat" id="stDay"><i class="ic ic-fire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1-4 2 1.5 3 3.5 3 6a8 8 0 1 1-16 0c0-5 5-6 8-9z"/></svg></i><b>Day 1</b></span><span class="stat" id="stMin"><i class="ic ic-mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><b>0 min</b></span></div></div></div>
@@ -1563,7 +1795,7 @@ nav#nav.compact .badge{top:0;right:calc(50% - 24px)}
       <div class="searchfield" id="searchField">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
         <input id="search" placeholder="Search English or Arabic…" autocomplete="off" enterkeyhint="search"
-          oninput="bankShown=30;searchUI();renderBank()" onkeydown="if(event.key==='Enter'){this.blur();collapseSearch()}">
+          oninput="bankShown=30;bankOpen=true;searchUI();renderBank()" onkeydown="if(event.key==='Enter'){this.blur();collapseSearch()}">
         <button id="searchClear" onclick="clearSearch()" aria-label="Clear search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <button id="searchCancel" onclick="closeSearch()">Cancel</button>
@@ -1590,6 +1822,13 @@ nav#nav.compact .badge{top:0;right:calc(50% - 24px)}
 <section class="bank" id="myWords" style="margin-top:var(--gap)"></section>
 
 <div id="bankSec"></div>
+<div id="sessionWrap">
+  <div class="sessionhead"><h3>Fresh words</h3><span id="sessionMeta">new group</span><span class="sp"></span>
+  <button class="sessionnew" id="sessionNew" onclick="newWordSession(true)" aria-label="New words" title="New words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3.5v4h-4"/></svg></button></div>
+  <section class="bank" id="sessionWords"></section>
+  <button class="bankbrowse" id="bankBrowse" onclick="toggleBankBrowse()"></button>
+</div>
+<div class="banklabel" id="bankLabel" hidden><h3>Bank</h3><span>search &amp; filters</span></div>
 <div class="activefilter" id="activeFilter" hidden></div>
 <section class="bank" id="bank"></section>
 <dialog id="filterDlg" aria-label="Filters">
@@ -2078,12 +2317,12 @@ nav#nav.compact .badge{top:0;right:calc(50% - 24px)}
 
 </div>
 
-<nav id="nav" aria-label="Main"><div class="mainpill"><span class="ind" id="navInd"></span>
+<nav id="nav" aria-label="Main"><div class="navshell"><div class="mainpill">
   <button class="on" data-page="today" onclick="go('today')"><span class="nic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span class="lbl">Today</span></button>
   <button data-page="words" onclick="go('words')"><span class="nic aa">Aa</span><span class="lbl">Words</span><span class="badge" id="dueBadge" style="display:none">0</span></button>
   <button data-page="talk" onclick="go('talk')"><span class="nic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="lbl">Talk</span></button>
   <button data-page="progress" onclick="go('progress')"><span class="nic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-7"/></svg></span><span class="lbl">Progress</span></button></div>
-  <button id="navAdd" onclick="openAdd()" aria-label="Add a word you met"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button id="navAdd" onclick="openAdd()" aria-label="Add a word you met"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
 </nav>
 <button id="clipChip" onclick="clipAdd()" style="display:none"></button>
 <dialog id="addDlg"><h3>Add your word</h3><p>Any word, expression or sentence you meet. Meaning, example and where it is said — <b>before</b> saving. Nothing is saved unseen.</p>
@@ -2107,6 +2346,10 @@ nav#nav.compact .badge{top:0;right:calc(50% - 24px)}
 <button class="upd-later" onclick="laterUpdate()">Later</button></div>
 </dialog>
 <dialog id="rewardDlg" aria-label="Reward word"><div class="rewardbox"><span class="rewardtag" id="rewardTag">🎁 Reward</span><h3 id="rewardWord"></h3><p class="rewardar ar" id="rewardAr"></p><p id="rewardDef"></p><p id="rewardEx"></p><p class="rewarduse" id="rewardUse"></p><div class="acts"><button class="pill add" id="rewardSave" onclick="rewardSave()">Save to mine</button><button class="pill" onclick="rewardUse()">Use it now</button><button class="pill" onclick="closeReward()">Later</button></div></div></dialog>
+<dialog id="sentenceDlg" aria-label="My sentence"><h3 id="sentenceTitle">جملتي أنا</h3><p id="sentenceSub"></p>
+<textarea id="sentenceText" placeholder="Write your own sentence…" autocomplete="off"></textarea>
+<div id="sentenceFb" role="status"></div>
+<div class="sheetacts"><button onclick="closeSentence()">إلغاء</button><button class="go" onclick="saveSentence()">حفظ ✓</button></div></dialog>
 <div class="toast" id="toast"></div>
 <script>
 /* Bank inlined: the preview must work opened as ONE file on the phone.
@@ -2122,11 +2365,14 @@ window.BANK2=[["worth","B1","word","money","يستاهل / قيمته","having v
 <script>
 /* Real state only — starts Day 1 / zero, grows from use. Preview storage. */
 const KEY='sayit.wall.preview.v1';
-let S=JSON.parse(localStorage.getItem(KEY)||'{"mine":{},"fav":{},"spokenSec":0,"reviews":0,"right":0,"night":false,"ar":false,"days":[],"theme":"light","voice":"","reminder":false,"reminderTime":"21:40","activity":{}}');
+let S=Object.assign({"mine":{},"fav":{},"spokenSec":0,"reviews":0,"right":0,"night":false,"ar":false,"days":[],"theme":"light","voice":"","reminder":false,"reminderTime":"21:40","activity":{}},
+  JSON.parse(localStorage.getItem(KEY)||'{}'));
+S.mine=S.mine||{};S.fav=S.fav||{};S.days=Array.isArray(S.days)?S.days:[];
 const today=new Date().toDateString();
 if(!S.days.includes(today))S.days.push(today);
 S.activity=S.activity||{};S.activity[today]=S.activity[today]||{spokenSec:0,reviews:0,words:0};
 S.daily=S.daily||{};S.daily[today]=S.daily[today]||{};
+S.cardState=S.cardState||{};S.wordsSeen=S.wordsSeen||{};S.wordsSession=S.wordsSession||null;
 function logAct(k,v){S.activity[today]=S.activity[today]||{spokenSec:0,reviews:0,words:0};S.activity[today][k]=(S.activity[today][k]||0)+(v||1)}
 function save(){localStorage.setItem(KEY,JSON.stringify(S))}
 S.set=Object.assign({themeMode:S.theme==='night'?'dark':'light',rate:0.94,dailyMin:12,dailyWords:5,
@@ -2153,7 +2399,7 @@ const PACKS=[['daily','Daily life & home'],['feelings','Feelings & opinions'],['
 const PACKLABEL=Object.fromEntries(PACKS);
 const PACKCOLOR={daily:'#2456e6',feelings:'#c2436b',social:'#e04a2a',gym:'#0d9d6c',work:'#5b4bc4',travel:'#00838f',money:'#a67c00',study:'#37474f',expressions:'#ff5a3c',native:'#e04a2a',sayit:'#0c1425',idioms:'#7c4dff',fav:'#c2436b',station:'#2456e6',mine:'#0c1425'};
 const BANK=(window.BANK2||[]).map(a=>({w:a[0],lv:a[1],type:a[2],pack:a[3],ar:a[4],def:a[5],ex:a[6],use:a[7]}));
-let pack='all',levelFilter='all',typeFilter='all',bankShown=30;
+let pack='all',levelFilter='all',typeFilter='all',bankShown=30,bankOpen=false;
 const bankTotal=()=>BANK.length;
 const allBank=()=>BANK;
 const BANK_MAP=new Map(BANK.map(x=>[x.w.toLowerCase(),x]));
@@ -2174,8 +2420,7 @@ function go(p,fromHistory){
   const dir=ORDER.indexOf(p)>=ORDER.indexOf(curPage)?'enter-r':'enter-l';curPage=p;
   if(!fromHistory){navStack=navStack.filter(x=>x!==p);navStack.push(p);
     try{history.replaceState({sayitTrap:1},'','#'+p)}catch(e){} armTrap()}
-  const nav=$('nav');nav.classList.add('moving');clearTimeout(navMoveT);
-  navMoveT=setTimeout(()=>nav.classList.remove('moving'),190);
+  navMotionLock();
   try{if(navigator.userActivation&&navigator.userActivation.hasBeenActive)navigator.vibrate&&navigator.vibrate(8)}catch(e){}
   document.querySelectorAll('.page').forEach(x=>{const on=x.id==='page-'+p;x.classList.toggle('on',on);
     x.classList.remove('enter-r','enter-l');if(on){void x.offsetWidth;x.classList.add(dir)}});
@@ -2185,11 +2430,13 @@ function go(p,fromHistory){
   if(p==='progress'){renderProgress();renderPath();paintProgressSections()} if(p==='words'){renderBank();renderMineWords();renderReview()}
   if(p==='talk')renderShadow(); if(p==='settings')renderSettings(); if(p==='achievements')renderAchievements(false);
 }
-function moveInd(){
-  const ind=$('navInd');if(!ind)return;
-  const ix=ORDER.indexOf(curPage);ind.style.opacity=ix<0?'0':'1';ind.style.setProperty('--i',Math.max(0,ix));
+function moveInd(){/* rebuilt nav: selection is the button state itself, no indicator */}
+let navMotionUntil=0;
+function navMotionLock(){
+  const reduce=document.body.classList.contains('reduce-motion')||
+    matchMedia('(prefers-reduced-motion: reduce)').matches;
+  navMotionUntil=Date.now()+(reduce?0:360);
 }
-
 /* night mode */
 function themeIsDark(){const m=(S.set&&S.set.themeMode)||'light';
  return m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)}
@@ -2233,7 +2480,7 @@ function renderMine(){
   $('tomWord').style.filter=n>=goal?'none':'blur(4px)';
   $('tomLock').innerHTML=n>=goal?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 5.8-1"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/></svg>';
   $('tomMsg').textContent=n>=goal?'Unlocked early — make sense = يبقى منطقي. Tap <span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine in Words to take it.':'Finish today’s set to unlock it early.';
-  document.querySelectorAll('.pill.add[data-word]').forEach(b=>{
+  document.querySelectorAll('.pill.add[data-word]:not(.icnbtn)').forEach(b=>{
     const on=!!S.mine[b.dataset.word];b.innerHTML=(on?ICN.check:ICN.plus)+'<span class="alab">Mine</span>';b.classList.toggle('mine',on);
   });
   const due=dueWords().length;const bd=$('dueBadge');bd.style.display=due?'grid':'none';bd.textContent=due;
@@ -2546,7 +2793,20 @@ function flipCard(ev,el,w){
   if(el.dataset.swiped==='1'){el.dataset.swiped='';return}
   if(ev.target.closest('button,a,input,select,textarea'))return;
   const cur=flipFaces.get(w)||0;
-  flipSet(el,w,cur===0?1:cur===1?-1:0);
+  /* 3D faces can swallow hit-testing: map the tap to the active face button. */
+  const face=el.querySelector('.face.'+(cur===0?'front':cur===1?'meaning':'extras'));
+  if(face&&ev.clientX){
+    const hit=[...face.querySelectorAll('button')].find(b=>{
+      const r=b.getBoundingClientRect();
+      return ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom});
+    if(hit){hit.click();return}
+  }
+  flipSet(el,w,cur===0?1:0);
+}
+function flipStep(ev,el,w,dir){
+  if(ev)ev.stopPropagation();
+  const cur=flipFaces.get(w)||0;
+  flipSet(el,w,dir>0?(cur===1?0:1):(cur===-1?0:-1));
 }
 /* swipe right -> meaning, swipe left -> extras; vertical scroll stays native */
 let flipSwipe=null;
@@ -2565,7 +2825,7 @@ function flipSwipeEnd(ev){
   if(Math.abs(dx)<42||Math.abs(dx)<Math.abs(dy)*1.4)return;
   el.dataset.swiped='1';setTimeout(()=>{el.dataset.swiped=''},350);
   const cur=flipFaces.get(w)||0;
-  flipSet(el,w,cur+(dx>0?1:-1));
+  flipSet(el,w,dx>0?(cur===1?0:1):(cur===-1?0:-1));
   try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
 }
 function flipHash(str){let h=0;for(let i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))>>>0;return h}
@@ -2623,14 +2883,21 @@ const ANTONYMS={hot:'cold',cold:'hot',big:'small',small:'big',fast:'slow',slow:'
  awake:'asleep',asleep:'awake',arrive:'leave',leave:'arrive',win:'lose',lose:'win',buy:'sell',sell:'buy',
  safe:'dangerous',dangerous:'safe',clean:'dirty',dirty:'clean',quiet:'loud',loud:'quiet',bright:'dark',
  dark:'bright',heavy:'light',light:'heavy',tired:'rested',hungry:'full',expensive:'cheap',cheap:'expensive'};
+const flipExtrasCache=new Map();
 function flipExtras(x){
-  const stem=x.w.toLowerCase().split(' ')[0].replace(/e$/,'');
-  const other=BANK.find(y=>y.w!==x.w&&y.ex&&y.ex.toLowerCase().includes(stem)&&y.ex!==x.ex);
+  const ck=x.w.toLowerCase()+'|'+x.type;
+  if(flipExtrasCache.has(ck))return flipExtrasCache.get(ck);
+  const stop=new Set(['someone','something','somebody','to','be','a','an','the','it','is','i','you','my','me','do','does','did','have','has','get','got','make','take','go','come','no','not','on','in','at','of','for','with','and','or','but','so','very','really','just']);
+  const toks=x.w.toLowerCase().replace(/[^a-z' ]/g,' ').split(' ').filter(t=>t.length>2&&!stop.has(t))
+    .sort((a,b)=>b.length-a.length);
+  const stem=(toks[0]||x.w.toLowerCase()).replace(/e$/,'');
+  const stemRe=new RegExp('\\b'+stem.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  const other=BANK.find(y=>y.w!==x.w&&y.ex&&stemRe.test(y.ex.toLowerCase())&&y.ex!==x.ex);
   const ex2=other?other.ex:'I heard “'+x.w+'” today and used it right away.';
   const pool=BANK.filter(y=>y.pack===x.pack&&y.type===x.type&&y.w!==x.w);
   const sim=pool.length?pool[flipHash(x.w+'sim')%pool.length]:null;
   const ant=ANTONYMS[x.w.toLowerCase()];
-  return{ex2,sim:sim?sim.w:'',ant:ant||''};
+  const out={ex2,sim:sim?sim.w:'',ant:ant||''};flipExtrasCache.set(ck,out);return out;
 }
 function flipGrade(ev,btn,w,known){
   ev.stopPropagation();
@@ -2644,62 +2911,254 @@ function flipGrade(ev,btn,w,known){
   }
   m.due=INTERVALS[m.stage];m.dueAt=Date.now()+[0,1,3,7,14,30][m.stage]*864e5;
   S.flipGrade[w]={known:!!known,date:today,at:Date.now(),stage:m.stage};
-  save();
-  const card=btn.closest('.flipcard');
-  if(card)card.querySelectorAll('.gradebtns button').forEach(b=>
-    b.classList.toggle('picked',(b.dataset.known==='1')===!!known));
-  renderMine();
+  save();rerenderCards(w);renderMine();renderStats();
   toast(known?'✓ عرفتها — ترجعلك '+m.due:'لسه — ترجعلك بكرة لحد ما تثبت');
   try{navigator.vibrate&&navigator.vibrate(known?12:20)}catch(e){}
 }
+
+/* ===== approved card actions: icon-only, no duplicates, saved + synced ===== */
+const CARDIC={
+ play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg>',
+ pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-width="2.4"/></svg>',
+ check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5" stroke-width="2.6"/></svg>',
+ again:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3.5v4h-4"/></svg>',
+ pen:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14.5 6.5l3 3"/></svg>'};
+const cardKey=x=>(typeof x==='string'?x:x.w).toLowerCase()+'|'+(typeof x==='string'?'':(x.type||''));
+function cardState(w){S.cardState=S.cardState||{};return S.cardState[w]=S.cardState[w]||{}}
+function cardExamples(x){
+  const ex=flipExtras(x),list=[];
+  [x.ex,ex.ex2].forEach(t=>{if(t&&!list.includes(t))list.push(t)});
+  if(list.length<2)list.push('I heard “'+x.w+'” today and used it right away.');
+  return list;
+}
+function rerenderCards(w){
+  const x=bankFind(w)||[...ownItems(),...BANK].find(y=>y.w===w);if(!x)return;
+  document.querySelectorAll('.flipcard[data-card-word]').forEach(el=>{
+    if(el.dataset.cardWord!==w)return;
+    const pos=flipFaces.get(w)||0,tmp=document.createElement('div');
+    tmp.innerHTML=tileHTML(x);const fresh=tmp.firstElementChild;
+    fresh.dataset.pos=pos;el.replaceWith(fresh);
+  });
+  paintCardListen();
+}
+/* Listen: play -> pause -> resume, progress ring, survives rerenders. */
+let cardSpeech=null;
+function paintCardListen(){
+  document.querySelectorAll('[data-card-listen]').forEach(btn=>{
+    const active=cardSpeech&&cardSpeech.word===btn.dataset.cardListen;
+    btn.classList.toggle('playing',!!active);
+    btn.innerHTML='<span class="ring"></span>'+(active&&!cardSpeech.paused?CARDIC.pause:CARDIC.play);
+    btn.setAttribute('aria-label',active?(cardSpeech.paused?'Resume':'Pause'):'Listen');
+    const ring=btn.querySelector('.ring');
+    if(ring&&active)ring.style.setProperty('--p',cardSpeech.pct||0);
+  });
+}
+function stopCardListen(){
+  if(!cardSpeech)return;clearInterval(cardSpeech.timer);cardSpeech=null;
+  try{speechSynthesis.cancel()}catch(e){}
+  paintCardListen();
+}
+function cardListen(ev,btn,w){
+  ev.stopPropagation();
+  if(cardSpeech&&cardSpeech.word===w){
+    if(cardSpeech.paused){try{speechSynthesis.resume()}catch(e){}
+      cardSpeech.paused=false;cardSpeech.start=Date.now()-(cardSpeech.elapsed||0)}
+    else{try{speechSynthesis.pause()}catch(e){}
+      cardSpeech.paused=true;cardSpeech.elapsed=Date.now()-cardSpeech.start}
+    paintCardListen();return;
+  }
+  stopCardListen();
+  const x=bankFind(w)||[...ownItems(),...BANK].find(y=>y.w===w)||{w,ex:''};
+  const list=cardExamples(x),st=cardState(w);
+  const text=w+'. '+(list[(st.exi||0)%list.length]||'');
+  const rate=(S.set&&S.set.rate)||.94,dur=Math.max(1600,text.length*78/rate);
+  const sp={word:w,start:Date.now(),dur,paused:false,elapsed:0,pct:0};cardSpeech=sp;
+  sp.timer=setInterval(()=>{
+    if(cardSpeech!==sp||sp.paused)return;
+    sp.pct=Math.min(100,(Date.now()-sp.start)/dur*100);
+    document.querySelectorAll('[data-card-listen]').forEach(b=>{
+      if(b.dataset.cardListen!==w)return;const r=b.querySelector('.ring');
+      if(r)r.style.setProperty('--p',sp.pct)});
+    if(sp.pct>=100)stopCardListen();
+  },50);
+  try{
+    const u=new SpeechSynthesisUtterance(text),v=pickVoice();
+    if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';
+    u.rate=rate;u.pitch=1.02;
+    u.onend=()=>{if(cardSpeech===sp)setTimeout(()=>{if(cardSpeech===sp)stopCardListen()},150)};
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  }catch(e){}
+  paintCardListen();
+}
+/* Say it: hear him, check the word, save the result. */
+function cardSay(ev,btn,w){
+  ev.stopPropagation();
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('المايك مش مدعوم في المتصفح ده — جرّبه على موبايلك');return}
+  const r=new SR();r.lang='en-US';btn.classList.add('rec');
+  r.onresult=e=>{
+    const said=(e.results[0][0].transcript||'').toLowerCase();
+    const norm=t=>t.toLowerCase().replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
+    const ok=norm(said).includes(norm(w));
+    const st=cardState(w);st.sayOk=ok;st.sayAt=Date.now();st.updatedAt=Date.now();
+    logSkill('speak');save();
+    btn.classList.remove('rec');btn.classList.add(ok?'ok':'bad');
+    btn.innerHTML=ok?CARDIC.check:CARDIC.again;
+    toast(ok?'✓ نطقتها صح':'سمعتك بتقول «'+said+'» — جرّب تاني');
+    try{navigator.vibrate&&navigator.vibrate(ok?12:20)}catch(_){}
+    setTimeout(()=>rerenderCards(w),2200);
+  };
+  r.onend=()=>btn.classList.remove('rec');
+  r.onerror=()=>{btn.classList.remove('rec');toast('ما سمعتكش — دوس وقولها تاني')};
+  try{r.start()}catch(e){btn.classList.remove('rec')}
+}
+function cardExampleAgain(ev,btn,w){
+  ev.stopPropagation();
+  const x=bankFind(w)||[...ownItems(),...BANK].find(y=>y.w===w);if(!x)return;
+  const st=cardState(w),list=cardExamples(x);
+  st.exi=((st.exi||0)+1)%list.length;st.updatedAt=Date.now();save();
+  rerenderCards(w);
+}
+/* My sentence sheet. */
+let sentenceWord=null;
+function openSentence(ev,btn,w){
+  ev.stopPropagation();sentenceWord=w;
+  const st=cardState(w);
+  $('sentenceTitle').textContent='جملتي أنا — '+w;
+  $('sentenceSub').textContent='اكتب جملة من عندك فيها «'+w+'»';
+  $('sentenceText').value=st.own||'';$('sentenceFb').textContent='';
+  const d=$('sentenceDlg');if(d&&!d.open)d.showModal();
+  setTimeout(()=>$('sentenceText').focus(),80);
+}
+function closeSentence(){const d=$('sentenceDlg');if(d&&d.open)d.close()}
+function saveSentence(){
+  const w=sentenceWord;if(!w)return;
+  const v=$('sentenceText').value.trim(),fb=$('sentenceFb');
+  const norm=t=>t.toLowerCase().replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
+  if(!norm(v).includes(norm(w))){
+    fb.textContent='✗ لازم «'+w+'» تبقى في جملتك';fb.style.color='#c73e1d';return}
+  const st=cardState(w);st.own=v;st.ownAt=Date.now();st.updatedAt=Date.now();
+  if(!S.mine[w])addMine(w);
+  logSkill('write');save();
+  fb.textContent='✓ اتحفظت — ودخلت مراجعتك';fb.style.color='#0d9d6c';
+  setTimeout(()=>{closeSentence();flipFaces.set(w,1);rerenderCards(w);renderMine()},650);
+}
+
+/* ===== Words session: fresh diverse group every open, seen rests 14 days ===== */
+function sessionKey(x){return x.w.toLowerCase()+'|'+x.type}
+function pickWordSession(){
+  const now=Date.now(),rest=14*864e5,seen=S.wordsSeen||{};
+  const st=(typeof currentStation==='function')?currentStation():{lv:'B1'};
+  let pool=BANK.filter(x=>!S.mine[x.w]&&!(seen[sessionKey(x)]&&now-seen[sessionKey(x)]<rest));
+  if(pool.length<24)pool=BANK.filter(x=>!S.mine[x.w]);
+  if(pool.length<6)pool=BANK.slice();
+  const shuffled=pool.map(x=>({x,r:Math.random()})).sort((a,b)=>a.r-b.r).map(o=>o.x);
+  const out=[],packs=new Set(),types=new Set();
+  const take=(pred,n)=>{for(const x of shuffled){
+    if(out.length>=n)break;
+    if(out.includes(x)||!pred(x))continue;
+    out.push(x);packs.add(x.pack);types.add(x.type)}};
+  /* level-timed: mostly his station level, some stretch; topics/types diverse */
+  take(x=>x.lv===st.lv&&!packs.has(x.pack),4);
+  take(x=>x.lv!==st.lv&&!packs.has(x.pack)&&(x.type!=='word'||types.size<3),6);
+  take(x=>!packs.has(x.pack),6);
+  take(()=>true,6);
+  return out.slice(0,6);
+}
+function newWordSession(manual){
+  const list=pickWordSession(),now=Date.now();
+  S.wordsSeen=S.wordsSeen||{};
+  list.forEach(x=>{S.wordsSeen[sessionKey(x)]=now});
+  S.wordsSession={id:now+'-'+Math.random().toString(36).slice(2,7),
+    keys:list.map(sessionKey),at:now};
+  save();renderWordSession();
+  if(manual){
+    const b=$('sessionNew');if(b){b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin')}
+    toast('كلمات جديدة — اللي شفته بيرتاح وما يرجعش قريب');
+    const el=$('bankSec');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+}
+function sessionItems(){
+  const keys=(S.wordsSession&&S.wordsSession.keys)||[];
+  const map=new Map(BANK.map(x=>[sessionKey(x),x]));
+  return keys.map(k=>map.get(k)).filter(Boolean);
+}
+function renderWordSession(){
+  const box=$('sessionWords');if(!box)return;
+  let list=sessionItems();
+  if(list.length<6){newWordSession(false);return}
+  box.innerHTML=list.map(tileHTML).join('');
+  const meta=$('sessionMeta');
+  if(meta)meta.textContent=list.length+' fresh · '+BANK.length+' in bank';
+  const browse=$('bankBrowse');
+  if(browse)browse.textContent=(bankOpen?'Hide bank':'Browse bank · '+BANK.length)+' ›';
+  paintCardListen();
+}
+function toggleBankBrowse(){
+  bankOpen=!bankOpen;renderBank();
+  if(bankOpen){const el=$('bankLabel');if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60)}
+}
+function bankIsFiltered(){
+  const q=($('search')&&$('search').value||'').trim();
+  return !!(q||pack!=='all'||levelFilter!=='all'||typeFilter!=='all');
+}
+
 function faceNav(w){
-  return '<div class="facenav"><button aria-label="More options" onclick="flipGo(event,this.closest(\'.flipcard\'),\''+escq(w)+'\',-1)">‹ More</button>'
+  return '<div class="facenav"><button aria-label="More" title="More" onclick="flipStep(event,this.closest(\'.flipcard\'),\''+escq(w)+'\',-1)">‹</button>'
     +'<span class="fdots" aria-hidden="true"><i></i><i></i><i></i></span>'
-    +'<button aria-label="Meaning" onclick="flipGo(event,this.closest(\'.flipcard\'),\''+escq(w)+'\',1)">Meaning ›</button></div>';
+    +'<button aria-label="Meaning" title="Meaning" onclick="flipStep(event,this.closest(\'.flipcard\'),\''+escq(w)+'\',1)">›</button></div>';
 }
 function tileHTML(x){
-  const on=!!S.mine[x.w],fav=!!S.fav[x.w];
+  const on=!!S.mine[x.w];
   const pack=x.pack||'mine';
   const pos=flipFaces.get(x.w)||0;
+  const st=cardState(x.w);
   const top='<div class="tiletop"><span class="topicic" aria-hidden="true"><svg viewBox="0 0 24 24">'+(ICONS[x.pack]||ICONS.mine)+'</svg></span><span class="tag">'+esc({daily:'Daily life',feelings:'Feelings',social:'Friends & family',gym:'Health & gym',work:'Work',travel:'Travel & food',money:'Money',study:'Study & ideas',expressions:'Expressions',native:'Native & slang',sayit:'Say it',idioms:'Idioms',mine:'Mine'}[x.pack]||PACKLABEL[x.pack]||x.pack)+'</span>'
     +(x.lv?'<span class="lvl '+x.lv.toLowerCase()+'">'+x.lv+'</span>':'')+'</div>';
-  const acts='<div class="acts"><button class="pill" aria-label="Listen" onclick="speak(\''+escq(x.w)+'. '+escq(x.ex)+'\')">'+ICN.play+'<span class="alab">Listen</span></button>'
-    +'<button class="pill add'+(on?' mine':'')+'" data-word="'+esc(x.w)+'" onclick="toggleMine(this)">'+(on?ICN.check:ICN.plus)+'<span class="alab">Mine</span></button>'
-    +'<button class="pill" aria-label="Shadow this" onclick="openShadow(\''+escq(x.type==='sentence'?x.w:x.ex||x.w)+'\')">'+ICN.mic+'<span class="alab">Shadow</span></button>'
-    +'<button class="pill fav'+(fav?' on':'')+'" onclick="toggleFav(\''+escq(x.w)+'\',this)" aria-label="Favourite">'+ICN.heart+'<span class="alab">Fav</span></button></div>';
-  const g=S.flipGuess[x.w];
-  const opts=guessOptions(x).map(o=>{
-    const cls=g?(o.ok?' right':(g.pick===o.label?' wrong':'')):'';
-    return '<button class="gopt'+cls+'" data-ok="'+(o.ok?1:0)+'" data-label="'+esc(o.label)+'" onclick="flipGuess(event,this,\''+escq(x.w)+'\','+(o.ok?1:0)+',this.dataset.label)">'+esc(o.label)+'</button>';
-  }).join('');
+  const sayCls=st.sayOk===true?' ok':st.sayOk===false?' bad':'';
+  const sayIcon=st.sayOk===true?CARDIC.check:st.sayOk===false?CARDIC.again:CARDIC.mic;
+  const acts='<div class="acts">'
+    +'<button class="pill icnbtn" data-card-listen="'+esc(x.w)+'" aria-label="Listen" title="Listen" onclick="cardListen(event,this,\''+escq(x.w)+'\')"><span class="ring"></span>'+CARDIC.play+'</button>'
+    +'<button class="pill icnbtn'+sayCls+'" aria-label="Say it" title="Say it" onclick="cardSay(event,this,\''+escq(x.w)+'\')">'+sayIcon+'</button>'
+    +'<button class="pill add icnbtn'+(on?' mine':'')+'" data-word="'+esc(x.w)+'" aria-label="Mine" title="Mine" onclick="toggleMine(this)">'+(on?CARDIC.check:CARDIC.plus)+'</button></div>';
   const ex=flipExtras(x);
+  const examples=cardExamples(x);
+  const example=examples[(st.exi||0)%examples.length]||x.ex||'';
   const gr=S.flipGrade[x.w];
+  const stage=(S.mine[x.w]&&S.mine[x.w].stage)||(gr&&gr.stage)||0;
   const wm='<span class="wm" aria-hidden="true">'+esc(x.w.charAt(0).toUpperCase())+'</span>';
   const backtop='<div class="backtop"><b>'+esc(x.w)+'</b>'+(x.lv?'<span class="lvl '+x.lv.toLowerCase()+'">'+x.lv+'</span>':'')+'</div>';
-  return '<article class="tile wordcard flipcard" data-pos="'+pos+'" onclick="flipCard(event,this,\''+escq(x.w)+'\')"'
+  const hCls=x.w.length>30?' xlong':x.w.length>17?' long':'';
+  const days=[1,3,7,14,30],onIdx=stage>=1?Math.min(4,stage-1):-1;
+  const ladder='<div class="ladder" aria-label="Review ladder">'+days.map((d,i)=>
+    '<span class="'+(i===onIdx?'on':'')+'">'+d+'</span>'+(i<4?'<i class="'+(onIdx>=0&&i<onIdx?'on':'')+'"></i>':'')).join('')+'</div>';
+  const dueTxt=S.mine[x.w]&&S.mine[x.w].due?S.mine[x.w].due:'';
+  const gradeStat=gr?(gr.known?'✓ ترجعلك '+dueTxt:'↻ ترجعلك بكرة'):'';
+  return '<article class="tile wordcard flipcard" data-pos="'+pos+'" data-card-word="'+esc(x.w)+'" onclick="flipCard(event,this,\''+escq(x.w)+'\')"'
     +' onpointerdown="flipSwipeStart(event,this,\''+escq(x.w)+'\')" onpointermove="flipSwipeMove(event)" onpointerup="flipSwipeEnd(event)" onpointercancel="flipSwipe=null"'
     +' title="Swipe right for meaning, left for more"><div class="flipinner">'
     +'<section class="face front v-'+pack+'">'+wm+top
-    +'<h2>'+esc(x.w)+'</h2>'
-    +'<div class="guesslab"><span>خمّن معناها؟</span>'
-    +'<button class="gmic" aria-label="Say the meaning" onclick="flipVoiceGuess(event,this,\''+escq(x.w)+'\')"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>'
-    +(opts?'<div class="gopts">'+opts+'</div>':'')
+    +'<h2 class="'+hCls.trim()+'">'+esc(x.w)+'</h2>'
+    +'<p class="def">'+esc(x.def||'')+(x.def&&!/[.!?]$/.test(x.def)?'.':'')+'</p>'
     +acts+faceNav(x.w)+'</section>'
     +'<section class="face meaning v-'+pack+'">'+wm+backtop
-    +'<div class="guessres'+(g?' show':'')+'">'+(g?(g.ok?'✓ صح — عرفتها قبل ما تقلب':'✗ مش دي — ده المعنى الصح'):'')+'</div>'
-    +'<span class="ar bigar">'+esc(x.ar)+'</span><span class="arhidden">Arabic hidden — Show Arabic in filters.</span>'
+    +'<span class="ar bigar">'+esc(x.ar)+'</span>'
     +(x.use?'<div class="use"><b>يتقال فين؟</b> '+esc(x.use)+'</div>':'')
-    +(x.ex?'<p class="ex">“'+esc(x.ex)+'”</p>':'')
+    +(example?'<p class="ex">“'+esc(example)+'”</p>':'')
+    +'<div class="faceacts"><button class="pill icnbtn" aria-label="Another example" title="Another example" onclick="cardExampleAgain(event,this,\''+escq(x.w)+'\')">'+CARDIC.again+'</button>'
+    +'<button class="pill icnbtn'+(st.own?' done':'')+'" aria-label="My sentence" title="My sentence" onclick="openSentence(event,this,\''+escq(x.w)+'\')">'+(st.own?CARDIC.check:CARDIC.pen)+'</button></div>'
     +faceNav(x.w)+'</section>'
     +'<section class="face extras v-'+pack+'">'+wm+backtop
     +'<p class="ex2">“'+esc(ex.ex2)+'”</p>'
     +'<div class="relrow">'
     +(ex.ant?'<span class="rel"><b>عكسها</b> '+esc(ex.ant)+'</span>':'')
     +(ex.sim?'<span class="rel"><b>شبهها</b> '+esc(ex.sim)+'</span>':'')
-    +'</div>'
-    +'<div class="listenrow"><button class="pill" aria-label="Listen" onclick="speak(\''+escq(x.w)+'. '+escq(ex.ex2)+'\')">'+ICN.play+'Listen</button></div>'
-    +'<div class="gradebtns"><button class="known'+(gr&&gr.known?' picked':'')+'" data-known="1" onclick="flipGrade(event,this,\''+escq(x.w)+'\',1)">✓ عرفتها</button>'
-    +'<button class="'+(gr&&!gr.known?' picked':'')+'" data-known="0" onclick="flipGrade(event,this,\''+escq(x.w)+'\',0)">لسه</button></div>'
+    +'</div>'+ladder
+    +'<div class="gradebtns"><button class="known'+(gr&&gr.known?' picked':gr?' dim':'')+'" data-known="1" aria-label="Knew it" title="Knew it" onclick="flipGrade(event,this,\''+escq(x.w)+'\',1)">'+CARDIC.check+'</button>'
+    +'<button class="'+(gr&&!gr.known?'picked':gr?'dim':'')+'" data-known="0" aria-label="Still learning" title="Still learning" onclick="flipGrade(event,this,\''+escq(x.w)+'\',0)">'+CARDIC.again+'</button></div>'
+    +'<div class="gradestat">'+esc(gradeStat)+'</div>'
     +faceNav(x.w)+'</section>'
     +'</div></article>';
 }
@@ -2723,17 +3182,16 @@ function bankList(){
   if(!q&&pack==='all'&&typeFilter==='all')list=diverseMix(list.slice());
   return list;
 }
-function resetBank(){pack='all';levelFilter='all';typeFilter='all';bankShown=30;
+function resetBank(){pack='all';levelFilter='all';typeFilter='all';bankShown=30;bankOpen=false;
   const si=$('search');if(si)si.value='';searchUI();renderFilters();renderPacks();renderBank()}
 function openBank(kind){
-  /* One tap from Home or Words straight to a ready-filtered list. */
   const map={word:['all','word'],expression:['all','expression'],slang:['all','slang'],
              sentence:['all','sentence'],idiom:['all','idiom'],all:['all','all']};
-  const m=map[kind]||map.all;pack=m[0];typeFilter=m[1];levelFilter='all';bankShown=30;
+  const m=map[kind]||map.all;pack=m[0];typeFilter=m[1];levelFilter='all';bankShown=30;bankOpen=true;
   const si=$('search');if(si)si.value='';searchUI();
   renderFilters();renderPacks();renderBank();
   if(curPage!=='words')go('words');
-  setTimeout(()=>{const el=$('bankSec');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},90);
+  setTimeout(()=>{const el=$('bankLabel');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},90);
 }
 const QUICK=[['word','Words','#2456e6',x=>x.type==='word'],
   ['expression','Expressions','#ff5a3c',x=>x.type==='expression'],
@@ -2742,12 +3200,20 @@ const QUICK=[['word','Words','#2456e6',x=>x.type==='word'],
   ['idiom','Idioms','#7c4dff',x=>x.type==='idiom']];
 function renderQuick(){}
 function renderBank(){
-  const list=bankList();
-  const shown=list.slice(0,bankShown);
-  $('bank').innerHTML=list.length?shown.map(tileHTML).join('')
-    +(list.length>bankShown?'<button class="morebtn" onclick="bankShown+=30;renderBank()">Show more · '+(list.length-bankShown)+' left</button>':'')
-    :'<div class="empty">No matches for this mix yet.<br><button class="pill add" onclick="resetBank()">Show everything · '+BANK.length+'</button></div>';
-  $('bankCount').textContent=list.length===BANK.length?BANK.length:list.length;
+  const list=bankList(),filtered=bankIsFiltered(),showBank=bankOpen||filtered;
+  const sessionWrap=$('sessionWrap'),bankLabel=$('bankLabel'),bankBox=$('bank');
+  if(sessionWrap)sessionWrap.style.display=filtered?'none':'';
+  if(bankLabel)bankLabel.hidden=!showBank;
+  if(bankBox)bankBox.style.display=showBank?'':'none';
+  renderWordSession();
+  if(showBank){
+    const shown=list.slice(0,bankShown);
+    bankBox.innerHTML=list.length?shown.map(tileHTML).join('')
+      +(list.length>bankShown?'<button class="morebtn" onclick="bankShown+=30;renderBank()">Show more · '+(list.length-bankShown)+' left</button>':'')
+      :'<div class="empty">No matches for this mix yet.<br><button class="pill add" onclick="resetBank()">Show everything · '+BANK.length+'</button></div>';
+  }
+  $('bankCount').textContent=filtered?list.length:BANK.length;
+  paintCardListen();
 }
 function toggleFav(w,btn){const on=!S.fav[w];on?S.fav[w]=1:delete S.fav[w];save();
   if(on&&btn){btn.classList.add('on','pop');setTimeout(()=>{renderPacks();renderBank()},420)}
@@ -4263,12 +4729,12 @@ function searchUI(){const q=($('search').value||'').trim();
   $('searchBtn').classList.toggle('hasq',!!q);
   $('searchField').classList.toggle('hasq',!!q)}
 function openSearch(){$('wordsDeck').classList.add('searching');setSeg(1);
-  const el=$('bankSec');if(el&&el.getBoundingClientRect().top>190)
+  bankOpen=true;renderBank();const el=$('bankSec');if(el&&el.getBoundingClientRect().top>190)
     window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.scrollY-122));
   setTimeout(()=>$('search').focus({preventScroll:true}),90)}
 function collapseSearch(){$('wordsDeck').classList.remove('searching');searchUI()}
-function clearSearch(){$('search').value='';bankShown=30;searchUI();renderBank();$('search').focus()}
-function closeSearch(){$('search').value='';bankShown=30;collapseSearch();renderBank();
+function clearSearch(){$('search').value='';bankShown=30;bankOpen=false;searchUI();renderBank();$('search').focus()}
+function closeSearch(){$('search').value='';bankShown=30;bankOpen=false;collapseSearch();renderBank();
   if(document.activeElement===$('search'))$('search').blur()}
 function setSeg(i){const seg=$('wordsSeg');if(!seg)return;seg.style.setProperty('--seg',i);
   seg.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i))}
@@ -4280,16 +4746,25 @@ function wordsJump(id,i){setSeg(i);const el=$(id);if(!el)return;
     let best=0;ids.forEach((id,i)=>{const el=$(id);
       if(el&&el.getBoundingClientRect().top<=170)best=i});setSeg(best)}
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(spy)}},{passive:true})})();
-/* bottom bar: one smooth shrink scrolling down, back on scroll up or stop */
-(function(){const nav=$('nav');let lastY=window.scrollY,acc=0,stopT=null;
-  const reduce=()=>document.body.classList.contains('reduce-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
-  addEventListener('scroll',()=>{const y=window.scrollY,dy=y-lastY;lastY=y;
-    clearTimeout(stopT);stopT=setTimeout(()=>nav.classList.remove('compact'),850);
-    if(reduce()||document.body.classList.contains('kb')){nav.classList.remove('compact');acc=0;return}
-    if(y<90){nav.classList.remove('compact');acc=0;return}
+/* Nav rebuilt: one state machine. Compact on scroll down, expand on scroll
+   up/top only — never on stop. Scroll is ignored while a tap motion runs,
+   so two motions can never overlap. */
+(function(){const nav=$('nav');if(!nav)return;
+  let lastY=window.scrollY,acc=0;
+  const reduce=()=>document.body.classList.contains('reduce-motion')||
+    matchMedia('(prefers-reduced-motion: reduce)').matches;
+  addEventListener('scroll',()=>{
+    const y=window.scrollY,dy=y-lastY;lastY=y;
+    if(reduce()||document.body.classList.contains('kb')||
+       document.querySelector('dialog[open]')){acc=0;return}
+    if(Date.now()<navMotionUntil){acc=0;return}
+    if(y<90){if(nav.classList.contains('compact')){nav.classList.remove('compact');navMotionLock()}acc=0;return}
     acc=(Math.sign(dy)===Math.sign(acc))?acc+dy:dy;
-    if(acc>26){nav.classList.add('compact');acc=0}
-    else if(acc<-14){nav.classList.remove('compact');acc=0}},{passive:true})})();
+    if(acc>36&&!nav.classList.contains('compact')){
+      nav.classList.add('compact');navMotionLock();acc=0}
+    else if(acc<-24&&nav.classList.contains('compact')){
+      nav.classList.remove('compact');navMotionLock();acc=0}
+  },{passive:true})})();
 </script>
 
 <script>
@@ -4429,6 +4904,12 @@ function mergeState(remote){
       if(!o[k]||(S.flipGuess[k].at||0)>=(o[k].at||0))o[k]=S.flipGuess[k];return o})(),
     flipGrade:(()=>{const o=Object.assign({},remote.flipGrade);for(const k of Object.keys(S.flipGrade||{}))
       if(!o[k]||(S.flipGrade[k].at||0)>=(o[k].at||0))o[k]=S.flipGrade[k];return o})(),
+    cardState:(()=>{const o=Object.assign({},remote.cardState);for(const k of Object.keys(S.cardState||{}))
+      if(!o[k]||(S.cardState[k].updatedAt||0)>=(o[k].updatedAt||0))o[k]=S.cardState[k];return o})(),
+    wordsSeen:(()=>{const o=Object.assign({},remote.wordsSeen);
+      for(const k of Object.keys(S.wordsSeen||{}))o[k]=Math.max(o[k]||0,S.wordsSeen[k]||0);return o})(),
+    wordsSession:((remote.wordsSession&&remote.wordsSession.at||0)>(S.wordsSession&&S.wordsSession.at||0)
+      ?remote.wordsSession:S.wordsSession),
     qSeen:Object.assign({},remote.qSeen,S.qSeen),qSession:Math.max(S.qSession||0,remote.qSession||0),
     path:Object.assign({},remote.path,S.path),storyWrite:Object.assign({},remote.storyWrite,S.storyWrite),
     shadowItem:S.shadowItem||remote.shadowItem,shadowIdx:Math.max(S.shadowIdx||0,remote.shadowIdx||0),
@@ -4485,7 +4966,7 @@ function saveCloudFields(){
 addEventListener('online',()=>{checkContent(false);syncNow(true)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkContent(false);syncNow(true)}});
 /* ---- update popup: new app version or new words, never mid-exercise ---- */
-const APP_VERSION='2026.12.31.9';
+const APP_VERSION='2026.12.31.10';
 let pendingUpdate=null,updateTimer=null,swReg=null;
 function updateBusy(){
   if(document.querySelector('dialog[open]:not(#updateDlg)'))return true;
@@ -4526,7 +5007,7 @@ async function applyUpdate(){
     const added=applyContent(u.feed.items);
     cloudCfg.contentVersion=u.feed.version;cloudSaveCfg();
     localStorage.setItem('sayit.content.v1',JSON.stringify(u.feed));
-    renderFilters();renderBank();renderPacks();renderCloud();refreshPushPlan();
+    renderFilters();newWordSession(false);renderBank();renderPacks();renderCloud();refreshPushPlan();
     toast(added+' new '+(added===1?'word':'words')+' in your bank ✓');
     go('words');return;
   }
@@ -4684,16 +5165,12 @@ if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){
 addEventListener('online',()=>checkAppVersion(false));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAppVersion(false)});
 setInterval(()=>{if(!document.hidden)checkUpdates(false)},30*60000);
-renderCloud();checkUpdates(false);syncNow(true);renderPushStatus();setTimeout(handleDeepLink,350);
+newWordSession(false);renderCloud();checkUpdates(false);syncNow(true);renderPushStatus();setTimeout(handleDeepLink,350);
 
-/* split-pills bar: ripple + light haptic */
+/* Nav press: light haptic only — no ripple, no scale, no second motion. */
 (function(){const nav=document.getElementById('nav');if(!nav)return;
- const reduce=()=>document.body.classList.contains('reduce-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
- nav.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;
-  if(!reduce()&&navigator.vibrate)navigator.vibrate(8);
-  if(reduce())return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2;
-  const sp=document.createElement('span');sp.className='ripple';
-  sp.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left)+'px;top:'+(e.clientY-r.top)+'px';
-  b.appendChild(sp);setTimeout(()=>sp.remove(),540)})})();
+ nav.addEventListener('pointerdown',e=>{
+   if(!e.target.closest('button'))return;
+   try{if(navigator.vibrate)navigator.vibrate(8)}catch(_){}})})();
 </script>
 </body></html>

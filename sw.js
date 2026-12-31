@@ -1,7 +1,7 @@
-// Say It service worker v3 — offline shell, update popup flow, rich push.
+// Say It service worker v4 — offline shell, update popup flow, rich push.
 // A new worker WAITS: the app shows an update popup and only then posts
 // SKIP_WAITING, so an update never reloads him mid-exercise.
-const C = 'sayit-v3';
+const C = 'sayit-v4';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './content/updates.json', './version.json'];
 
 self.addEventListener('install', e => {
