@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.31.8",
+  "version": "2026.12.31.9",
   "notes": [
-    "Bottom bar fixed: split pills stay balanced, full size and compact, with no clipped labels or badge."
+    "Talk page organised into coloured sections, calmer word cards, and a smaller animated day loop."
   ]
 }

@@ -1216,6 +1216,96 @@ body.night #page-progress .jumpnav button:nth-child(4){color:#ffcf5c;background:
 body.night #page-progress .jumpnav button:nth-child(5){color:#ff9a7a;background:#381a10;border-color:#5e2c1c}
 #page-progress .tile.hero.sec-c{background:linear-gradient(150deg,#101c36,#0c1425 60%);border:0}
 body.night #page-progress .tile.hero.sec-c{background:linear-gradient(150deg,#16264a,#0c1425 60%)}
+/* --- Talk sections: specialised, each its own harmonious colour --- */
+#page-talk .secin{grid-column:span 2;display:flex;align-items:center;gap:8px;margin-top:6px;
+ padding:9px 13px;border-radius:16px;border:1px solid var(--secline,#e4ebf7);
+ background:linear-gradient(120deg,var(--secbg,#f6f8fd),transparent 75%)}
+#page-talk .secin:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--secc,#2456e6);flex:0 0 auto}
+#page-talk .secin h3{color:var(--secc,#2456e6)}
+#page-talk .tile.sec-c{border-color:var(--secline,#e4ebf7);
+ background:linear-gradient(160deg,var(--secbg,#fff),#fff 62%)}
+#page-talk .sec-talk{--secc:#2456e6;--secbg:#eef3ff;--secline:#cfdefc}
+#page-talk .sec-shadow{--secc:#6d3fd4;--secbg:#f1eaff;--secline:#dccdfa}
+#page-talk .sec-pron{--secc:#d63d22;--secbg:#fff0ea;--secline:#ffcdbd}
+#page-talk .sec-reads{--secc:#00838f;--secbg:#e6f6f8;--secline:#bfe8ee}
+#page-talk .sec-diary{--secc:#9a6b00;--secbg:#fff6dd;--secline:#f0dd9e}
+#page-talk .sec-fix{--secc:#c2436b;--secbg:#fff0f4;--secline:#ffd6e0}
+body.night #page-talk .tile.sec-c{background:linear-gradient(160deg,var(--secbgd,#131c30),#101a2e 62%)}
+body.night #page-talk .secin{background:linear-gradient(120deg,var(--secbgd,#131c30),transparent 75%)}
+body.night #page-talk .sec-talk{--secc:#8fb0ff;--secbgd:#16264a;--secline:#2c4476}
+body.night #page-talk .sec-shadow{--secc:#b79aff;--secbgd:#241647;--secline:#3d2a6e}
+body.night #page-talk .sec-pron{--secc:#ff9a7a;--secbgd:#381a10;--secline:#5e2c1c}
+body.night #page-talk .sec-reads{--secc:#5fd4e0;--secbgd:#0b2b30;--secline:#1c4a52}
+body.night #page-talk .sec-diary{--secc:#ffcf5c;--secbgd:#33270a;--secline:#57451a}
+body.night #page-talk .sec-fix{--secc:#ff9ab8;--secbgd:#33141f;--secline:#5c2438}
+#page-talk .jumpnav button:nth-child(1){color:#2456e6;background:#eef3ff;border-color:#cfdefc}
+#page-talk .jumpnav button:nth-child(2){color:#6d3fd4;background:#f1eaff;border-color:#dccdfa}
+#page-talk .jumpnav button:nth-child(3){color:#d63d22;background:#fff0ea;border-color:#ffcdbd}
+#page-talk .jumpnav button:nth-child(4){color:#00838f;background:#e6f6f8;border-color:#bfe8ee}
+#page-talk .jumpnav button:nth-child(5){color:#9a6b00;background:#fff6dd;border-color:#f0dd9e}
+#page-talk .jumpnav button:nth-child(6){color:#c2436b;background:#fff0f4;border-color:#ffd6e0}
+body.night #page-talk .jumpnav button:nth-child(1){color:#8fb0ff;background:#16264a;border-color:#2c4476}
+body.night #page-talk .jumpnav button:nth-child(2){color:#b79aff;background:#241647;border-color:#3d2a6e}
+body.night #page-talk .jumpnav button:nth-child(3){color:#ff9a7a;background:#381a10;border-color:#5e2c1c}
+body.night #page-talk .jumpnav button:nth-child(4){color:#5fd4e0;background:#0b2b30;border-color:#1c4a52}
+body.night #page-talk .jumpnav button:nth-child(5){color:#ffcf5c;background:#33270a;border-color:#57451a}
+body.night #page-talk .jumpnav button:nth-child(6){color:#ff9ab8;background:#33141f;border-color:#5c2438}
+#page-talk .tile.hero.sec-c{background:linear-gradient(150deg,#101c36,#0c1425 60%);border:0}
+body.night #page-talk .tile.hero.sec-c{background:linear-gradient(150deg,#16264a,#0c1425 60%)}
+#page-talk .topic-more{display:none}
+#page-talk.show-topics .topic-more{display:block}
+#page-talk .morebtn{text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%;padding:12px 16px;min-height:0}
+#page-talk .secin span{margin-left:auto;text-align:right}
+body.night #page-talk .morebtn{background:linear-gradient(160deg,#16264a,#101a2e 62%)}
+
+/* --- day loop: smaller, simpler, alive --- */
+.loop{padding:10px 6px 8px;border-radius:20px;--loop-pct:0%}
+.loop:before,.loop:after{top:25px;height:3px}
+.loop:after{width:var(--loop-pct);transition:width 1s cubic-bezier(.32,.72,0,1)}
+.loop .node{width:32px;height:32px;transition:background .45s,box-shadow .45s,transform .45s cubic-bezier(.32,.72,0,1)}
+.loop .node svg{width:16px;height:16px}
+.loop .pt small{margin-top:6px;font-size:11.5px}
+.loop .pt em,.loop .pt.now em{margin-top:1px;padding:0;background:none;font-size:10px}
+body.night .loop .pt em,body.night .loop .pt.now em{background:none}
+.loop .pt.now .node{animation:loopPulse 2.6s ease-in-out infinite}
+.loop .pt.now .node svg{animation:loopIcon 2.6s ease-in-out infinite}
+.loop .pt.done .node{transform:scale(1.04)}
+@keyframes loopPulse{0%,100%{box-shadow:0 0 0 3px #ffe3dc,0 6px 14px -8px rgba(255,90,60,.8)}50%{box-shadow:0 0 0 5px #ffe9e2,0 8px 16px -8px rgba(255,90,60,.85)}}
+@keyframes loopIcon{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+body.night .loop .pt.now .node{animation-name:loopPulseNight}
+@keyframes loopPulseNight{0%,100%{box-shadow:0 0 0 3px #3a2118,0 6px 14px -8px rgba(255,90,60,.8)}50%{box-shadow:0 0 0 5px #4a2a1c,0 8px 16px -8px rgba(255,90,60,.85)}}
+@media(prefers-reduced-motion:reduce){.loop .pt.now .node,.loop .pt.now .node svg{animation:none}.loop:after{transition:none}}
+/* --- calm word cards: softer colour, lighter guess, fewer buttons --- */
+.flipcard .face.v-daily{background:linear-gradient(150deg,#33549e,#5b7fc4)}
+.flipcard .face.v-feelings{background:linear-gradient(150deg,#8c4460,#b06a86)}
+.flipcard .face.v-social{background:linear-gradient(150deg,#a85a44,#c47a5c)}
+.flipcard .face.v-gym{background:linear-gradient(150deg,#2e6b57,#4c8a72)}
+.flipcard .face.v-work{background:linear-gradient(150deg,#4d468a,#6f68a8)}
+.flipcard .face.v-travel{background:linear-gradient(150deg,#2e6470,#4c8894)}
+.flipcard .face.v-money{background:linear-gradient(150deg,#7a652e,#9c8547)}
+.flipcard .face.v-study{background:linear-gradient(150deg,#3d4a52,#5d6f78)}
+.flipcard .face.v-expressions{background:linear-gradient(150deg,#a85a44,#c47a5c)}
+.flipcard .face.v-native{background:linear-gradient(150deg,#9c5540,#ba7358)}
+.flipcard .face.v-sayit,.flipcard .face.v-mine{background:linear-gradient(150deg,#1c2942,#3a4a68)}
+.flipcard .face.v-idioms{background:linear-gradient(150deg,#5a4a8c,#7a6da8)}
+.flipcard .face:before{background:linear-gradient(165deg,rgba(255,255,255,.10),transparent 45%,rgba(0,0,0,.16))}
+.flipcard .wm{opacity:.10}
+body.night .flipcard .face{filter:saturate(.82) brightness(.92)}
+.flipcard .tag{opacity:.85}
+.flipcard .guesslab{font-weight:700;color:rgba(255,255,255,.75);margin-top:10px}
+.flipcard .gopts{gap:5px;margin-top:6px}
+.flipcard .gopt{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);font-weight:700;min-height:27px}
+.flipcard .acts .pill{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22)}
+.flipcard .facenav button{background:transparent;border-color:rgba(255,255,255,.20);color:rgba(255,255,255,.85);font-weight:700}
+.flipcard .use,.flipcard .rel,.flipcard .guessres{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18)}
+/* talk topic tiles keep their own topic colours */
+#page-talk .tile.topic.sec-c{background:linear-gradient(160deg,var(--secbg,#fff),#fff 62%)}
+#page-talk .tile.topic.blue{background:#eef3ff}#page-talk .tile.topic.mint{background:#e9f7f0}
+#page-talk .tile.topic.yellow{background:#fdf6e0}#page-talk .tile.topic.rose{background:#fff0f4}
+body.night #page-talk .tile.topic.blue{background:#12244d}body.night #page-talk .tile.topic.mint{background:#0f2c22}
+body.night #page-talk .tile.topic.yellow{background:#2e2712}body.night #page-talk .tile.topic.rose{background:#301624}
+
+
 
 /* nav pills exactly equal height, big and compact */
 nav#nav .mainpill,nav#nav #navAdd{box-sizing:border-box}
@@ -1556,16 +1646,17 @@ nav#nav.compact .badge{top:0;right:calc(50% - 24px)}
 <h1>Say it, <em>out loud.</em></h1>
 <p class="sub">One topic, your voice, instant correction.</p>
 <nav class="jumpnav" aria-label="Talk sections">
-  <button onclick="jumpTo('talkHero')"><span class="lbl">Talk</span></button>
-  <button onclick="jumpTo('secTopics')">Topics</button>
+  <button onclick="jumpTo('secTalk')">Talk</button>
   <button onclick="jumpTo('shadowTile')">Shadow</button>
-  <button onclick="jumpTo('mistakesTile')">Fix it</button>
-  <button onclick="jumpTo('diaryTile')">Diary</button>
+  <button onclick="jumpTo('secPron')">Pronounce</button>
   <button onclick="jumpTo('readsTile')">Reads</button>
+  <button onclick="jumpTo('diaryTile')">Diary</button>
+  <button onclick="jumpTo('mistakesTile')">Fix it</button>
 </nav>
 
 <section class="wall">
-  <article class="tile hero" id="talkHero">
+<div class="secin" id="secTalk"><h3>Conversation</h3><span>8 topics · instant correction</span></div>
+<article class="tile hero" id="talkHero">
     <span class="tag">Talk · <span id="topicName">how was your day?</span></span><span class="ret" id="talkMin"><span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span>0 min</span></span>
     <h2 style="font-size:26px;max-width:290px" id="talkQ">How was your day? Tell me what you did.</h2>
     <p>Use <b>figure out</b> or <b>exhausted</b> if you can.</p>
@@ -1578,37 +1669,25 @@ nav#nav.compact .badge{top:0;right:calc(50% - 24px)}
     <button onclick="checkSay()">Check</button></div>
     <div class="feedback" id="feedback"></div>
   </article>
-
-  <div class="secin" id="secTopics"><h3>Topics</h3><span>pick one, then talk</span></div>
-  <article class="tile pick blue topic on" data-q="How was your day? Tell me what you did." data-n="how was your day?" onclick="setTopic(this)">
+<article class="tile pick blue topic on" data-q="How was your day? Tell me what you did." data-n="how was your day?" onclick="setTopic(this)">
     <span class="tag" style="color:#2456e6">Topic · daily</span><h2>My day</h2><p>Work, gym, friends.</p><p>“Today I figured out…”</p></article>
-  <article class="tile pick mint topic" data-q="What did you train today? How do you feel now?" data-n="at the gym" onclick="setTopic(this)">
+<article class="tile pick mint topic" data-q="What did you train today? How do you feel now?" data-n="at the gym" onclick="setTopic(this)">
     <span class="tag" style="color:#0d7a55">Topic · gym</span><h2>Gym</h2><p>Workout &amp; recovery.</p><p>“I’m exhausted after…”</p></article>
-  <article class="tile pick yellow topic" data-q="Tell me about your best friend. How did you meet?" data-n="with friends" onclick="setTopic(this)">
+<article class="tile pick yellow topic" data-q="Tell me about your best friend. How did you meet?" data-n="with friends" onclick="setTopic(this)">
     <span class="tag" style="color:#e04a2a">Topic · friends</span><h2>Friends</h2><p>Catch up &amp; plans.</p><p>“By the way…”</p></article>
-  <article class="tile pick rose topic" data-q="What are you going to do this weekend?" data-n="weekend plans" onclick="setTopic(this)">
+<article class="tile pick rose topic" data-q="What are you going to do this weekend?" data-n="weekend plans" onclick="setTopic(this)">
     <span class="tag" style="color:#a67c00">Topic · weekend</span><h2>Weekend</h2><p>Plans &amp; going out.</p><p>“I’m on my way to…”</p></article>
-
-  <article class="tile pick topic" style="background:#f0ecff;border-color:#d9d0ff" data-q="Tell me about your work. What do you do every day?" data-n="at work" onclick="setTopic(this)">
+<button class="tile pick wide morebtn" id="topicsMore" onclick="toggleTopics(this)"><span class="tag" style="color:#2456e6">4 more topics</span><h2 style="font-size:16px">Work · Travel · Money · Feelings ›</h2></button>
+<article class="tile pick topic-more topic" style="background:#f0ecff;border-color:#d9d0ff" data-q="Tell me about your work. What do you do every day?" data-n="at work" onclick="setTopic(this)">
     <span class="tag" style="color:#5b4bc4">Topic · work</span><h2>Work</h2><p>Job, team, interview.</p><p>“I work in IT support…”</p></article>
-  <article class="tile pick topic" style="background:#e6f6f8;border-color:#bfe8ee" data-q="Where do you want to travel? What food do you love?" data-n="travel & food" onclick="setTopic(this)">
+<article class="tile pick topic-more topic" style="background:#e6f6f8;border-color:#bfe8ee" data-q="Where do you want to travel? What food do you love?" data-n="travel & food" onclick="setTopic(this)">
     <span class="tag" style="color:#00838f">Topic · travel</span><h2>Travel &amp; food</h2><p>Places, cafés, trips.</p><p>“I’m on my way to…”</p></article>
-  <article class="tile pick topic" style="background:#fdf6e0;border-color:#f0e0a6" data-q="What did you buy recently? Was it worth it?" data-n="money & shopping" onclick="setTopic(this)">
+<article class="tile pick topic-more topic" style="background:#fdf6e0;border-color:#f0e0a6" data-q="What did you buy recently? Was it worth it?" data-n="money & shopping" onclick="setTopic(this)">
     <span class="tag" style="color:#a67c00">Topic · money</span><h2>Money</h2><p>Buying, saving, prices.</p><p>“It was worth it…”</p></article>
-  <article class="tile pick topic" style="background:#fff0f4;border-color:#ffd6e0" data-q="How do you feel today, honestly? Why?" data-n="feelings & opinions" onclick="setTopic(this)">
+<article class="tile pick topic-more topic" style="background:#fff0f4;border-color:#ffd6e0" data-q="How do you feel today, honestly? Why?" data-n="feelings & opinions" onclick="setTopic(this)">
     <span class="tag" style="color:#c2436b">Topic · feelings</span><h2>Feelings</h2><p>Mood, opinions, reasons.</p><p>“Honestly, I feel…”</p></article>
-
-  <div class="secin"><h3>Sound native</h3><span>interview · shadowing</span></div>
-  <article class="tile pick wide" id="drillTile">
-    <span class="tag" style="color:#ff5a3c">Interview drill · 45 seconds</span>
-    <h2 style="font-size:18px">“Tell me about yourself.”</h2>
-    <p id="drillModel">Model: “I’m Yousef, from Mansoura. I work in IT support, I train five days a week, and I’m learning English to speak with confidence.”</p>
-    <div class="acts" style="align-items:center"><span class="timer" id="drillTimer">0:45</span>
-    <button class="pill add" onclick="drill()"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>Start</button>
-    <button class="pill" onclick="speak(document.getElementById('drillModel').textContent.replace('Model: ',''))"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>Model</button></div>
-  </article>
-
-  <article class="tile wide" id="shadowTile">
+<div class="secin" id="secShadow"><h3>Shadowing</h3><span>listen · repeat · compare</span></div>
+<article class="tile wide" id="shadowTile">
     <div class="tiletop"><span class="tag" style="color:#2456e6">Shadowing · listen, repeat, compare</span><span class="lvl b1" id="shadowLvl">B1</span></div>
     <p class="shadowline" id="shadowLine">By the way, I figured it out.</p>
     <p id="shadowWhy">From your station — copy the rhythm, not just the words.</p>
@@ -1623,33 +1702,39 @@ nav#nav.compact .badge{top:0;right:calc(50% - 24px)}
     </div>
     <div class="feedback" id="shadowFeedback"></div>
   </article>
-  <div class="secin"><h3>Fix it</h3><span>mistakes · literal traps</span></div>
-  <article class="tile wide" id="mistakesTile">
-    <div class="tiletop"><span class="tag" style="color:#c2436b">My mistakes · they come back until they disappear</span><span class="lvl b2" id="mistakeCount">0</span></div>
-    <p id="mistakeMsg">No mistakes yet. Speak or write above — every fix lands here and returns for training.</p>
-    <div id="mistakeList"></div>
-    <p class="vrprompt" id="mistakePrompt" style="display:none"></p>
-    <div class="memrow" id="mistakeRow" style="display:none"><input id="mistakeInput" placeholder="Say it the native way…" autocomplete="off" onkeydown="if(event.key==='Enter')mistakeCheck()">
-    <button class="pill add" onclick="mistakeCheck()">Check</button></div>
-    <div class="feedback" id="mistakeFeedback"></div>
-    <div class="acts"><button class="pill add" id="mistakeTrain" onclick="mistakeNext()" style="display:none">Train my mistakes</button></div>
+<div class="secin" id="secPron"><h3>Pronunciation</h3><span>interview drill · coach voice</span></div>
+<article class="tile pick wide" id="drillTile">
+    <span class="tag" style="color:#ff5a3c">Interview drill · 45 seconds</span>
+    <h2 style="font-size:18px">“Tell me about yourself.”</h2>
+    <p id="drillModel">Model: “I’m Yousef, from Mansoura. I work in IT support, I train five days a week, and I’m learning English to speak with confidence.”</p>
+    <div class="acts" style="align-items:center"><span class="timer" id="drillTimer">0:45</span>
+    <button class="pill add" onclick="drill()"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>Start</button>
+    <button class="pill" onclick="speak(document.getElementById('drillModel').textContent.replace('Model: ',''))"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>Model</button></div>
   </article>
-
-  <article class="tile wide" id="trapsTile">
-    <div class="tiletop"><span class="tag" style="color:#a67c00">Literal traps · Arabic in your head, native out loud</span><span class="lvl b1" id="trapLvl">B1</span></div>
-    <p id="trapAr" style="font-size:16px;font-weight:800;direction:rtl;text-align:right"></p>
-    <p id="trapWrong" style="color:#d63d22;font-weight:700"></p>
-    <p class="shadowline" style="font-size:17px" id="trapNative"></p>
-    <div class="use" id="trapUse" style="font-size:12px;line-height:1.55;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px;direction:rtl;text-align:right"></div>
-    <div class="acts">
-      <button class="pill" onclick="speak(TRAPS[trapIdx].native)"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>Hear native</button>
-      <button class="pill add" onclick="openShadow(TRAPS[trapIdx].native)">Shadow it</button>
-      <button class="pill" onclick="trapNext()">Next trap</button>
-    </div>
+<article class="tile pick wide">
+    <span class="tag" style="color:#2456e6">Natural voice</span>
+    <h2 style="font-size:17px">Coach voice</h2><p id="voiceName">Picking the most natural English voice on your device…</p>
+    <div class="acts"><button class="pill" onclick="go('settings')">Voice settings ›</button><button class="pill add" onclick="speak('By the way, I figured it out. How was your day?')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>Test voice</button></div>
   </article>
-
-  <div class="secin"><h3>Every night</h3><span>diary · reads</span></div>
-  <article class="tile wide" id="diaryTile">
+<div class="secin" id="secReads"><h3>Stories &amp; reads</h3><span>at your level · tap a word to save it</span></div>
+<article class="tile wide" id="readsTile">
+    <div class="tiletop"><span class="tag" style="color:#00838f">Reads · stories, articles & your interests</span><span class="lvl b1" id="readsLvl">B1</span></div>
+    <p>Short reads at your level, with your station words inside. Tap a highlighted word to save it.</p>
+    <div class="packrow" id="readsRow" style="padding-top:10px"></div>
+    <div id="readerBox"></div>
+  </article>
+<article class="tile pick yellow">
+    <span class="tag" style="color:#a67c00">Story · 1 min</span>
+    <h2 style="font-size:16px">A late coffee ☕</h2><p>Listen, then tell it back.</p>
+    <div class="acts"><button class="pill" onclick="speak('Last night, Yousef met his friend at a small cafe. He was exhausted after the gym, but by the way, he figured out a new plan for the week. They caught up, laughed, and he went home happy.')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>Listen</button></div>
+  </article>
+<article class="tile pick rose">
+    <span class="tag" style="color:#c2436b">Story check</span>
+    <h2 style="font-size:17px">Why was he tired?</h2><p>After the story, answer out loud in one sentence.</p>
+    <div class="acts"><button class="pill add" onclick="document.getElementById('sayInput').focus();toast('Answer: He was exhausted after…')">Answer</button></div>
+  </article>
+<div class="secin" id="secDiary"><h3>Voice diary</h3><span>1 minute, every night</span></div>
+<article class="tile wide" id="diaryTile">
     <div class="tiletop"><span class="tag" style="color:#2456e6">Voice diary · 1 minute, every night</span><span class="lvl b1" id="diaryCount">0 nights</span></div>
     <p>Tell your day out loud. Saved with its date — hear yourself grow week by week.</p>
     <div class="acts" style="align-items:center">
@@ -1662,32 +1747,33 @@ nav#nav.compact .badge{top:0;right:calc(50% - 24px)}
     <div class="feedback" id="diaryFeedback"></div>
     <div id="diaryList"></div>
   </article>
-
-  <article class="tile wide" id="readsTile">
-    <div class="tiletop"><span class="tag" style="color:#00838f">Reads · stories, articles & your interests</span><span class="lvl b1" id="readsLvl">B1</span></div>
-    <p>Short reads at your level, with your station words inside. Tap a highlighted word to save it.</p>
-    <div class="packrow" id="readsRow" style="padding-top:10px"></div>
-    <div id="readerBox"></div>
+<div class="secin" id="secFix"><h3>Fix it</h3><span>mistakes · literal traps</span></div>
+<article class="tile wide" id="mistakesTile">
+    <div class="tiletop"><span class="tag" style="color:#c2436b">My mistakes · they come back until they disappear</span><span class="lvl b2" id="mistakeCount">0</span></div>
+    <p id="mistakeMsg">No mistakes yet. Speak or write above — every fix lands here and returns for training.</p>
+    <div id="mistakeList"></div>
+    <p class="vrprompt" id="mistakePrompt" style="display:none"></p>
+    <div class="memrow" id="mistakeRow" style="display:none"><input id="mistakeInput" placeholder="Say it the native way…" autocomplete="off" onkeydown="if(event.key==='Enter')mistakeCheck()">
+    <button class="pill add" onclick="mistakeCheck()">Check</button></div>
+    <div class="feedback" id="mistakeFeedback"></div>
+    <div class="acts"><button class="pill add" id="mistakeTrain" onclick="mistakeNext()" style="display:none">Train my mistakes</button></div>
   </article>
-  <article class="tile pick yellow">
-    <span class="tag" style="color:#a67c00">Story · 1 min</span>
-    <h2 style="font-size:16px">A late coffee ☕</h2><p>Listen, then tell it back.</p>
-    <div class="acts"><button class="pill" onclick="speak('Last night, Yousef met his friend at a small cafe. He was exhausted after the gym, but by the way, he figured out a new plan for the week. They caught up, laughed, and he went home happy.')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>Listen</button></div>
+<article class="tile wide" id="trapsTile">
+    <div class="tiletop"><span class="tag" style="color:#a67c00">Literal traps · Arabic in your head, native out loud</span><span class="lvl b1" id="trapLvl">B1</span></div>
+    <p id="trapAr" style="font-size:16px;font-weight:800;direction:rtl;text-align:right"></p>
+    <p id="trapWrong" style="color:#d63d22;font-weight:700"></p>
+    <p class="shadowline" style="font-size:17px" id="trapNative"></p>
+    <div class="use" id="trapUse" style="font-size:12px;line-height:1.55;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px;direction:rtl;text-align:right"></div>
+    <div class="acts">
+      <button class="pill" onclick="speak(TRAPS[trapIdx].native)"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>Hear native</button>
+      <button class="pill add" onclick="openShadow(TRAPS[trapIdx].native)">Shadow it</button>
+      <button class="pill" onclick="trapNext()">Next trap</button>
+    </div>
   </article>
-  <article class="tile pick mint">
+<article class="tile pick wide">
     <span class="tag" style="color:#0d7a55">Your common fixes</span>
     <h2 style="font-size:17px">Say it right</h2><p>“I am agree” → <b>I agree</b><br>“yesterday I go” → <b>yesterday I went</b></p>
     <div class="acts"><button class="pill" onclick="speak('I agree. Yesterday I went to the gym.')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>Hear both</button></div>
-  </article>
-  <article class="tile pick blue">
-    <span class="tag" style="color:#2456e6">Natural voice</span>
-    <h2 style="font-size:17px">Coach voice</h2><p id="voiceName">Picking the most natural English voice on your device…</p>
-    <div class="acts"><button class="pill" onclick="go('settings')">Voice settings ›</button><button class="pill add" onclick="speak('By the way, I figured it out. How was your day?')"><span class="icn play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>Test voice</button></div>
-  </article>
-  <article class="tile pick rose">
-    <span class="tag" style="color:#c2436b">Story check</span>
-    <h2 style="font-size:17px">Why was he tired?</h2><p>After the story, answer out loud in one sentence.</p>
-    <div class="acts"><button class="pill add" onclick="document.getElementById('sayInput').focus();toast('Answer: He was exhausted after…')">Answer</button></div>
   </article>
 </section>
 </main>
@@ -2799,7 +2885,21 @@ function drill(){
 }
 
 /* progress + stats */
-function renderStats(){
+
+function paintLoop(){
+  const loop=document.querySelector('.loop');if(!loop)return;
+  const done=[Object.keys(S.mine||{}).length>0,(S.spokenSec||0)>=180,(S.reviews||0)>0];
+  const pts=[...loop.querySelectorAll('.pt')];
+  let nowSet=false;
+  pts.forEach((pt,i)=>{
+    pt.classList.remove('done','now');
+    if(i<3&&done[i])pt.classList.add('done');
+    else if(!nowSet&&i<3){pt.classList.add('now');nowSet=true}
+  });
+  const n=done.filter(Boolean).length;
+  loop.style.setProperty('--loop-pct',(n/3*75)+'%');
+}
+function renderStats(){paintLoop();
   const min=Math.floor(S.spokenSec/60);
   $('stDay').querySelector('b').textContent='Day '+S.days.length;
   $('stMin').querySelector('b').textContent=min+' min';$('talkMin').querySelector('span:last-child').textContent=min+' min';
@@ -3669,7 +3769,7 @@ function openRead(i,keep){readCur=i;S.readCur=i;if(!keep)save();const r=READS[i]
     '<div class="feedback'+(((S.readsDone||{})[r.title])?' show '+((S.readsDone[r.title].ok)?'good':'fix'):'')+'" id="readFeedback">'
     +(((S.readsDone||{})[r.title])
       ?((S.readsDone[r.title].ok)?'<b class="good">✓ Got it.</b> Say your sentence out loud now.'
-        :'<b class="bad">Not quite.</b> Read once more — the answer is in the text.'):'')+'</div>'+
+        :'<b class="bad">Not quite.</b> Read once more — the answer is in the text.'):'')+'</div>'
     +'<p style="margin-top:10px">Now say one sentence about it out loud, using: <b>'+r.words.join(' · ')+'</b></p>'
     +'<h2 style="font-size:16px;margin-top:14px">Read questions · 3</h2><div id="readQBox"></div>';
   renderReadQuestions(r);
@@ -4096,10 +4196,28 @@ function paintProgressSections(){
     if(el.classList.contains('tile'))el.classList.add('sec-c');
   });
 }
+
+function paintTalkSections(){
+  const wall=document.querySelector('#page-talk .wall');if(!wall)return;
+  let cur='sec-talk';
+  const map={secTalk:'sec-talk',secShadow:'sec-shadow',secPron:'sec-pron',secReads:'sec-reads',secDiary:'sec-diary',secFix:'sec-fix'};
+  [...wall.children].forEach(el=>{
+    if(map[el.id])cur=map[el.id];
+    el.classList.remove('sec-talk','sec-shadow','sec-pron','sec-reads','sec-diary','sec-fix');
+    el.classList.add(cur);
+    if(el.classList.contains('tile'))el.classList.add('sec-c');
+  });
+}
+function toggleTopics(btn){
+  const page=document.getElementById('page-talk');
+  const open=page.classList.toggle('show-topics');
+  btn.querySelector('.tag').textContent=open?'Topics · all 8':'4 more topics';
+  btn.querySelector('h2').textContent=open?'Show fewer topics ‹':'Work · Travel · Money · Feelings ›';
+}
 function renderAll(){renderGuess();renderMine();renderStats();renderQuick();renderFilters();renderPacks();renderBank();renderMineWords();renderReview();renderPath();renderShadow();renderMistakes();renderTrap();renderDiary();renderReads();renderSettings();renderAchievements(false)}
 document.body.classList.toggle('showar',!!S.ar);
 $('arBtn').textContent=S.ar?'Hide Arabic':'Show Arabic';
-applyTheme();save();renderAll();renderReminder();scheduleReminder();loadVoices();moveInd();requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
+applyTheme();save();paintTalkSections();paintProgressSections();renderAll();renderReminder();scheduleReminder();loadVoices();moveInd();requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
 const startPage=(location.hash||'').replace('#','');
 if(['words','talk','progress','settings','achievements'].includes(startPage)){navStack=['today',startPage];go(startPage,true)}
 try{history.replaceState({sayitTrap:1},'',location.hash||'#today')}catch(e){}
@@ -4367,7 +4485,7 @@ function saveCloudFields(){
 addEventListener('online',()=>{checkContent(false);syncNow(true)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkContent(false);syncNow(true)}});
 /* ---- update popup: new app version or new words, never mid-exercise ---- */
-const APP_VERSION='2026.12.31.8';
+const APP_VERSION='2026.12.31.9';
 let pendingUpdate=null,updateTimer=null,swReg=null;
 function updateBusy(){
   if(document.querySelector('dialog[open]:not(#updateDlg)'))return true;
