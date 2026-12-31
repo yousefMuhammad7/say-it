@@ -1082,6 +1082,153 @@ body:not(.showar) .flipcard .arhidden{display:block}
  .flipcard .topicic{width:26px;height:26px}.flipcard .topicic svg{width:14px;height:14px}
  .flipcard .tiletop{gap:5px}.flipcard .lvl{padding:2px 6px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.flipcard .flipinner{transition:none}}
+/* --- 3-face directional flip card: smaller, clean corners, guess + grades --- */
+/* root cause of grey corner triangles: .wordcard:before square gradient escaping
+   the rounded corners once flipcard set overflow:visible. Kill it on flip cards;
+   the soft shadow is a rounded, blurred layer instead. */
+.bank .tile.wordcard.flipcard:before{display:none}
+.bank .tile.wordcard.flipcard{--tz:51px;min-height:0;perspective:1100px;touch-action:pan-y;position:relative}
+.bank .tile.wordcard.flipcard:after{content:"";position:absolute;left:8px;right:8px;top:14px;bottom:-3px;
+ border-radius:24px;background:rgba(12,20,37,.30);filter:blur(14px);z-index:-1;pointer-events:none}
+body.night .bank .tile.wordcard.flipcard:after{background:rgba(0,0,0,.55)}
+.flipcard .flipinner{transition:transform .58s cubic-bezier(.32,.72,0,1)}
+.flipcard[data-pos="1"] .flipinner{transform:rotateY(120deg)}
+.flipcard[data-pos="-1"] .flipinner{transform:rotateY(-120deg)}
+.flipcard .face{border-radius:22px;padding:12px;box-shadow:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flipcard .face:before{border-radius:inherit}
+.flipcard .face.front{transform:rotateY(0deg) translateZ(var(--tz))}
+.flipcard .face.meaning{transform:rotateY(-120deg) translateZ(var(--tz))}
+.flipcard .face.extras{transform:rotateY(120deg) translateZ(var(--tz))}
+.flipcard .face.back{transform:rotateY(-120deg) translateZ(var(--tz))}
+.flipcard .topicic{width:30px;height:30px}.flipcard .topicic svg{width:16px;height:16px}
+.bank .tile.wordcard.flipcard h2{font-size:21px;margin-top:7px}
+.flipcard .guesslab{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;font-weight:900;
+ letter-spacing:.04em;color:rgba(255,255,255,.88)}
+.flipcard .guesslab .gmic{margin-left:auto;width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+ background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.flipcard .guesslab .gmic svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.flipcard .guesslab .gmic.rec{background:#fff}.flipcard .guesslab .gmic.rec svg{stroke:#c73e1d}
+.flipcard .gopts{display:grid;gap:5px;margin-top:6px}
+.flipcard .gopt{min-height:28px;padding:4px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.35);
+ background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:11.5px;font-weight:800;text-align:left;
+ cursor:pointer;line-height:1.3;overflow-wrap:break-word}
+.flipcard .gopt:active{transform:scale(.97)}
+.flipcard .gopt.right{background:#fff;border-color:#fff;color:#0a6b4a}
+.flipcard .gopt.wrong{background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.75);text-decoration:line-through}
+.flipcard .acts{padding-top:8px;gap:6px}
+.flipcard .acts .pill{height:32px;font-size:11.5px}
+.flipcard .facenav{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:8px}
+.flipcard .facenav button{border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.14);color:#fff;
+ border-radius:99px;padding:3px 9px;font:inherit;font-size:10.5px;font-weight:900;cursor:pointer;line-height:1.35;white-space:nowrap}
+.flipcard .facenav button:active{transform:scale(.95)}
+.flipcard .fdots{display:flex;gap:4px;margin-inline:auto}
+.flipcard .fdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);transition:background .3s,transform .3s}
+.flipcard[data-pos="-1"] .fdots i:nth-child(1),.flipcard[data-pos="0"] .fdots i:nth-child(2),
+.flipcard[data-pos="1"] .fdots i:nth-child(3){background:#fff;transform:scale(1.35)}
+.flipcard .guessres{display:none;margin-top:8px;padding:6px 10px;border-radius:12px;font-size:11.5px;font-weight:900;line-height:1.4;
+ background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28)}
+.flipcard .guessres.show{display:block}
+.flipcard .bigar{font-size:15px;margin-top:8px;padding:6px 11px}
+.flipcard .meaning .use{margin-top:7px;font-size:11.5px;line-height:1.5;padding:7px 10px}
+.flipcard .meaning .ex{margin-top:7px;font-size:12.5px}
+.flipcard .extras .ex2{margin-top:8px;font-size:12.5px;line-height:1.45;font-weight:700;overflow-wrap:break-word}
+.flipcard .relrow{display:grid;gap:5px;margin-top:8px}
+.flipcard .rel{font-size:11.5px;font-weight:800;line-height:1.4;padding:5px 10px;border-radius:12px;
+ background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);overflow-wrap:break-word}
+.flipcard .rel b{color:#ffe1a8}
+.flipcard .gradebtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.flipcard .gradebtns button{min-height:34px;border-radius:99px;font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;
+ border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff}
+.flipcard .gradebtns button.known{background:#fff;border-color:#fff;color:#0a6b4a}
+.flipcard .gradebtns button.picked{outline:2px solid #fff;outline-offset:1px}
+.flipcard .gradebtns button:active{transform:scale(.96)}
+.flipcard .listenrow{margin-top:8px}
+.flipcard .listenrow .pill{height:32px;font-size:11.5px;width:100%}
+@media(max-width:380px){.bank .tile.wordcard.flipcard{--tz:47px;min-height:0}
+ .flipcard .face{padding:11px;border-radius:20px}
+ .bank .tile.wordcard.flipcard h2{font-size:19px}
+ .flipcard .gopt{font-size:11px;min-height:27px}
+ .flipcard .facenav button{padding:3px 7px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.flipcard .flipinner{transition:none}}
+
+/* --- bottom bar: never eaten by the screen edge --- */
+nav#nav{bottom:calc(16px + env(safe-area-inset-bottom));align-items:center}
+nav#nav.compact{transform:none}
+nav#nav .mainpill,nav#nav #navAdd{flex:none}
+.wrap{padding-bottom:calc(164px + env(safe-area-inset-bottom))}
+.flipcard .acts{grid-template-columns:1fr 1.5fr 1fr 1fr}
+.flipcard .acts .pill{padding:0 4px;gap:4px;justify-content:center}
+.flipcard .acts .pill .alab{display:none}
+.flipcard .acts .pill.add .alab{display:inline}
+.flipcard .guesslab{white-space:nowrap}
+.flipcard .gopts{gap:4px;margin-top:5px}
+.flipcard .gopt{min-height:26px;padding:3px 10px;font-size:11px}
+.flipcard .guesslab{margin-top:6px}
+.flipcard .guesslab .gmic{width:24px;height:24px}
+.flipcard .acts{padding-top:6px}
+.flipcard .acts .pill{height:30px}
+.flipcard .facenav{padding-top:6px}
+.flipcard .facenav button{padding:2px 8px}
+.flipcard .arhidden{margin-top:7px;padding:7px 10px;font-size:11.5px}
+.flipcard .bigar{margin-top:7px}
+.flipcard .meaning .use{margin-top:6px;padding:6px 9px}
+.flipcard .meaning .ex{margin-top:6px;font-size:12px}
+.flipcard .extras .ex2{margin-top:7px;font-size:12px}
+.flipcard .relrow{grid-template-columns:1fr 1fr;gap:5px;margin-top:7px}
+.flipcard .rel{padding:4px 8px;font-size:11px}
+.flipcard .listenrow{margin-top:7px}
+.flipcard .listenrow .pill{height:30px}
+.flipcard .gradebtns{margin-top:7px}
+.flipcard .gradebtns button{min-height:32px}
+.flipcard .backtop b{font-size:16px}
+.flipcard .face *{overflow-wrap:anywhere}
+.flipcard .extras .ex2{color:#fff}
+/* --- Progress sections: each section its own harmonious colour --- */
+#page-progress .secin{grid-column:span 2;display:flex;align-items:center;gap:8px;margin-top:6px;
+ padding:9px 13px;border-radius:16px;border:1px solid var(--secline,#e4ebf7);
+ background:linear-gradient(120deg,var(--secbg,#f6f8fd),transparent 75%)}
+#page-progress .secin:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--secc,#2456e6);flex:0 0 auto}
+#page-progress .secin h3{color:var(--secc,#2456e6)}
+#page-progress .tile.sec-c{border-color:var(--secline,#e4ebf7);
+ background:linear-gradient(160deg,var(--secbg,#fff),#fff 62%)}
+#page-progress .tile.sec-c .bar i{background:var(--secc,#2456e6)}
+#page-progress .sec-path{--secc:#2456e6;--secbg:#eef3ff;--secline:#cfdefc}
+#page-progress .sec-numbers{--secc:#0d7a55;--secbg:#e9f7f0;--secline:#bfe6d4}
+#page-progress .sec-skills{--secc:#6d3fd4;--secbg:#f1eaff;--secline:#dccdfa}
+#page-progress .sec-ach{--secc:#9a6b00;--secbg:#fff6dd;--secline:#f0dd9e}
+#page-progress .sec-remind{--secc:#d63d22;--secbg:#fff0ea;--secline:#ffcdbd}
+body.night #page-progress .tile.sec-c{background:linear-gradient(160deg,var(--secbgd,#131c30),#101a2e 62%)}
+body.night #page-progress .secin{background:linear-gradient(120deg,var(--secbgd,#131c30),transparent 75%)}
+body.night #page-progress .sec-path{--secc:#8fb0ff;--secbgd:#16264a;--secline:#2c4476}
+body.night #page-progress .sec-numbers{--secc:#4fd6a5;--secbgd:#0f2c22;--secline:#1d4a38}
+body.night #page-progress .sec-skills{--secc:#b79aff;--secbgd:#241647;--secline:#3d2a6e}
+body.night #page-progress .sec-ach{--secc:#ffcf5c;--secbgd:#33270a;--secline:#57451a}
+body.night #page-progress .sec-remind{--secc:#ff9a7a;--secbgd:#381a10;--secline:#5e2c1c}
+#page-progress .jumpnav button:nth-child(1){color:#2456e6;background:#eef3ff;border-color:#cfdefc}
+#page-progress .jumpnav button:nth-child(2){color:#0d7a55;background:#e9f7f0;border-color:#bfe6d4}
+#page-progress .jumpnav button:nth-child(3){color:#6d3fd4;background:#f1eaff;border-color:#dccdfa}
+#page-progress .jumpnav button:nth-child(4){color:#9a6b00;background:#fff6dd;border-color:#f0dd9e}
+#page-progress .jumpnav button:nth-child(5){color:#d63d22;background:#fff0ea;border-color:#ffcdbd}
+body.night #page-progress .jumpnav button:nth-child(1){color:#8fb0ff;background:#16264a;border-color:#2c4476}
+body.night #page-progress .jumpnav button:nth-child(2){color:#4fd6a5;background:#0f2c22;border-color:#1d4a38}
+body.night #page-progress .jumpnav button:nth-child(3){color:#b79aff;background:#241647;border-color:#3d2a6e}
+body.night #page-progress .jumpnav button:nth-child(4){color:#ffcf5c;background:#33270a;border-color:#57451a}
+body.night #page-progress .jumpnav button:nth-child(5){color:#ff9a7a;background:#381a10;border-color:#5e2c1c}
+#page-progress .tile.hero.sec-c{background:linear-gradient(150deg,#101c36,#0c1425 60%);border:0}
+body.night #page-progress .tile.hero.sec-c{background:linear-gradient(150deg,#16264a,#0c1425 60%)}
+
+/* nav pills exactly equal height, big and compact */
+nav#nav .mainpill,nav#nav #navAdd{box-sizing:border-box}
+nav#nav.compact .mainpill{height:50px;min-height:50px;max-height:50px}
+nav#nav.compact #navAdd{height:50px;min-height:50px;max-height:50px}
+@media(max-width:380px){nav#nav.compact .mainpill{height:48px;min-height:48px;max-height:48px}
+ nav#nav.compact #navAdd{height:48px;min-height:48px;max-height:48px}}
+
+.flipcard .use,.flipcard .ex,.flipcard .ex2,.flipcard .arhidden,.flipcard .bigar{max-width:100%}
+
+
+
+
 
 
 /* --- settings: no cut text anywhere --- */
@@ -1902,7 +2049,7 @@ function go(p,fromHistory){
   document.querySelectorAll('#nav button[data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===p));
   $('gearBtn').classList.toggle('on',p==='settings');
   moveInd();window.scrollTo(0,scrollPos[p]||0);
-  if(p==='progress'){renderProgress();renderPath()} if(p==='words'){renderBank();renderMineWords();renderReview()}
+  if(p==='progress'){renderProgress();renderPath();paintProgressSections()} if(p==='words'){renderBank();renderMineWords();renderReview()}
   if(p==='talk')renderShadow(); if(p==='settings')renderSettings(); if(p==='achievements')renderAchievements(false);
 }
 function moveInd(){
@@ -1954,7 +2101,7 @@ function renderMine(){
   $('tomLock').innerHTML=n>=goal?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 5.8-1"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/></svg>';
   $('tomMsg').textContent=n>=goal?'Unlocked early — make sense = يبقى منطقي. Tap <span class="icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Mine in Words to take it.':'Finish today’s set to unlock it early.';
   document.querySelectorAll('.pill.add[data-word]').forEach(b=>{
-    const on=!!S.mine[b.dataset.word];b.innerHTML=(on?ICN.check:ICN.plus)+'Mine';b.classList.toggle('mine',on);
+    const on=!!S.mine[b.dataset.word];b.innerHTML=(on?ICN.check:ICN.plus)+'<span class="alab">Mine</span>';b.classList.toggle('mine',on);
   });
   const due=dueWords().length;const bd=$('dueBadge');bd.style.display=due?'grid':'none';bd.textContent=due;
   const dc=$('dueTonightCount');if(dc){dc.textContent=due;
@@ -2000,7 +2147,7 @@ function renderHero(){
   $('heroPron').innerHTML=(x.w==='figure out'?'/ˈfɪɡjər aʊt/ · ':'')+'<span class="ar">'+esc(x.ar)+'</span>';
   $('heroDef').innerHTML=esc(x.def)+'. <b>“'+esc(x.ex)+'”</b>';
   const m=$('heroMine');m.dataset.word=x.w;
-  m.innerHTML=(S.mine[x.w]?ICN.check:ICN.plus)+'Mine';m.classList.toggle('mine',!!S.mine[x.w]);
+  m.innerHTML=(S.mine[x.w]?ICN.check:ICN.plus)+'<span class="alab">Mine</span>';m.classList.toggle('mine',!!S.mine[x.w]);
 }
 function heroSpeak(){const x=bankFind((S.hero&&S.hero.word)||'figure out');if(x)speak(x.w+'. '+x.ex)}
 function heroTick(){
@@ -2252,28 +2399,175 @@ function visualHTML(x){const pack=x.pack||'mine';
 const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const escq=s=>String(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'");
 const flippedCards=new Set();
-function flipCard(ev,el,w){if(ev.target.closest('button,a,input,select,textarea'))return;el.classList.toggle('flipped');el.classList.contains('flipped')?flippedCards.add(w):flippedCards.delete(w)}
+const flipFaces=new Map(); /* word -> -1 extras | 0 front | 1 meaning */
+S.flipGuess=S.flipGuess||{};S.flipGrade=S.flipGrade||{};
+function flipSet(el,w,pos){
+  pos=Math.max(-1,Math.min(1,pos));
+  el.dataset.pos=pos;flipFaces.set(w,pos);
+  el.classList.toggle('flipped',pos!==0);
+  if(pos!==0)flippedCards.add(w);else flippedCards.delete(w);
+  return pos;
+}
+function flipGo(ev,el,w,pos){if(ev){ev.stopPropagation()}flipSet(el,w,pos)}
+function flipCard(ev,el,w){
+  if(el.dataset.swiped==='1'){el.dataset.swiped='';return}
+  if(ev.target.closest('button,a,input,select,textarea'))return;
+  const cur=flipFaces.get(w)||0;
+  flipSet(el,w,cur===0?1:cur===1?-1:0);
+}
+/* swipe right -> meaning, swipe left -> extras; vertical scroll stays native */
+let flipSwipe=null;
+function flipSwipeStart(ev,el,w){
+  const t=ev.touches?ev.touches[0]:ev;
+  flipSwipe={el,w,x:t.clientX,y:t.clientY,dx:0,dy:0};
+}
+function flipSwipeMove(ev){
+  if(!flipSwipe)return;
+  const t=ev.touches?ev.touches[0]:ev;
+  flipSwipe.dx=t.clientX-flipSwipe.x;flipSwipe.dy=t.clientY-flipSwipe.y;
+}
+function flipSwipeEnd(ev){
+  if(!flipSwipe)return;
+  const{el,w,dx,dy}=flipSwipe;flipSwipe=null;
+  if(Math.abs(dx)<42||Math.abs(dx)<Math.abs(dy)*1.4)return;
+  el.dataset.swiped='1';setTimeout(()=>{el.dataset.swiped=''},350);
+  const cur=flipFaces.get(w)||0;
+  flipSet(el,w,cur+(dx>0?1:-1));
+  try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
+}
+function flipHash(str){let h=0;for(let i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))>>>0;return h}
+function guessOptions(x){
+  const pool=BANK.filter(y=>y.pack===x.pack&&y.w!==x.w&&y.ar&&y.ar!==x.ar);
+  const all=pool.length>=2?pool:BANK.filter(y=>y.w!==x.w&&y.ar&&y.ar!==x.ar);
+  if(all.length<2)return[];
+  const h=flipHash(x.w.toLowerCase());
+  const d1=all[h%all.length];let d2=all[(h*7+13)%all.length];
+  if(d2.w===d1.w)d2=all[(h*7+14)%all.length];
+  const opts=[{label:x.ar,ok:true},{label:d1.ar,ok:false},{label:d2.ar,ok:false}];
+  const rot=h%3;return opts.slice(rot).concat(opts.slice(0,rot));
+}
+function flipGuess(ev,btn,w,ok,label){
+  ev.stopPropagation();
+  const card=btn.closest('.flipcard');
+  S.flipGuess[w]={ok:!!ok,pick:label,at:Date.now()};save();
+  card.querySelectorAll('.gopt').forEach(b=>{
+    b.classList.toggle('right',b.dataset.ok==='1');
+    b.classList.toggle('wrong',b.dataset.ok!=='1'&&b.dataset.label===label);
+  });
+  const res=card.querySelector('.guessres');
+  if(res){res.textContent=ok?'✓ صح — عرفتها قبل ما تقلب':'✗ مش دي — بص على المعنى الصح';
+    res.classList.add('show')}
+  setTimeout(()=>flipSet(card,w,1),260);
+  try{navigator.vibrate&&navigator.vibrate(ok?12:[20,40,20])}catch(e){}
+}
+function flipVoiceGuess(ev,btn,w){
+  ev.stopPropagation();
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('Mic needs Chrome — tap your guess instead');return}
+  const x=bankFind(w)||{ar:'',def:''};
+  const r=new SR();r.lang='ar-EG';btn.classList.add('rec');
+  r.onresult=e=>{
+    const said=(e.results[0][0].transcript||'').toLowerCase();
+    const arParts=String(x.ar||'').split(/[\/،,]/).map(t=>t.trim()).filter(t=>t.length>2);
+    const defWords=String(x.def||'').toLowerCase().split(/\W+/).filter(t=>t.length>3);
+    const ok=arParts.some(t=>said.includes(t))||defWords.some(t=>said.includes(t))||said.includes(w.toLowerCase());
+    const card=btn.closest('.flipcard');
+    S.flipGuess[w]={ok,pick:said,voice:true,at:Date.now()};save();
+    const res=card.querySelector('.guessres');
+    if(res){res.textContent=ok?'✓ صح — قلتها بصوتك':'✗ سمعتك بتقول «'+said+'» — ده المعنى الصح';
+      res.classList.add('show')}
+    setTimeout(()=>flipSet(card,w,1),260);
+  };
+  r.onend=()=>btn.classList.remove('rec');
+  r.onerror=()=>{btn.classList.remove('rec');toast('Didn’t catch that — tap your guess')};
+  try{r.start()}catch(e){btn.classList.remove('rec')}
+}
+const ANTONYMS={hot:'cold',cold:'hot',big:'small',small:'big',fast:'slow',slow:'fast',easy:'hard',hard:'easy',
+ happy:'sad',sad:'happy',good:'bad',bad:'good',early:'late',late:'early',high:'low',low:'high',open:'closed',
+ closed:'open',start:'finish',finish:'start',love:'hate',hate:'love',rich:'poor',poor:'rich',strong:'weak',
+ weak:'strong',young:'old',old:'young',new:'old',full:'empty',empty:'full',busy:'free',free:'busy',
+ right:'wrong',wrong:'right',always:'never',never:'always',more:'less',less:'more',near:'far',far:'near',
+ awake:'asleep',asleep:'awake',arrive:'leave',leave:'arrive',win:'lose',lose:'win',buy:'sell',sell:'buy',
+ safe:'dangerous',dangerous:'safe',clean:'dirty',dirty:'clean',quiet:'loud',loud:'quiet',bright:'dark',
+ dark:'bright',heavy:'light',light:'heavy',tired:'rested',hungry:'full',expensive:'cheap',cheap:'expensive'};
+function flipExtras(x){
+  const stem=x.w.toLowerCase().split(' ')[0].replace(/e$/,'');
+  const other=BANK.find(y=>y.w!==x.w&&y.ex&&y.ex.toLowerCase().includes(stem)&&y.ex!==x.ex);
+  const ex2=other?other.ex:'I heard “'+x.w+'” today and used it right away.';
+  const pool=BANK.filter(y=>y.pack===x.pack&&y.type===x.type&&y.w!==x.w);
+  const sim=pool.length?pool[flipHash(x.w+'sim')%pool.length]:null;
+  const ant=ANTONYMS[x.w.toLowerCase()];
+  return{ex2,sim:sim?sim.w:'',ant:ant||''};
+}
+function flipGrade(ev,btn,w,known){
+  ev.stopPropagation();
+  const prev=S.flipGrade[w];
+  const sameDay=prev&&prev.date===today;
+  if(!S.mine[w])addMine(w);
+  const m=S.mine[w];
+  if(!sameDay||prev.known!==known){
+    m.stage=known?Math.min(5,(m.stage||0)+1):1;
+    if(!sameDay){m.used=(m.used||0)+1;S.reviews++;if(known)S.right++;logAct('reviews')}
+  }
+  m.due=INTERVALS[m.stage];m.dueAt=Date.now()+[0,1,3,7,14,30][m.stage]*864e5;
+  S.flipGrade[w]={known:!!known,date:today,at:Date.now(),stage:m.stage};
+  save();
+  const card=btn.closest('.flipcard');
+  if(card)card.querySelectorAll('.gradebtns button').forEach(b=>
+    b.classList.toggle('picked',(b.dataset.known==='1')===!!known));
+  renderMine();
+  toast(known?'✓ عرفتها — ترجعلك '+m.due:'لسه — ترجعلك بكرة لحد ما تثبت');
+  try{navigator.vibrate&&navigator.vibrate(known?12:20)}catch(e){}
+}
+function faceNav(w){
+  return '<div class="facenav"><button aria-label="More options" onclick="flipGo(event,this.closest(\'.flipcard\'),\''+escq(w)+'\',-1)">‹ More</button>'
+    +'<span class="fdots" aria-hidden="true"><i></i><i></i><i></i></span>'
+    +'<button aria-label="Meaning" onclick="flipGo(event,this.closest(\'.flipcard\'),\''+escq(w)+'\',1)">Meaning ›</button></div>';
+}
 function tileHTML(x){
   const on=!!S.mine[x.w],fav=!!S.fav[x.w];
   const pack=x.pack||'mine';
+  const pos=flipFaces.get(x.w)||0;
   const top='<div class="tiletop"><span class="topicic" aria-hidden="true"><svg viewBox="0 0 24 24">'+(ICONS[x.pack]||ICONS.mine)+'</svg></span><span class="tag">'+esc({daily:'Daily life',feelings:'Feelings',social:'Friends & family',gym:'Health & gym',work:'Work',travel:'Travel & food',money:'Money',study:'Study & ideas',expressions:'Expressions',native:'Native & slang',sayit:'Say it',idioms:'Idioms',mine:'Mine'}[x.pack]||PACKLABEL[x.pack]||x.pack)+'</span>'
     +(x.lv?'<span class="lvl '+x.lv.toLowerCase()+'">'+x.lv+'</span>':'')+'</div>';
-  const acts='<div class="acts"><button class="pill" aria-label="Listen" onclick="speak(\''+escq(x.w)+'. '+escq(x.ex)+'\')">'+ICN.play+'Listen</button>'
-    +'<button class="pill add'+(on?' mine':'')+'" data-word="'+esc(x.w)+'" onclick="toggleMine(this)">'+(on?ICN.check:ICN.plus)+'Mine</button>'
-    +'<button class="pill" aria-label="Shadow this" onclick="openShadow(\''+escq(x.type==='sentence'?x.w:x.ex||x.w)+'\')">'+ICN.mic+'Shadow</button>'
-    +'<button class="pill fav'+(fav?' on':'')+'" onclick="toggleFav(\''+escq(x.w)+'\',this)" aria-label="Favourite">'+ICN.heart+'Fav</button></div>';
-  return '<article class="tile wordcard flipcard'+(flippedCards.has(x.w)?' flipped':'')+'" onclick="flipCard(event,this,\''+escq(x.w)+'\')" title="Tap to flip"><div class="flipinner">'
-    +'<section class="face front v-'+pack+'"><span class="wm" aria-hidden="true">'+esc(x.w.charAt(0).toUpperCase())+'</span>'+top
+  const acts='<div class="acts"><button class="pill" aria-label="Listen" onclick="speak(\''+escq(x.w)+'. '+escq(x.ex)+'\')">'+ICN.play+'<span class="alab">Listen</span></button>'
+    +'<button class="pill add'+(on?' mine':'')+'" data-word="'+esc(x.w)+'" onclick="toggleMine(this)">'+(on?ICN.check:ICN.plus)+'<span class="alab">Mine</span></button>'
+    +'<button class="pill" aria-label="Shadow this" onclick="openShadow(\''+escq(x.type==='sentence'?x.w:x.ex||x.w)+'\')">'+ICN.mic+'<span class="alab">Shadow</span></button>'
+    +'<button class="pill fav'+(fav?' on':'')+'" onclick="toggleFav(\''+escq(x.w)+'\',this)" aria-label="Favourite">'+ICN.heart+'<span class="alab">Fav</span></button></div>';
+  const g=S.flipGuess[x.w];
+  const opts=guessOptions(x).map(o=>{
+    const cls=g?(o.ok?' right':(g.pick===o.label?' wrong':'')):'';
+    return '<button class="gopt'+cls+'" data-ok="'+(o.ok?1:0)+'" data-label="'+esc(o.label)+'" onclick="flipGuess(event,this,\''+escq(x.w)+'\','+(o.ok?1:0)+',this.dataset.label)">'+esc(o.label)+'</button>';
+  }).join('');
+  const ex=flipExtras(x);
+  const gr=S.flipGrade[x.w];
+  const wm='<span class="wm" aria-hidden="true">'+esc(x.w.charAt(0).toUpperCase())+'</span>';
+  const backtop='<div class="backtop"><b>'+esc(x.w)+'</b>'+(x.lv?'<span class="lvl '+x.lv.toLowerCase()+'">'+x.lv+'</span>':'')+'</div>';
+  return '<article class="tile wordcard flipcard" data-pos="'+pos+'" onclick="flipCard(event,this,\''+escq(x.w)+'\')"'
+    +' onpointerdown="flipSwipeStart(event,this,\''+escq(x.w)+'\')" onpointermove="flipSwipeMove(event)" onpointerup="flipSwipeEnd(event)" onpointercancel="flipSwipe=null"'
+    +' title="Swipe right for meaning, left for more"><div class="flipinner">'
+    +'<section class="face front v-'+pack+'">'+wm+top
     +'<h2>'+esc(x.w)+'</h2>'
-    +(x.def?'<p class="def">'+esc(x.def)+'</p>':'')
-    +(x.ex?'<p class="ex">“'+esc(x.ex)+'”</p>':'')
-    +'<span class="fliphint" aria-hidden="true">↻ Meaning</span>'+acts+'</section>'
-    +'<section class="face back v-'+pack+'"><span class="wm" aria-hidden="true">'+esc(x.w.charAt(0).toUpperCase())+'</span>'
-    +'<div class="backtop"><b>'+esc(x.w)+'</b>'+(x.lv?'<span class="lvl '+x.lv.toLowerCase()+'">'+x.lv+'</span>':'')+'</div>'
-    +'<span class="ar bigar">'+esc(x.ar)+'</span><span class="arhidden">Arabic is hidden — turn on Show Arabic in filters.</span>'
+    +'<div class="guesslab"><span>خمّن معناها؟</span>'
+    +'<button class="gmic" aria-label="Say the meaning" onclick="flipVoiceGuess(event,this,\''+escq(x.w)+'\')"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>'
+    +(opts?'<div class="gopts">'+opts+'</div>':'')
+    +acts+faceNav(x.w)+'</section>'
+    +'<section class="face meaning v-'+pack+'">'+wm+backtop
+    +'<div class="guessres'+(g?' show':'')+'">'+(g?(g.ok?'✓ صح — عرفتها قبل ما تقلب':'✗ مش دي — ده المعنى الصح'):'')+'</div>'
+    +'<span class="ar bigar">'+esc(x.ar)+'</span><span class="arhidden">Arabic hidden — Show Arabic in filters.</span>'
     +(x.use?'<div class="use"><b>يتقال فين؟</b> '+esc(x.use)+'</div>':'')
     +(x.ex?'<p class="ex">“'+esc(x.ex)+'”</p>':'')
-    +'<span class="fliphint" aria-hidden="true">↻ Back</span></section>'
+    +faceNav(x.w)+'</section>'
+    +'<section class="face extras v-'+pack+'">'+wm+backtop
+    +'<p class="ex2">“'+esc(ex.ex2)+'”</p>'
+    +'<div class="relrow">'
+    +(ex.ant?'<span class="rel"><b>عكسها</b> '+esc(ex.ant)+'</span>':'')
+    +(ex.sim?'<span class="rel"><b>شبهها</b> '+esc(ex.sim)+'</span>':'')
+    +'</div>'
+    +'<div class="listenrow"><button class="pill" aria-label="Listen" onclick="speak(\''+escq(x.w)+'. '+escq(ex.ex2)+'\')">'+ICN.play+'Listen</button></div>'
+    +'<div class="gradebtns"><button class="known'+(gr&&gr.known?' picked':'')+'" data-known="1" onclick="flipGrade(event,this,\''+escq(x.w)+'\',1)">✓ عرفتها</button>'
+    +'<button class="'+(gr&&!gr.known?' picked':'')+'" data-known="0" onclick="flipGrade(event,this,\''+escq(x.w)+'\',0)">لسه</button></div>'
+    +faceNav(x.w)+'</section>'
     +'</div></article>';
 }
 function diverseMix(list){
@@ -3743,6 +4037,18 @@ function deleteData(btn){
     setTimeout(()=>{deleteArmed=false;btn.textContent='Delete'},4000);return}
   localStorage.removeItem(KEY);location.reload()}
 
+
+function paintProgressSections(){
+  const wall=document.querySelector('#page-progress .wall');if(!wall)return;
+  let cur='sec-path';
+  const map={secNumbers:'sec-numbers',secSkills:'sec-skills',secAch:'sec-ach',secRemind:'sec-remind'};
+  [...wall.children].forEach(el=>{
+    if(map[el.id])cur=map[el.id];
+    el.classList.remove('sec-path','sec-numbers','sec-skills','sec-ach','sec-remind');
+    el.classList.add(cur);
+    if(el.classList.contains('tile'))el.classList.add('sec-c');
+  });
+}
 function renderAll(){renderGuess();renderMine();renderStats();renderQuick();renderFilters();renderPacks();renderBank();renderMineWords();renderReview();renderPath();renderShadow();renderMistakes();renderTrap();renderDiary();renderReads();renderSettings();renderAchievements(false)}
 document.body.classList.toggle('showar',!!S.ar);
 $('arBtn').textContent=S.ar?'Hide Arabic':'Show Arabic';
@@ -3954,6 +4260,10 @@ function mergeState(remote){
 
   const keep={mine,fav,mistakes,activity,diary,skills,tomb,daily,
     storyDone:Object.assign({},remote.storyDone,S.storyDone),q,qSurfaces,
+    flipGuess:(()=>{const o=Object.assign({},remote.flipGuess);for(const k of Object.keys(S.flipGuess||{}))
+      if(!o[k]||(S.flipGuess[k].at||0)>=(o[k].at||0))o[k]=S.flipGuess[k];return o})(),
+    flipGrade:(()=>{const o=Object.assign({},remote.flipGrade);for(const k of Object.keys(S.flipGrade||{}))
+      if(!o[k]||(S.flipGrade[k].at||0)>=(o[k].at||0))o[k]=S.flipGrade[k];return o})(),
     qSeen:Object.assign({},remote.qSeen,S.qSeen),qSession:Math.max(S.qSession||0,remote.qSession||0),
     path:Object.assign({},remote.path,S.path),storyWrite:Object.assign({},remote.storyWrite,S.storyWrite),
     shadowItem:S.shadowItem||remote.shadowItem,shadowIdx:Math.max(S.shadowIdx||0,remote.shadowIdx||0),
@@ -4010,7 +4320,7 @@ function saveCloudFields(){
 addEventListener('online',()=>{checkContent(false);syncNow(true)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkContent(false);syncNow(true)}});
 /* ---- update popup: new app version or new words, never mid-exercise ---- */
-const APP_VERSION='2026.12.31.5';
+const APP_VERSION='2026.12.31.6';
 let pendingUpdate=null,updateTimer=null,swReg=null;
 function updateBusy(){
   if(document.querySelector('dialog[open]:not(#updateDlg)'))return true;

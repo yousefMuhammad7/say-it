@@ -1,7 +1,8 @@
 {
-  "version": "2026.12.31.5",
+  "version": "2026.12.31.6",
   "notes": [
-    "Word cards: no cut text on the front or the back — every definition, example and meaning shows in full.",
-    "Cards size themselves to their words and stay even in each row."
+    "Word cards flip three ways: guess first, swipe right for the meaning, left for more.",
+    "Smaller cards with clean corners, and عرفتها / لسه sets your next review.",
+    "Progress sections each have their own colour, and the bottom bar sits fully above the edge."
   ]
 }
